@@ -25,6 +25,9 @@ jobs:
           cp -r static ./cf-assets/
           # playlist.json 在仓库根目录, CF Worker 也需要提供 (音乐播放器入口)
           cp playlist.json ./cf-assets/ 2>/dev/null || true
+          # CORS 头由静态资源自带的 _headers 提供, 不再 run_worker_first:
+          # 命中静态文件的请求不跑脚本 = 不计 Workers 请求额度 (脚本只兜底 OPTIONS / 404)
+          printf '/*\n  Access-Control-Allow-Origin: *\n  Access-Control-Expose-Headers: Content-Length, Content-Range, Accept-Ranges, ETag\n' > ./cf-assets/_headers
           echo "✅ 部署目录已准备:"
           find ./cf-assets -type f | head -20
           echo "   总文件数: $(find ./cf-assets -type f | wc -l)"
@@ -54,7 +57,6 @@ jobs:
 
           [assets]
           directory = "./cf-assets"
-          run_worker_first = true
           binding = "ASSETS"
           EOF
 
