@@ -103,6 +103,22 @@
         "coverUrl": "/static/music/东方/果てなき風の軌跡さえ_双版混合.jpg"
     },
     {
+        "id": "5316fd6cd47c",
+        "title": "華鳥風月 (花鸟风月)",
+        "artist": "幽閉サテライト",
+        "audioUrl": "/static/music/东方/華鳥風月 (花鸟风月) - 幽閉サテライト.mp3",
+        "anime": {
+            "title": "东方"
+        },
+        "assUrl": "/static/music/东方/華鳥風月 (花鸟风月) - 幽閉サテライト.ass",
+        "assFonts": [
+            "Cormorant Garamond Light",
+            "LXGW WenKai Medium",
+            "Zen Old Mincho Black"
+        ],
+        "coverUrl": "/static/music/东方/華鳥風月 (花鸟风月) - 幽閉サテライト.jpg"
+    },
+    {
         "id": "6914d6f7108a",
         "title": "ときめきアン・ドゥ・トロワ♪",
         "artist": "魔法映像ひろめ隊",
