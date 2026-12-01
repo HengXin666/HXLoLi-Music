@@ -1,4 +1,17 @@
-# HXLoLi-Music
+<p align="center">
+  <img src="doc/assets/banner.svg" alt="HXLoLi-Music" width="100%">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/ASS-VSFilterMod-ff88ff?style=flat-square">
+  <img src="https://img.shields.io/badge/CDN-jsDelivr-e84d3d?style=flat-square&logo=jsdelivr&logoColor=white">
+  <img src="https://img.shields.io/badge/Python-uv-3776ab?style=flat-square&logo=python&logoColor=white">
+  <a href="https://github.com/HengXin666/HXLoLi"><img src="https://img.shields.io/badge/%E7%AB%99%E7%82%B9-HXLoLi-bc8cff?style=flat-square"></a>
+</p>
+
+<p align="center"><b>博客全局播放器的音乐资源仓.</b><br>音频 · ASS 特效歌词 · 封面 · 字体子集, 按需加载, 播放列表由 CI 生成</p>
+
+---
 
 HXLoLi 音乐资源仓库, 存放音频、歌词、封面、字体等音乐相关资源。
 
