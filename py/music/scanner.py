@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .config import (
     STATIC_MUSIC_DIR, AUDIO_EXTENSIONS, FONT_DOWNLOAD_MAP, NON_ANIME_DIRS,
-    COVER_EXTENSIONS,
+    COVER_EXTENSIONS, ASS_IMAGE_INLINE_MAX,
 )
 from .cache import file_md5, get_file_id, path_to_url
 from .metadata import extract_metadata, extract_cover_from_audio, find_matching_cover
@@ -71,6 +71,22 @@ def dir_covers_of(audio_path: Path) -> dict[str, str]:
     return out
 
 
+def inline_image_data(ass_path: Path, ass_images: list[str]) -> dict[str, str]:
+    """
+    .agents/notes/implemented/bug-fix/2026-12-01-ass-images-by-url.md
+    贴图合计不超过 ASS_IMAGE_INLINE_MAX 时编码成 data URI 内联; 超过时返回空, 播放器按 assImages 的路径从 CDN 取.
+    """
+    total = 0
+    for rel in ass_images:
+        f = ass_path.parent / rel
+        if f.is_file():
+            total += f.stat().st_size
+    if total > ASS_IMAGE_INLINE_MAX:
+        print(f"    └─ ASS 图片合计 {total / 1048576:.1f} MB, 超过内联上限 {ASS_IMAGE_INLINE_MAX / 1048576:.0f} MB, 不内联, 播放器按路径从 CDN 取")
+        return {}
+    return build_ass_image_data(ass_path, ass_images)
+
+
 def ass_detail(ass_path: Path, audio_path: Path, meta: dict) -> dict | None:
     """
     一份 ASS 的红线检查 + 字体 / 图片 / 边界框字段 (assFonts assFontMap assImages assImageData assBounds assBoundsTimeline).
@@ -127,8 +143,7 @@ def ass_detail(ass_path: Path, audio_path: Path, meta: dict) -> dict | None:
         out["assImages"] = ass_images
         print(f"    └─ ASS 图片: {len(ass_images)} 个 ({', '.join(ass_images[:3])}{'...' if len(ass_images) > 3 else ''})")
 
-        # 将图片编码为 base64, 供前端写入 Worker 虚拟文件系统
-        image_data = build_ass_image_data(ass_path, ass_images)
+        image_data = inline_image_data(ass_path, ass_images)
         if image_data:
             out["assImageData"] = image_data
 

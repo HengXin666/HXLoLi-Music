@@ -27,6 +27,10 @@ COVER_EXTENSIONS = {'.jpg', '.jpeg', '.png', '.webp', '.gif'}
 # 字体扩展名
 FONT_EXTENSIONS = {'.ttf', '.otf', '.woff', '.woff2'}
 
+# \1img 贴图原始字节合计不超过它才以 base64 内联进 static/info/<id>.json;
+# 超过时只写 assImages, 播放器按 ASS 目录相对路径从 CDN 取 (jsDelivr 单文件上限 20MB, CF Workers 25MB)
+ASS_IMAGE_INLINE_MAX = 2 * 1024 * 1024
+
 # baseUrl: 空字符串, 生成相对路径 (前端会拼接 CDN 前缀)
 BASE_URL = ""
 
