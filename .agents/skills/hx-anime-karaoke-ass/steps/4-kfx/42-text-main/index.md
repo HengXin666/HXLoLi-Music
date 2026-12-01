@@ -31,7 +31,7 @@
 
 ## 四件必须做的事
 
-1. **抽帧写镜头时间线**(每 1.5s: 时间 → 画面内容 → 主色调 → 亮/暗). 抽帧的用途是**读镜头**(配色、构图、亮暗), 不是去抄画面里的字
+1. **抽帧写镜头时间线**(每 1.5s: 时间 → 画面内容 → 主色调 → 亮/暗). 抽帧的用途是**读镜头**(配色, 构图, 亮暗), 不是去抄画面里的字
 2. **特效时间点尽量对齐镜头切换**, 而不是只对齐歌词
 3. **一句 = 1 意境 + 1 主母题 + ≤3 辅助母题**  这是**格子内部**的层级, 与五阶段正交, 有先后: 先选阶段, 再决定该格子里叠几层
 4. **依据是"词义", 不是"图形菜单"**: 函数名要像 `fx_grasp` / `fx_birth`, 不能像 `fx_petals` / `fx_dust`  后者换任何歌都能用, 等于什么都没说
@@ -65,8 +65,12 @@ band **只有 758×242**(1080p, 歌词块外扩 5%): 单个图形 **30~70px**, �
 hx-karaoke check_gates.py --project proj --stage design --strict-design
 ```
 
+## 做法 (kfx 新歌)
+
+- `steps/4-kfx/42-text-main/impl/read-first.md`: kfx 新歌设计出场, 离场, 框前读 (规则 9-13, 20-22, 34-35, 51-52)
+
 ## 产物与过关条件
 
 产物: `proj/review/design-table.md` 的主文本五列 (`主·*`)
 
-`hx-karaoke check_gates.py --project proj --stage design [--strict-design]`: 元素表带来源计数的条目 ≥4、主母题能指到元素表条目、氛围句占比 ≤35%, 外加 15 格设计表的五条判据(见 `impl/design-table.md`)
+`hx-karaoke check_gates.py --project proj --stage design [--strict-design]`: 元素表带来源计数的条目 ≥4, 主母题能指到元素表条目, 氛围句占比 ≤35%, 外加 15 格设计表的五条判据(见 `impl/design-table.md`)

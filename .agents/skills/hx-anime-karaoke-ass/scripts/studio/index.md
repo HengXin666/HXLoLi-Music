@@ -1,0 +1,120 @@
+# scripts/studio 文件索引
+
+本目录每个文件一行, 说明取自文件头. 由 `scripts/skilldoc/gen_index.py` 生成, 不要手改
+
+- `README.md`: HX ASS Studio
+- `pages.sh`: 验收台展示版: 构建 + 导出发布库成品 (+ 可选推到 gh-pages 分支, GitHub Pages 选 "Deploy from a branch: gh-pages /")
+- `server/VERIFIED.md`: e2e 断言有效性证据 (变异验证)
+- `server/analysis.py`: 阶段 E 的服务端分析: 歌词逐字信息 (振假名/词/字框), 时间线片段, 选区说明 (explain), 监视器命中 (hit)
+- `server/app.py`: HX ASS studio 服务 (阶段 D, plan.md 3.8). 只用标准库
+- `server/check_viewports.py`: 阶段 D 验收: 3 视口 x DPR 1/1.5/2 = 9 种组合, 真 chromium (playwright) 打开新台子
+- `server/e2e_loop.js`: 看, 挑, 改, 证 全程在台上: 选一句 -> R 换一个构想 -> 闭环面板 "生成候选" -> 看 A / 看 B (A/B 切换) -> 冻结 B
+- `server/e2e_loop.py`: 看, 挑, 改, 证 闭环的交互验收: "换一个构想 -> 生成候选 -> 挑选 -> 冻结 -> verify 隔离核对" 全程在台上, 真 chromium
+- `server/e2e_pause.js`: 暂停回归: 点播放 -> 走一段 -> 点暂停, 暂停后 video.paused 必须为 true 且 currentTime 不再前进. 用法见 e2e_pause.py
+- `server/e2e_pause.py`: 暂停回归验收: 点暂停后监视器的 video 必须停 (paused=true, currentTime 1.5s 内不前进), 真 chromium + playwright
+- `server/e2e_placement.js`: 歌词位置预设用例. 由 e2e_placement.py 起服务 (指向工程的临时拷贝) 后调用
+- `server/e2e_placement.py`: 歌词位置预设 (PlacementPanel / 监视器近似预览 / POST /api/placement) 的交互验收, 真 chromium + playwright
+- `server/e2e_ui.js`: 阶段 E 交互用例 (plan 3.5 / 3.6 / 3.7 的每一行操作). 由 e2e_ui.py 启动服务后调用
+- `server/e2e_ui.py`: 阶段 E 交互验收: plan 3.5 (歌词面板) / 3.6 (右键菜单) / 3.7 (时间线轨) 的每一行操作, 真 chromium + playwright
+- `server/hub.py`: 验收台多工程: 一个服务同时挂所有歌 (dev/<番>/<歌>), 每首歌一个地址 /s/<番>/<歌>/
+- `server/hub_index.html`: 页面
+- `server/hubapi.py`: 验收台首页接口 /api/hub/*: 工程封面, 版本历史, 发布库目录树, 发布到 static, 内封 (MV + 字幕) 导出
+- `server/hubops.py`: 首页的写操作与路由: 发布到 static/music, 内封导出 (ffmpeg mkv), /api/hub/* 分发
+- `server/loop.py`: 看, 挑, 改, 证: 台上的候选闭环 (契约: "候选闭环", impl/cands.md)
+- `server/net.py`: 验收台网络: gzip (带内存缓存) + 条件请求 (ETag / 304) + 大块发送. app.py 的 H.send_json / send_text / send_file 调这里
+- `server/pages_export.py`: 验收台展示版导出: 把发布库 (static/music) 的成品存成一个纯静态站, 放 GitHub Pages
+- `server/refpick.py`: 参考 ASS / 音频的选择. 不做优劣判断 (不比条数, 不比新旧), 只认明确来源, 按顺序
+- `server/test_ref.py`: refpick 单测: 临时目录造 static/music + playlist.json, 不碰仓库里的真实产物
+- `server/test_review.py`: review.jsonl 读写单测: 走 make_server 的 HTTP (GET/POST /api/review), 所以新旧 app.py 都能跑 (反证用)
+- `web/dist/apple-touch-icon.png`: 图片
+- `web/dist/assets/base-B36odO-9.js`: @license React
+- `web/dist/assets/features-BdytBPCv.js`: 前端模块
+- `web/dist/assets/hub-CaGTZfta.js`: 前端模块
+- `web/dist/assets/hub-evNTt_fM.css`: 样式
+- `web/dist/assets/main-C-yvO4rr.css`: 样式
+- `web/dist/assets/main-DlB9a4om.js`: 前端模块
+- `web/dist/favicon-192.png`: 图片
+- `web/dist/favicon-512.png`: 图片
+- `web/dist/favicon.ico`: 图标
+- `web/dist/hub.html`: 页面
+- `web/dist/index.html`: 页面
+- `web/dist/logo.png`: 图片
+- `web/dist-pages/apple-touch-icon.png`: 图片
+- `web/dist-pages/assets/base-EXsaykvo.js`: @license React
+- `web/dist-pages/assets/features-DaasPlRP.js`: 前端模块
+- `web/dist-pages/assets/hub-DSIbeQBn.js`: 前端模块
+- `web/dist-pages/assets/hub-evNTt_fM.css`: 样式
+- `web/dist-pages/assets/main-C-yvO4rr.css`: 样式
+- `web/dist-pages/assets/main-CLlxe7Or.js`: 前端模块
+- `web/dist-pages/favicon-192.png`: 图片
+- `web/dist-pages/favicon-512.png`: 图片
+- `web/dist-pages/favicon.ico`: 图标
+- `web/dist-pages/hub.html`: 页面
+- `web/dist-pages/index.html`: 页面
+- `web/dist-pages/logo.png`: 图片
+- `web/hub.html`: 页面
+- `web/index.html`: 页面
+- `web/layout.json`: 配置或数据
+- `web/package-lock.json`: 配置或数据
+- `web/package.json`: 配置或数据
+- `web/public/apple-touch-icon.png`: 图片
+- `web/public/favicon-192.png`: 图片
+- `web/public/favicon-512.png`: 图片
+- `web/public/favicon.ico`: 图标
+- `web/public/logo.png`: 图片
+- `web/src/components/App.module.css`: 样式
+- `web/src/components/App.tsx`: 前端模块
+- `web/src/components/Bars.module.css`: 样式
+- `web/src/components/Chip.tsx`: 顶栏状态签: 只读的是 HX-UI Badge, 能点的是 HX-UI Button (ghost xs). 颜色按 data-state 走语义令牌
+- `web/src/components/ContextMenu.module.css`: 样式
+- `web/src/components/ContextMenu.tsx`: 前端模块
+- `web/src/components/DesignPanel.module.css`: 样式
+- `web/src/components/DesignPanel.tsx`: 设计稿面板: design.md 的每一行 = 歌词原文 + 补丁 + 文字描述. 先改设计稿, 再渲染
+- `web/src/components/HubActions.tsx`: 前端模块
+- `web/src/components/Inspector.module.css`: 样式
+- `web/src/components/Inspector.tsx`: 前端模块
+- `web/src/components/LoopPanel.module.css`: 样式
+- `web/src/components/LoopPanel.tsx`: 前端模块
+- `web/src/components/LyricsPanel.module.css`: 样式
+- `web/src/components/LyricsPanel.tsx`: 前端模块
+- `web/src/components/Monitor.module.css`: 样式
+- `web/src/components/Monitor.tsx`: 前端模块
+- `web/src/components/PlacementPanel.module.css`: 样式
+- `web/src/components/PlacementPanel.tsx`: 前端模块
+- `web/src/components/RefPanel.module.css`: 样式
+- `web/src/components/RefPanel.tsx`: 前端模块
+- `web/src/components/StatusBar.tsx`: 前端模块
+- `web/src/components/Timeline.module.css`: 样式
+- `web/src/components/Timeline.tsx`: 前端模块
+- `web/src/components/TopBar.tsx`: 前端模块
+- `web/src/components/Transport.module.css`: 样式
+- `web/src/components/Transport.tsx`: 前端模块
+- `web/src/global.css`: 样式
+- `web/src/hooks/useHiDpiCanvas.ts`: HiDPI 画布: ResizeObserver 量 CSS 尺寸, canvas.width/height = 设备像素 (优先 devicePixelContentBoxSize
+- `web/src/hooks/useSize.ts`: Agent Notes: studio 画布尺寸
+- `web/src/hub/HubApp.tsx`: 前端模块
+- `web/src/hub/LibraryTree.tsx`: 前端模块
+- `web/src/hub/ProjectCard.tsx`: 前端模块
+- `web/src/hub/hub.css`: 样式
+- `web/src/hub/main.tsx`: 前端模块
+- `web/src/lib/actions.ts`: 右键菜单 / 快捷键 共用的动作. 写动作一律走 POST /api/review, 页面本身不写盘
+- `web/src/lib/api.ts`: out.ass 用到但 fonts 目录里对不上名字的字体 (服务端算, 忽略大小写比族名/全名/PostScript 名). libass 会用后备字体画: 能显示, 字形可能不对. 不是 fatal
+- `web/src/lib/base.ts`: 多工程验收台: 页面在 /s/<番>/<歌>/ 下时, 所有 /api /media 请求都要带这个前缀 (服务端按前缀选工程)
+- `web/src/lib/clock.ts`: 播放时钟: 音频为主时钟, 放在 React 外. 组件用 subscribe 订阅, 每帧回调, 不触发 React 重渲染
+- `web/src/lib/octopus.ts`: 定制版 libass (SubtitlesOctopus + VSFilterMod 扩展的 wasm), 与 render_octopus.py 出片同一份文件, 由服务的 /octopus/ 发出
+- `web/src/lib/placement.ts`: 位置预设的前端动作: 只调服务端 (GET 预览 / POST 应用), 不算坐标
+- `web/src/lib/sel.ts`: 歌词选区 (文本编辑器口径, 字粒度). 位置 = 全曲字的全局下标 g. 纯函数, 不依赖 React
+- `web/src/lib/store.ts`: 前端模块
+- `web/src/lib/timelineDraw.ts`: 时间线静态层 (刻度 / 轨底 / 片段 / 波形 / 节拍 / 标注 / 密度) 的绘制. 只读入参, 不碰 store, 从 Timeline.tsx 拆出
+- `web/src/lib/timelineRows.ts`: 时间线的轨道布局 (纯函数, 不碰 DOM): 轨高分配, 折叠, FX 滚动窗口, 刻度步长. 从 Timeline.tsx 拆出 (单文件不超过 500 行)
+- `web/src/lib/tracks.ts`: 时间线轨定义 + 轨显示状态 (眼/独显/锁) -> 监视器 ASS 过滤. 轨的归属规则与服务端 analysis.track_of 一致
+- `web/src/main.tsx`: 前端模块
+- `web/src/shared/ExportDialog.tsx`: 前端模块
+- `web/src/shared/PublishDialog.tsx`: 前端模块
+- `web/src/shared/VersionsSheet.tsx`: 前端模块
+- `web/src/shared/format.ts`: 时间 / 大小的显示. 首页和台子共用
+- `web/src/shared/hubApi.ts`: 前端模块
+- `web/tsconfig.json`: 配置或数据
+- `web/tsconfig.tsbuildinfo`: TypeScript 增量构建缓存
+- `web/vendor/hx-ui-2.2.0.tgz`: 文件
+- `web/vite.config.ts`: 开发: vite dev 把接口与资源代理到 python 服务 (, 默认 5199)

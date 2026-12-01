@@ -32,6 +32,10 @@ hx-karaoke music_events.py --inst proj/stems/inst.wav --out proj/review/music-ev
 
 `strength` 是每个起音的归一化强度, 生成器按它决定**单次群发条数**
 
+## 做法 (kfx 新歌)
+
+- `steps/4-kfx/40-music-events/impl/beats.md`: kfx 工程出逐拍网格时读 (规则 19)
+
 ## 产物与过关条件
 
 产物: `proj/review/music-events.json`

@@ -1,0 +1,51 @@
+# scripts/assfx 文件索引
+
+本目录每个文件一行, 说明取自文件头. 由 `scripts/skilldoc/gen_index.py` 生成, 不要手改
+
+- `asset/bake_shapes.py`: 把网络图标渲染成**实心**ASS 绘图路径并缓存
+- `asset/props.py`: 精密图标素材库: 把网络矢量图标落成**可辨认的实心路径**, 而不是手绘拼贴
+- `base/core.py`: ASS 基础: 时间/颜色/透明度格式化, 事件容器, 区域(band)登记, 文件写出
+- `base/geom.py`: 事件包围盒估算(保守): 生成器用它把特效夹进 band, 校验器用它检查越界
+- `base/lyrics.py`: 歌词标注格式解析(一行一句)
+- `base/seeding.py`: Stable, position-independent RNG for assfx (replaces Random(seed+i) and the shared beat rng)
+- `base/svg2ass.py`: SVG -> ASS 绘图代码 (p1) 转换器
+- `check_fx_profile.py`: FX 量下限门禁 (plan.md 4.1). 冻结口径: A 阶段结束后不得为过关修改
+- `compose`: 文件
+- `deco/line.py`: 一条线: 全曲贯穿的单一母题(线 = 主动去连 + 羁绊)
+- `deco/motifs.py`: 意境层与逐词母题: 把"一句 = 1 个意境背景 + 1 主母题 + ≤3 辅助母题"变成可复用的零件
+- `deco/ribbon.py`: 丝带系统 全曲唯一的视觉母题, 铺在[背景层]与[字幕左右两侧]
+- `deco/thread.py`: 两根线的一生 全曲唯一的视觉系统(繋ぐ + 絆)
+- `draw/frames.py`: 预缩放帧序列: 贴图 (\1img) 的生长 / 缩放动画不再用 \fscx \fscy 插值, 改成逐段换一张预先缩好的图
+- `draw/glyph.py`: 字形来源: 取字体里一个字的真实轮廓, 转成 ASS \p1 路径 (精确, 不采样成折线)
+- `draw/image.py`: 图片层: 把抠好的 PNG 用 `\1img` 贴进 ASS, 在卡点/特定位置出现
+- `draw/kit/battle.py`: 破坏/战斗与魔法/学识: 硬边, 放射, 同心环一类"有攻击性/仪式感"的母题
+- `draw/kit/nature.py`: 基本形, 光效与自然物: 可参数化的几何语汇(圆/环/弧/星/花/叶/雪...)
+- `draw/kit/prims.py`: 数值格式与点集变换
+- `draw/kit/props2.py`: 工具与场景道具: 路径仿射/包围盒助手, 以及翼/兔/音符/鸟居/烟花等具象物件
+- `draw/legible.py`: 具象素材的可读下限 (known-gaps #12 已定方向: 低于下限就换母题形式, 不是继续调参)
+- `draw/motif_gap.py`: 母题压字: 贴进 ASS 的图 (\1img) 到同时显示的歌词字形的间隙
+- `draw/resolve.py`: 形状写法 -> ASS 路径. 设计中间表示 (layer/ir.py) 里的 motif.shape 一律经这里解析
+- `draw/shapes.py`: 矢量绘图库(ASS \p1 绘图代码)的**聚合入口**
+- `layer/carry.py`: 句间承接 (carry): 让相邻句共用一个视觉变量, 使整首读作连续体
+- `layer/compose.py`: 组合器: 设计中间表示 -> Generator 要的 PHRASES 与 FXMAP. 每句 = 主母题 x 语法 + 辅助母题 x 语法 + 与上一句的关系
+- `layer/fx.py`: 受 band 约束的特效发射器. 所有绘图/光效都经过 FX.shape, 它会
+- `layer/fx_motion.py`: FX 的专业手法三件套 (swoop / flutter / orbit). 从 fx.py 拆出, 让单文件不超 300 行 (铁律 4d)
+- `layer/gen.py`: 生成器通用骨架: 逐句出入场窗口规划 + 渲染 + band 登记 + 卡片(标题/间奏/片尾)+ 常用小工具
+- `layer/grammar.py`: 组合法: 一个母题 (形状) 按一种语法铺进一句. 母题管 "画什么", 语法管 "怎么出现", 两者正交, 换一个就是另一种语言
+- `layer/ir.py`: 设计中间表示 (design IR): 把 "这首歌的设计语言" 写成数据, 生成器按它组合原语, 不再每句手写一次性函数
+- `layer/manifest.py`: 单元清单: 生成器自己声明有哪些单元, 每个单元有哪些参数, 每个参数怎么调
+- `layer/music/beat.py`: 卡点层 (beat layer): 跟着**音乐事件**走的特效层, 不跟字
+- `layer/music/beat_events.py`: 音乐事件表: music_events.py 的产物 (review/music-events.json)
+- `layer/music/beat_shapes.py`: 卡点层的图形族与色族: 从烘焙素材注入
+- `layer/music/bg.py`: 背景层: 由**镜头 / 情感 / 番剧符号**三者驱动的一层
+- `layer/overrides.py`: 参数层: 预览台写的 overrides.json 经环境变量 ASSFX_OVERRIDES 喂给生成器
+- `layer/provenance.py`: 母题来源记录: 每句实际发射了哪些主母题 (known-gaps #14 "一句两套主母题" 的代码侧查法)
+- `layer/trace.py`: 代码依赖追踪: 生成每个单元期间执行了工程内哪些函数. 验收台的 G2 靠它在改代码前预测影响集
+- `presets/motions.json`: 配置或数据
+- `presets/themes.json`: 配置或数据
+- `tests/test_compose.py`: 组合式生成 / 形状来源 / 母题来源门禁 / 指纹 的自测. 跑法 (skill 根目录): PYTHONPATH=scripts python3 -m unittest
+- `tests/test_fx_profile.py`: check_fx_profile 测试. 跑法: python3 -m unittest <本文件> -v (仓库根目录下)
+- `text/anim.py`: 歌词动画: 逐字生命周期(入场 → 停留 → 退场)+ 卡拉OK 高亮
+- `text/color.py`: 配色叙事: 段落色系 + 句内多色
+- `text/layout.py`: 排版: 逐字 \an5\pos 坐标(fontTools 读取 advance, 按 libass 缩放规则 fs/(winAscent+winDescent))
+- `text/placement.py`: 歌词位置预设 (placement.json) -> 字带坐标. 纯计算: 不读写 ASS, 不 import 生成器

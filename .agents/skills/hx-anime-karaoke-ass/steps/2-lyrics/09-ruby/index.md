@@ -15,7 +15,7 @@ hx-karaoke calibrate_ruby.py --fontsdir fonts --jp "Shippori Mincho B1" --jp-fs 
    --cn "LXGW WenKai Medium" --cn-fs 50 --jp-y 915 --ruby-gap 5 --cn-gap 20 --out proj/calib.json
 ```
 
-字号建议(1080p): 日文墨迹高 ~55px(Shippori fs84)、注音 ~19px(fs34)、中文 ~34px(文楷 fs50); 歌词块放在 y≈866~1000, 下边距 ≥80px
+字号建议(1080p): 日文墨迹高 ~55px(Shippori fs84), 注音 ~19px(fs34), 中文 ~34px(文楷 fs50); 歌词块放在 y≈866~1000, 下边距 ≥80px
 
 ## 判据
 

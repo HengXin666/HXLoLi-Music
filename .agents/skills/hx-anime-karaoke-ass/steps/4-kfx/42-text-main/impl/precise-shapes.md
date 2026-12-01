@@ -36,7 +36,7 @@ f.shape(5, t0, t1, x, y, draw=d, c1="#FFFFFF", c3="#2030A0", bord=1.2)
 
 ### 坑一: 不要手写 SVG 解析器
 
-先手写了一个支持 M/L/H/V/C/S/Q/T/A/Z 的解析器, 实测渲染时 bicycle / window / moon-stars 出现**实心团块**(环的孔被填死)、tree / music-note 形状错乱  相对指令与圆弧的方向处理有隐 bug, 改了两轮仍不对. **改用 `svgelements`(纯 python, 一个包)后一次通过. **
+先手写了一个支持 M/L/H/V/C/S/Q/T/A/Z 的解析器, 实测渲染时 bicycle / window / moon-stars 出现**实心团块**(环的孔被填死), tree / music-note 形状错乱  相对指令与圆弧的方向处理有隐 bug, 改了两轮仍不对. **改用 `svgelements`(纯 python, 一个包)后一次通过. **
 
 安装(skill 的 venv 里)
 
@@ -61,7 +61,6 @@ ASS 的 `\p1` 只认 `m` / `l` / `b`. 用折线近似曲线最简单, 且**不�
 
 `svg2ass.fetch()` 下载的 SVG 原件缓存到 `ASSFX_SVG_CACHE`, 未设时用`~/.cache/hx-anime-karaoke-ass/svg`(键 = url 的 sha1 前 16 位). 同名不重复下载, 可离线复现
 
-**不许把缓存放回 skill 里**: 缓存是某一次运行的产物, 写进 skill 就等于把"某个工程的素材"
-永久混进 skill 本体  换首歌时旧图形还在, 删都分不清哪些该留. skill 只放代码与契约, 不带任何一次运行的痕迹. 要换图形直接删缓存里对应文件即可
+**不许把缓存放回 skill 里**: 缓存是某一次运行的产物, 写进 skill 就等于把"某个工程的素材" 永久混进 skill 本体  换首歌时旧图形还在, 删都分不清哪些该留. skill 只放代码与契约, 不带任何一次运行的痕迹. 要换图形直接删缓存里对应文件即可
 
 同理, **烧好的图形(`bake_shapes.py` 的产物 `shapes.json`)属于工程**, 用 `--out proj/assets/shapes.json` 写进工程目录; 脚本会拒绝把 `--out` 指向 skill 内部

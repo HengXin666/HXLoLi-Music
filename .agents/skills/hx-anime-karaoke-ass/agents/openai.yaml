@@ -1,0 +1,6 @@
+interface:
+  display_name: "HX Anime Karaoke ASS"
+  short_description: "番剧与同人曲的卡拉OK 特效字幕"
+  default_prompt: "Use $hx-anime-karaoke-ass to make a karaoke effect ASS for this song"
+policy:
+  allow_implicit_invocation: false

@@ -22,4 +22,24 @@
 
 ## 盲审为什么必须是子代理
 
-主代理是设计者, **会替自己的设计找理由**. 2026-10-03 的实测: 门禁 6/6 通过、自评"效果更好了", 用户看完连提三次问题. 盲审的价值不是"多一双眼睛", 是**切断作者为自己辩护这条路径**  子代理没参与设计, 它读到的只有判据与数字
+主代理是设计者, **会替自己的设计找理由**. 2026-10-03 的实测: 门禁 6/6 通过, 自评"效果更好了", 用户看完连提三次问题. 盲审的价值不是"多一双眼睛", 是**切断作者为自己辩护这条路径**  子代理没参与设计, 它读到的只有判据与数字
+
+## 本组文件
+
+每个文件一行, 由 `scripts/skilldoc/gen_index.py` 生成, 不要手改
+
+- `12-station/impl/cands.md`: 候选 (换一个构想 -> 挑选 -> 冻结)
+- `12-station/impl/deps-code.md`: 代码依赖与 G2 (验收台 v3)
+- `12-station/impl/issues.md`: issues.json (验收台 v3)
+- `12-station/impl/manifest.md`: 清单契约: 生成器怎么接入参数层
+- `12-station/impl/presets.md`: 预设: 有名字, 有理由, 有校验
+- `12-station/index.md`: 12 验收台: 固定产物 + 按单元精确调整
+- `13-validate/impl/checklist.md`: 校验清单与踩坑记录
+- `13-validate/impl/overlap.md`: 卡片/装饰与歌词重叠: 判据与修法
+- `13-validate/impl/selfcheck.md`: kfx 成品交付前的自检
+- `13-validate/index.md`: 13 强制门禁与自动校验
+- `14-inspect/impl/still-compare.md`: still 对照: 与原版逐帧并排
+- `14-inspect/index.md`: 14 抽帧目检: 必须用真渲染器
+- `15-render/index.md`: 15 封装出片
+- `16-blind-review/impl/self-review.md`: 自审: 用户看到之前
+- `16-blind-review/index.md`: 16 盲审(出片前的最后一关, 必须开子代理)

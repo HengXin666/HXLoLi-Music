@@ -8,7 +8,7 @@
 
 ## 为什么必须走它
 
-CTC 强制对齐在**长音与间奏**处会塌缩: 把整段拖长/间奏算给最后几个音拍, 其后的字被整体顺延几秒. 网络逐字歌词(LDDC)的**句内相对关系**是权威的(实测与作者手工调准的音拍句内间隔差中位 5ms). 最坏实例、完整实测数据与四条不许丢的纪律见 `impl/collapse.md`
+CTC 强制对齐在**长音与间奏**处会塌缩: 把整段拖长/间奏算给最后几个音拍, 其后的字被整体顺延几秒. 网络逐字歌词(LDDC)的**句内相对关系**是权威的(实测与作者手工调准的音拍句内间隔差中位 5ms). 最坏实例, 完整实测数据与四条不许丢的纪律见 `impl/collapse.md`
 
 ## 命令
 
@@ -20,11 +20,11 @@ hx-karaoke kf_timing.py align --project proj --auto proj/timing_auto.json --out 
 hx-karaoke kf_timing.py verify --project proj --a proj/timing_kf.json --b proj/timing.json
 ```
 
-产物: `kf.json`(原始逐字)、`timing_kf.json`(融合结果)、`review/kf-report.md`(塌缩行清单 + 逐行偏移表)
+产物: `kf.json`(原始逐字), `timing_kf.json`(融合结果), `review/kf-report.md`(塌缩行清单 + 逐行偏移表)
 
 ## 三条不许丢的纪律
 
-**全部行取中位求偏移、绝不逐行定锚、对齐坐标系用显示文本 `surf`**  每条的实测数字与理由见 `impl/collapse.md`. 换实现时这三条最容易丢, 丢了精度会退回纯 CTC 的水平
+**全部行取中位求偏移, 绝不逐行定锚, 对齐坐标系用显示文本 `surf`**  每条的实测数字与理由见 `impl/collapse.md`. 换实现时这三条最容易丢, 丢了精度会退回纯 CTC 的水平
 
 ## `--source` 怎么选(覆盖关系, 不是投票关系)
 

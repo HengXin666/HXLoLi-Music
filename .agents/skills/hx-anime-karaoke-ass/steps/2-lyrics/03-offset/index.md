@@ -6,7 +6,7 @@
 
 ## 为什么必须做
 
-网络歌词的时间轴是 CD/完整版的, 与手上这份 MV 常差 0.1~0.5s(前奏剪辑不同、是否含 TV 前奏). 不做这一步, 整首歌的字幕会统一偏早或偏晚
+网络歌词的时间轴是 CD/完整版的, 与手上这份 MV 常差 0.1~0.5s(前奏剪辑不同, 是否含 TV 前奏). 不做这一步, 整首歌的字幕会统一偏早或偏晚
 
 **用语音测, 不用画面测**  识别**时间**, 不识别**文字**
 
@@ -24,7 +24,7 @@ hx-karaoke calibrate_offset.py --lyrics proj/lyrics.txt --vocals proj/stems/voca
 
 ## 判据
 
-产物里给三个数: **中位差**(= 第 05 步 `--offset` 的值)、**离散度**(Δ 的 p90−p10)、**verdict**
+产物里给三个数: **中位差**(= 第 05 步 `--offset` 的值), **离散度**(Δ 的 p90−p10), **verdict**
 
 - 离散度 >0.8s → 先读 `impl/verdict.md`. **不许手改 verdict 字段**, 要先看 `step_jump`: 实测有一次能量法与 CTC 法的中位差一致到 1ms, 但离散度双双 FAIL, 逐行看是正负交替的**方法噪声**, 不是剪辑差异. 真剪辑差异长的是"一处阶跃"的样子
 - 真判定为「不是同一剪辑」时 → 换一份同源时间轴, 或退回人工听写并写 why, **不许硬套**
@@ -32,4 +32,4 @@ hx-karaoke calibrate_offset.py --lyrics proj/lyrics.txt --vocals proj/stems/voca
 
 ## 产物与过关条件
 
-`proj/offset.json`: 来源级别合法、中位差与离散度都在产物里、verdict 写明通过的是哪条通道. `check_gates.py --stage render` 会查这个文件
+`proj/offset.json`: 来源级别合法, 中位差与离散度都在产物里, verdict 写明通过的是哪条通道. `check_gates.py --stage render` 会查这个文件

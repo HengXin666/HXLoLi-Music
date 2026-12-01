@@ -36,7 +36,7 @@
 
 ## 候选与前后对比的文件
 
-台子要能播放候选, 所以候选是文件, 不是一句描述:
+台子要能播放候选, 所以候选是文件, 不是一句描述
 - `review/accept/cands/<问题 id>/A.ass`, `B.ass` (C 可选): 每个都是完整的 out. `resolve --candidates A,B` 在文件不全时拒收
 - `review/accept/cands/<问题 id>/before.ass`: 改前的 out. proposed 条目有它时, 台子显示 "看改前"
 - 需人判 (自审 gate --handoff 写入) 要配 2 个候选. 没有文件时台子标 "缺候选", 不让选

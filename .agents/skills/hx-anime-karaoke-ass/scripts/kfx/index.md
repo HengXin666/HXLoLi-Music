@@ -1,0 +1,97 @@
+# scripts/kfx 文件索引
+
+本目录每个文件一行, 说明取自文件头. 由 `scripts/skilldoc/gen_index.py` 生成, 不要手改
+
+- `fingerprint.py`: 跨作品特效指纹: 防止不同的歌长成一个样 (组合式生成的副作用就是同质化, 这里给它一把尺子)
+- `kfx_README.md`: kfx: 本 skill 唯一的特效生成器
+- `kfx_art.py`: kfx art: the things from the show that a motif carries (物象), drawn as ASS vector layers
+- `kfx_audit.py`: kfx audit: measure the music layers before design, and the finished ASS against them after
+- `kfx_build.py`: Python 模块
+- `kfx_check.py`: kfx check: gates every kfx output must pass before it is shown or published. Exit code 1 on any failure
+- `kfx_core.py`: kfx core: song-agnostic karaoke renderer
+- `kfx_crys_kit.py`: kfx crystal kit: the drawing parts the crystal verbs share (kfx_verbs_mvcrys 晶肤, kfx_verbs_ice_ridge 晶棱; kfx_v
+- `kfx_design.py`: kfx design.md parser + validator. Format and verb table: kfx_README.md
+- `kfx_draw.py`: kfx verbs: generic actions the singer ("我") does to words. Each verb works at two scales where it makes sense
+- `kfx_formkit.py`: kfx formkit: shapes and timing helpers shared by the 物象字 verbs (kfx_verbs_light / _sea / _life / _gene). (son
+- `kfx_glyph.py`: kfx glyph: cut pieces and per-glyph rendering (all layers through one timeline)
+- `kfx_glyphart.py`: kfx glyphart: a glyph as drawable parts (strokes / components), read from the font file. (song-agnostic)
+- `kfx_hit.py`: kfx hit: glyph-scale building blocks shared by verbs (cuts, impulses, blades, sparks)
+- `kfx_ice_base.py`: kfx ice base: what the 冰晶 verbs share (kfx_verbs_ice 霜华, kfx_verbs_ice_ridge 晶棱, kfx_verbs_ice_glass 晶化) and t
+- `kfx_ink.py`: Ink boxes of what libass draws, measured from the font files (not guessed from the font size)
+- `kfx_keyprobe.py`: kfx_keyprobe.py (坑 43). Run from python3 kfx_keyprobe.py <proj> [build args]: build with kfx_core
+- `kfx_legibility.py`: kfx_legibility: fill vs edge contrast of every lyric glyph event (字体配色模板, )
+- `kfx_legible.py`: 字体配色模板: one palette per line colour that stays readable on any frame
+- `kfx_lyrics.py`: hx-kara 4 lyrics model: lyrics.txt + timing.json -> Line / Glyph / Ruby
+- `kfx_motif.py`: kfx motif (物象): small things from the show that live next to a line, and move on the beat
+- `kfx_mv.py`: kfx mv: read the picture under the lyrics (the MV / base video) so effects can answer it without repeating it
+- `kfx_mvlink.py`: kfx mvlink: the lyrics answer the picture under them (mv_shots.json from kfx_mv.py) without drawing it again
+- `kfx_mvparticles.py`: kfx mvparticles: read the MV's own bullets, lasers, fireflies and sparkles frame by frame, so a line can carry
+- `kfx_pitch.py`: kfx pitch: the sung pitch of every mora, for verbs that draw the melody (晶棱). (song-agnostic)
+- `kfx_residue.py`: kfx_residue.py (坑 45). python3 kfx_residue.py <out.kfx.ass> [--manifest m.json] [--json f] [--px 40] [--fonts
+- `kfx_scroll.py`: kfx scroll: 离场时机 换句滚动 (坑 47). REJECTED by the user 2026-11-26 ("换句滚动 is bad": two rows at each hand-over
+- `kfx_shatter.py`: kfx shatter: every line change breaks the old line into shards cut out of its own glyphs, differently every ti
+- `kfx_song.py`: kfx3: song loading, layout, skin, schedule. Song-agnostic: every number comes from design globals or defaults
+- `kfx_sync.py`: kfx_sync: 查字幕和人声/节拍对不对得上, 并按证据修. (通用工具, 任何一首歌都能用)
+- `kfx_tailprobe.py`: kfx_tailprobe.py (坑 44). Run from python3 kfx_tailprobe.py <proj> [--out /tmp/x.ass] [--margin 0
+- `kfx_test.py`: kfx self test. Run after ANY change to python3 kfx_test.py [--full]
+- `kfx_timecheck.py`: kfx_timecheck: 找出 timing.json 里 "没对齐只是插值" 的行, 用 CTC 锚点重排, 再出频谱图人工复核. (通用工具)
+- `kfx_units.py`: kfx_units: make timing.json's units match kfx's tokens (README 坑 12), for any song
+- `kfx_verbs.py`: kfx verbs: the verb table (design word -> function), line exits. Verb bodies live in kfx_verbs_cut / kfx_verbs
+- `kfx_verbs_body.py`: kfx verbs (2/2): body, prop and atmosphere verbs
+- `kfx_verbs_crysgrow.py`: kfx verbs: crystal closing in on the words and bursting off them (晶侵 晶缠) - the v7 growth, kept as it was
+- `kfx_verbs_cut.py`: kfx verbs (1/2): cutting and pushing verbs
+- `kfx_verbs_door.py`: kfx door verb (adrenaline! ! ! , エロマンガ先生 ED, 2026-11-28; split from kfx_verbs_laundry to keep files <= 300 lines)
+- `kfx_verbs_eiki.py`: kfx eiki verbs: the judge of 華鳥風月 (2026-11-29; generic, no song text inside)
+- `kfx_verbs_fizz.py`: kfx fizz verbs (adrenaline! ! ! v2, 2026-11-28; generic, no song text inside)
+- `kfx_verbs_flare.py`: kfx verbs: a light crystal born under the words that runs ahead of the singing and rises out beside them
+- `kfx_verbs_form.py`: kfx verbs: 物象字 and 结晶 (2026-11-24, first used on 罪恶王冠 OP2). Song-agnostic; the choice of word is the design's
+- `kfx_verbs_fuugetsu.py`: kfx fuugetsu verbs: 鳥 風 月 of 華鳥風月 (split from kfx_verbs_kachou to keep files <= 300 lines; see its doc)
+- `kfx_verbs_gc.py`: kfx verbs: invented for 罪恶王冠 OP2 "The Everlasting Guilty Crown" (EGOIST, 2026-11-24). Any later song may use t
+- `kfx_verbs_gene.py`: kfx verbs: 物象字 from 罪恶王冠's own world - the genome of the King's power and the snow of the Lost Christmas
+- `kfx_verbs_gensokyo.py`: kfx Gensokyo verbs I (东方"果てなき風の軌跡さえ" v4, 2026-11-27; generic, no song text inside)
+- `kfx_verbs_gensokyo2.py`: kfx Gensokyo verbs II (东方"果てなき風の軌跡さえ" v4, 2026-11-27; generic, no song text inside)
+- `kfx_verbs_glyphfx.py`: kfx verbs: the glyph's own surface takes the light / texture of the shot it is sung in (v9, 2026-11-26). Song-
+- `kfx_verbs_hope.py`: kfx verbs: light that ends a song well - a line leaves into light instead of breaking, a line comes out of lig
+- `kfx_verbs_ice.py`: kfx verbs: 冰晶 on the words themselves, in three strengths, for a song whose best phrase comes back several tim
+- `kfx_verbs_ice_glass.py`: kfx verbs: 晶化 (the third and strongest 冰晶 on the words; see kfx_verbs_ice for why and the order). Split out 20
+- `kfx_verbs_ice_ridge.py`: kfx verbs: 晶棱 (the second of the 冰晶 strengths; see kfx_verbs_ice for why and the order). Split out 2026-11-25
+- `kfx_verbs_ink.py`: kfx ink verbs (东方"果てなき風の軌跡さえ" v5, 2026-11-27; generic, no song text inside)
+- `kfx_verbs_judge.py`: kfx judge verbs: line-specific effects of 華鳥風月 (2026-11-29 trial; see
+- `kfx_verbs_kachou.py`: kfx kachou verbs: 華 鳥 風 月 (華鳥風月, 2026-11-29; generic, no song text inside)
+- `kfx_verbs_kachou2.py`: kfx verbs: 華鳥風月 v4 (2026-11-29). Song-agnostic, default off; times come from the design (the MV's own frames
+- `kfx_verbs_kachou3.py`: kfx verbs: 華鳥風月 v5 (2026-11-29), the 映姫 entrance at 0:52-1:01 read frame by frame at 12 fps
+- `kfx_verbs_kachou4.py`: kfx verbs: 華鳥風月 v7 (2026-11-29), AE-style lettering baked frame by frame: the glyph itself is one animation
+- `kfx_verbs_kachou5.py`: kfx verbs: 華鳥風月 v9-v10 (2026-11-29), one design language taken from the MV's own title logo (a bold mincho, a
+- `kfx_verbs_kachou6.py`: kfx verbs: 華鳥風月 v11 (2026-11-30), drawn scene effects, every one placed by the seconds it lasts, never over th
+- `kfx_verbs_kalei.py`: kfx kaleidoscope view (朝焼けのスターマイン v3.3, 2026-11-28; generic, no song text inside)
+- `kfx_verbs_laundry.py`: kfx laundry verbs (adrenaline! ! ! , エロマンガ先生 ED, 2026-11-28; generic, no song text inside)
+- `kfx_verbs_life.py`: kfx verbs: 物象字 of living things - a word that grows, a word that looks. (2026-11-25, first used on 罪恶王冠 OP2 v5
+- `kfx_verbs_light.py`: kfx verbs: 物象字 of light - the light a word holds, without fire. (2026-11-25, first used on 罪恶王冠 OP2 v5)
+- `kfx_verbs_magic.py`: kfx magic verbs I (东方"果てなき風の軌跡さえ" v2, 2026-11-27; generic, no song text inside)
+- `kfx_verbs_magic2.py`: kfx magic verbs II (东方"果てなき風の軌跡さえ" v2, 2026-11-27; generic, no song text inside)
+- `kfx_verbs_memory.py`: kfx memory verbs (今井麻美"朝焼けのスターマイン", プラスティック·メモリーズ ED, 2026-11-28; generic, no song text inside)
+- `kfx_verbs_memory2.py`: kfx memory verbs II (朝焼けのスターマイン v2, 2026-11-28; generic, no song text inside)
+- `kfx_verbs_memory3.py`: kfx memory verbs III (朝焼けのスターマイン v3, 2026-11-28; generic, no song text inside)
+- `kfx_verbs_memory4.py`: kfx memory verbs IV (朝焼けのスターマイン v3, 2026-11-28; generic, no song text inside). See kfx_verbs_memory3
+- `kfx_verbs_memory5.py`: kfx memory verbs V (朝焼けのスターマイン v3.1, 2026-11-28; generic, no song text inside)
+- `kfx_verbs_mv.py`: kfx MV-object verbs I (东方"果てなき風の軌跡さえ" v3, 2026-11-27; generic, no song text inside)
+- `kfx_verbs_mv2.py`: kfx MV-object verbs II (东方"果てなき風の軌跡さえ" v3, 2026-11-27; generic, no song text inside). Same rules as
+- `kfx_verbs_mvact.py`: kfx verbs: the words act out what the picture is doing (mvact). Song-agnostic; every time comes from the desig
+- `kfx_verbs_mvclimax.py`: kfx verbs: two more things the shot does in the climaxes, done by the words (v9, 2026-11-26; method of kfx_ver
+- `kfx_verbs_mvcrys.py`: kfx verbs: crystal actions the picture performs, done by the words (song-agnostic; times come from the design)
+- `kfx_verbs_mvfield.py`: kfx MV particle field (东方"果てなき風の軌跡さえ" v6, 2026-11-27; generic, reads <工程>/mv_particles.json)
+- `kfx_verbs_mvscene.py`: kfx verbs: more of what the shot does, done by the words (v8, 2026-11-26; same method as kfx_verbs_mvact: per
+- `kfx_verbs_mvsync.py`: kfx MV-sync verbs (adrenaline! ! ! v3, 2026-11-29; generic, no song text inside)
+- `kfx_verbs_pop.py`: kfx verbs (4/4): pop-telop verbs, first invented for ろりこんでよかった~ (猫飴's PV: the lyric IS the picture, in
+- `kfx_verbs_ripple.py`: kfx ripple (东方"果てなき風の軌跡さえ" v6.1, 2026-11-27; generic, no song text inside)
+- `kfx_verbs_sagiri.py`: kfx sagiri verbs (adrenaline! ! ! v2, 2026-11-28; generic, no song text inside)
+- `kfx_verbs_sea.py`: kfx verbs: 物象字 of water - the water radical (氵) becomes the sea. (2026-11-25, first used on 罪恶王冠 OP2 v5)
+- `kfx_verbs_stage.py`: kfx verbs (3/3): stage verbs, first invented for ときめきアン·ドゥ·トロワ♪ (three girls skipping, counting
+- `kfx_verbs_wind.py`: kfx verbs invented for 东方"果てなき風の軌跡さえ" (2026-11-27), all generic (no song text inside)
+- `music_events.py`: 音乐事件表: 把伴奏抽成"卡点层"的时间基
+- `score/score_ass.py`: ASS 侧读取: 解析 Dialogue 与 `; assfx-band:` 表, 以及几何/色彩的小工具
+- `score/score_kfx.py`: KFX 自检打分: 把散在各处的设计判据算成**一张表 + 一个总分**
+- `score/score_meta.py`: A/B 两组判据: 设计表 15 格格式 + 素材来源
+- `score/score_render.py`: C~F 四组判据: 密度与层次 / 色彩 / 层的时间基 / 生成器结构
+- `shape_gallery.py`: 把 assfx.draw.shapes 里的图形平铺渲染成一张图, 检查造型(hx-karaoke shape_gallery.py out.png [--ffmpeg ffmpeg])
+- `voices.py`: 声部归属检测: 每个音拍是"独唱 / 多层次(齐唱·和声) / 无可靠人声", 供句内配色用

@@ -4,7 +4,7 @@
 
 ## 接入要做的几件事
 
-用 `Generator` 的工程 (模板与示例都是) 只需三处:
+用 `Generator` 的工程 (模板与示例都是) 只需三处
 
 1. 有名字的色组: `register_theme("SUN", TH(...), why="夕阳, 暖色室内")`. 改色只能在有名字的色组之间切, 交付说明才写得出 "由 SKY 改为 SUN"
 2. 配方标注: `@recipe(why="...", knobs=[knob("drops", 2, 0, 6, 1, "每字光线数")])`. 配方里用 `f.opt("drops", 2)` 读. 没标注的 `fx_*` 也会登记, 只是没有专属旋钮
@@ -38,12 +38,12 @@
 | 随机 | `salt` | 只重抽本单元 |
 | 段 | `level` `family` `enabled` | 卡点密度等级, 色族, 关掉本段 |
 
-统一旋钮不是每个配方都有效. `density` 只作用于 `f.burst` / `f.drift` (发射粒子). `size` 与 `alpha` 只作用于 `f.shape` (画图形).
-- FX 运行时记下用到的旋钮. 清单按单元写成 `knobs_used`.
-- 预览台面板只显示 `knobs_used` 里的统一旋钮. 已有覆盖的旋钮仍显示, 用来点"默认"清掉.
-- 服务端拒收对没用到的旋钮的改动. 理由: 拖一个没反应的滑块比没有这个滑块更糟.
-- 清单没有 `knobs_used` (老版 assfx) 时, 全部显示, 不拒收.
-- 段与卡片要用 `G.segment()` / `G.card_unit()` 返回的 `knobs` 建 FX. 这样用到的旋钮才记回本单元.
+统一旋钮不是每个配方都有效. `density` 只作用于 `f.burst` / `f.drift` (发射粒子). `size` 与 `alpha` 只作用于 `f.shape` (画图形)
+- FX 运行时记下用到的旋钮. 清单按单元写成 `knobs_used`
+- 预览台面板只显示 `knobs_used` 里的统一旋钮. 已有覆盖的旋钮仍显示, 用来点"默认"清掉
+- 服务端拒收对没用到的旋钮的改动. 理由: 拖一个没反应的滑块比没有这个滑块更糟
+- 清单没有 `knobs_used` (老版 assfx) 时, 全部显示, 不拒收
+- 段与卡片要用 `G.segment()` / `G.card_unit()` 返回的 `knobs` 建 FX. 这样用到的旋钮才记回本单元
 
 ## 不开放的参数
 
@@ -57,7 +57,7 @@
 
 ## 覆盖文件
 
-`review/station/overrides.json`:
+`review/station/overrides.json`
 
 ```json
 {"format": "assfx-overrides", "version": 1,
