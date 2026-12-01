@@ -1,5 +1,6 @@
-import { withBase } from '../lib/base';
+import { PAGES, withBase } from '../lib/base';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { TriangleAlert } from 'lucide-react';
 import { api, type PlaceBlock, type PlaceLine } from '../lib/api';
 import { clock } from '../lib/clock';
 import { createOctopus, type OctoHandle } from '../lib/octopus';
@@ -308,7 +309,7 @@ export default function Monitor() {
       <div className={s.frame} style={{ left: rOut.x, top: rOut.y, width: rOut.w, height: rOut.h }} data-testid="frame-out" data-stale={assErr || offline ? 'y' : undefined}
         onContextMenu={(e) => onCtx(e, rOut)}>
         {src && <video ref={vidOut} className={s.video} src={src} muted playsInline preload="auto" style={mvStyle} data-mv-off={!mvOn || undefined} data-testid="video-out" />}
-        {!src && <div className={s.noVideo} data-testid="no-video"><span>{project?.static ? '发布库 · 只渲染字幕' : '没有片源 · 只渲染字幕'}</span></div>}
+        {!src && <div className={PAGES ? `${s.noVideo} ${s.pagesBlack}` : s.noVideo} data-testid="no-video"><span>{PAGES ? 'MV 仅在本地运行 · 这里只渲染字幕' : project?.static ? '发布库 · 只渲染字幕' : '没有片源 · 只渲染字幕'}</span></div>}
         <canvas ref={cvOut} className={s.subs} data-hidpi="monitor" data-testid="subs-out" data-halt={out.halt || undefined}
           style={{ visibility: showOut && !previewing ? 'visible' : 'hidden', clipPath: outClip }} />
         {previewing && <canvas ref={cvPrev} className={s.subs} data-hidpi="monitor-preview" data-testid="monitor-preview" data-halt={out.halt || undefined}
@@ -331,7 +332,7 @@ export default function Monitor() {
         </svg>
         {previewing && (
           <div className={s.prevNote} data-testid="preview-note" role="note" data-at={placeCand?.v === 'top' ? 'bottom' : 'top'}>
-            <b>⚠ 近似预览</b><span>{(placeNote || '').replace(/^近似预览[,，]\s*/, '').replace(/[,，]\s*/g, ' · ')}</span>
+            <b><TriangleAlert size={12} aria-hidden style={{ verticalAlign: '-2px', marginRight: 4 }} />近似预览</b><span>{(placeNote || '').replace(/^近似预览[,，]\s*/, '').replace(/[,，]\s*/g, ' · ')}</span>
           </div>
         )}
         {compare === 'wipe' && (

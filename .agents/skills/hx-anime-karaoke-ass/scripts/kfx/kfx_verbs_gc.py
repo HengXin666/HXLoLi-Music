@@ -1,10 +1,11 @@
 """kfx verbs: invented for 罪恶王冠 OP2 「The Everlasting Guilty Crown」 (EGOIST, 2026-11-24). Any later song may use them,
 but they come from this show, so a song that is not about it should not.
 
-    晶    the theme object (every line): a cluster of the Apocalypse Virus crystal stands at each end of the sentence
+    晶    a cluster of the Apocalypse Virus crystal at each end of a sentence (bookends). 2026-11-24 the user rejected it
+          on every line ("冰晶反复使用、单调"); the song now crystallises along the lyric path instead (晶径, kfx_verbs_form)
     虚空  the main course (胸の中にある x4): the Void is drawn out of the word, the King's power
-    王冠  the title (支配, 罪): the guilty crown is drawn above the word and put on it
     差    いのり's red (差し色): one word in the blue world turns her red
+    (王冠, a crown drawn above the ruby, was removed 2026-11-24: "太粗糙". The crown is now the word's own head: 字冠.)
 
 Sources: the show (Lost Christmas: Tokyo overgrown with violet hexagonal crystals; Shu reaching into Inori's chest and
 pulling out her Void, a crystal sword, in ribbons of light), the lyric 「真実はあなたの胸の中にある」, the official
@@ -48,10 +49,10 @@ def _crystal(w, h):
     return sil, ridge
 
 
-# Agent Notes: 罪恶王冠 的 4 个动作 (晶 虚空 王冠 差) 出自这部番; 上沿守 K2 (注音上方 40 px), 只画在缝里/句子两端/注音之上
+# Agent Notes: 罪恶王冠 的动作 (晶 虚空 差; 王冠 2026-11-24 删, 改为 kfx_verbs_form 字冠) 出自这部番; 上沿守 K2 (注音上方 40 px), 只画在缝里/句子两端
 # .agents/notes/implemented/feature/2026-11-24-kfx-guilty-crown-verbs.md
 def V_crystal(c):
-    """晶 (主题物件, 每句都有): 这一句的两枚书挡. 句子两端各立一簇结晶 = アポカリプスウイルス (失落的圣诞之后东京长满的
+    """晶 (REJECTED by the user 2026-11-24: 每句都放成了纹样, 坑 29; 设计稿不写, 代码留作参考) 主题物件: 这一句的两枚书挡. 句子两端各立一簇结晶 = アポカリプスウイルス (失落的圣诞之后东京长满的
     紫色六棱晶, 这部番的病根). 开唱前一拍从句子两端的基线长出: 主晶先, 两枚小晶接着 (级联, ease-out); 唱的时候每个小节头
     晶体亮一下再回落 (卡点, 不闪); 行出场那一刻结晶碎成几片落下淡出 (崩壊). 晶体只在句子两端, 不碰字, 不在画面里飘.
     放在这一行第一个补丁上即可 (作用于整行)."""
@@ -225,54 +226,7 @@ def V_void(c):
             L.fx.append(ev(0, hold, hold + dur_out, 'FX', c.name,
                            f"\\an7\\move({x:.1f},{yy:.1f},{x+c.rnd.uniform(-30,30):.1f},{yy+c.rnd.uniform(20,60):.1f})\\org({x:.1f},{yy:.1f})"
                            f"\\bord1\\shad0\\1c{bgr(blade)}\\3c&HFFFFFF&\\alpha&H40&\\blur0.6{_clip(c)}"
-                           f"\\t(0,{ms(dur_out)},\\frz{c.rnd.choice((-1,1))*c.rnd.uniform(30,90):.0f}\\alpha&HFF&)\\p1", poly_d(pc) + "{\\p0}"))
-    _late(L, late)
-
-
-def V_crown(c):
-    """王冠: 罪の王冠 (题名, 官方题辞 "THE SINFUL CROWN I SHALL ADORN"). 唱这个词时, 词的注音上方用晶线画出一顶三尖的王冠
-    (从左到右一笔画完, 在一拍里), 画成后王冠落下一点 "戴" 到词上, 词被压得一沉再回; 王冠留到行出场, 随行淡出.
-    王冠在注音之上, 不碰字."""
-    L = c.line
-    span = _real(c.span)
-    a = span[0].a
-    bt = c.P.get('beat', 0) or 0.69
-    t_on = _beat_after(c, a, 0.25)
-    for g in span:
-        add(g, (t_on - 0.02, {}), (t_on + 0.06, dict(dy=6, sy=-0.06)), (t_on + 0.3, {}))
-
-    def late():
-        x0, x1, y, h = _box(span, a + 0.2)
-        cx = (x0 + x1) / 2
-        size = max(g.size for g in span)
-        W = min(max(x1 - x0, size * 1.4), size * 2.6)
-        H = size * 0.8
-        roof = min(_roof(c, g) for g in span)
-        yb = max(roof + H + 4, y - size * 0.5 - 44)        # bottom of the crown: above the rubies, under the roof
-        pts = [(-W / 2, 0), (-W / 2, -H * 0.7), (-W * 0.25, -H * 0.3), (0, -H), (W * 0.25, -H * 0.3), (W / 2, -H * 0.7), (W / 2, 0)]
-        band = pts + [(W / 2, H * 0.16), (-W / 2, H * 0.16)]
-        P = [(cx + px, yb + py) for px, py in band]
-        hold = min(g.t_out for g in _real(L.glyphs))
-        te = L.t_end
-        col = (236, 196, 106)                       # gold, the only gold in the song: the crown itself
-        draw = t_on - a
-        rv = f"\\clip({cx-W/2-8:.0f},{yb-H-12:.0f},{cx-W/2-8:.0f},{yb+H:.0f})\\t(0,{ms(draw)},\\clip({cx-W/2-8:.0f},{yb-H-12:.0f},{cx+W/2+8:.0f},{yb+H:.0f}))"
-        drop = f"\\t({ms(draw)},{ms(draw+0.1)},\\fscy96)"
-        dark = mix(mix(c.col, VIOLET, .4), BLACK, 0.5)
-        for tags in (f"\\bord5\\1c{bgr(c.col)}\\3c{bgr(c.col)}\\alpha&H80&\\blur6",      # glow
-                     f"\\bord0\\1c{bgr(col)}\\alpha&H30&\\blur0.6",                          # body
-                     f"\\bord2.4\\1a&HFF&\\3c{bgr(dark)}\\blur0.5",                           # dark rim: reads on white
-                     f"\\bord1\\1a&HFF&\\3c{bgr(mix(col, WHITE, .7))}\\blur0.3"):
-            L.fx.append(ev(6, a, te, 'FX', c.name,
-                           f"\\an7\\move(0,-10,0,0,{ms(draw)},{ms(draw+0.08)})\\shad0{tags}{rv}{drop}"
-                           f"\\t({ms(hold-a)},{ms(te-a)},\\alpha&HFF&){_clip(c)}\\p1", poly_d(P) + "{\\p0}"))
-        # three gems on the points, lit one by one as the stroke reaches them
-        for k, (px, py) in enumerate([pts[1], pts[3], pts[5]]):
-            tk = a + draw * (k + 1) / 3.2
-            gem = f"m 0 -9 l 7 0 0 9 -7 0"
-            L.fx.append(ev(6, tk, te, 'FX', c.name,
-                           f"\\an5\\pos({cx+px:.1f},{yb+py-4:.1f})\\bord0\\shad0\\1c{bgr(INORI)}\\bord1.2\\3c{bgr(mix(INORI, BLACK, .5))}\\blur0.4\\fscx40\\fscy40"
-                           f"\\t(0,120,\\fscx100\\fscy100)\\t({ms(hold-tk)},{ms(te-tk)},\\alpha&HFF&){_clip(c)}\\p1", gem + "{\\p0}"))
+                           f"\\t(0,{ms(dur_out)},\\frz{c.rnd.choice((-1,1))*c.rnd.uniform(30,88):.0f}\\alpha&HFF&)\\p1", poly_d(pc) + "{\\p0}"))
     _late(L, late)
 
 
@@ -288,4 +242,4 @@ def V_accent(c):
         add(g, (g.a - 0.02, {}), (g.a + 0.1, dict(dy=-5, sx=0.06, sy=0.06)), (g.a + 0.3, dict(dy=-2)), (g.t_out, dict(dy=-2)))
 
 
-GC_VERBS = {'晶': V_crystal, '虚空': V_void, '王冠': V_crown, '差': V_accent}
+GC_VERBS = {'晶': V_crystal, '虚空': V_void, '差': V_accent}

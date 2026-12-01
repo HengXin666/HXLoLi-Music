@@ -1,4 +1,4 @@
-import { BASE } from './base';
+import { BASE, PAGES } from './base';
 export interface FontInfo { file: string; url: string; families: string[]; regular?: boolean }
 /** out.ass 用到但 fonts 目录里对不上名字的字体 (服务端算, 忽略大小写比族名/全名/PostScript 名). libass 会用后备字体画: 能显示, 字形可能不对. 不是 fatal. */
 export interface FontMissing { name: string; uses: number; line: number; via: string[] }
@@ -154,6 +154,7 @@ export const api = {
 /** 服务端文件变化推送. onConn: 连上 true / 断开 false (断开期间的改动收不到, 界面要说).
  *  重连时服务端先发 hello{state}: 与断开前最后一次 state 比对, 有变化的项当作 changed 补发, 免得服务器重启期间改过的 out.ass 永不刷新. */
 export function watch(onChange: (what: string[]) => void, onConn?: (up: boolean) => void): () => void {
+  if (PAGES) return () => undefined;   // 展示版没有服务端: 成品不会变, 不连 (也不报断线)
   let ws: WebSocket | null = null;
   let stop = false;
   let held = false;   // 测试钩子: 断开后暂不重连

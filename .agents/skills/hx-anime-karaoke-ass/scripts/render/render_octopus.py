@@ -70,7 +70,7 @@ def render(ass_path, out, times, width, height, fonts_dir=None, scale=None):
     # 实测教训(2026-10-03): 不清理时跑 52 次就积到 5.1GB, 把 /tmp(tmpfs, 8GB)写满,
     # 之后**连 shell 都无法写输出**(报 `UNKNOWN: unknown error, write`).
     # 用一个可复用的固定目录 + 结束时清空, 比每次 mkdtemp 更省。
-    work = os.path.join(tempfile.gettempdir(), "hxocto-work")
+    work = os.path.join(tempfile.gettempdir(), "hxocto-work-%d" % os.getpid())   # per process: render_video runs segments in parallel
     if os.path.isdir(work):
         shutil.rmtree(work, ignore_errors=True)
     os.makedirs(work, exist_ok=True)
@@ -85,6 +85,9 @@ def render(ass_path, out, times, width, height, fonts_dir=None, scale=None):
         shutil.copy(os.path.join(oct_dir, "libass", f), os.path.join(work, "libass"))
     open(os.path.join(work, "page.html"), "w", encoding="utf-8").write(PAGE)
     shutil.copy(ass_path, os.path.join(work, "sub.ass"))
+    # 2026-11-29 華鳥風月 v8: an 82-103 MB ass crashed the page when its text went through page.evaluate (and the
+    # track was parsed twice, once at init). Init on an empty track, then load the real one by URL in the worker.
+    open(os.path.join(work, "empty.ass"), "w").write("[Script Info]\nScriptType: v4.00+\nPlayResX: %d\nPlayResY: %d\n" % (width, height))
 
     adir = os.path.dirname(os.path.abspath(ass_path))
     img_payload = {}
@@ -132,7 +135,8 @@ def render(ass_path, out, times, width, height, fonts_dir=None, scale=None):
     cfg_path = os.path.join(work, "_cfg.json")
     json.dump(dict(chrome=chrome, w=width, h=height, url=f"http://127.0.0.1:{port}/page.html",
                    imgs=img_payload, fonts=font_payload, times=times, wait=420,
-                   out_dir=work, subText=txt, avail=avail), open(cfg_path, "w"))
+                   out_dir=work, subText="/sub.ass", avail=avail,
+                   loadwait=int(1500 + os.path.getsize(ass_path) / 1e6 * 150)), open(cfg_path, "w"))
 
     script = r"""
 const fs = require('fs');
@@ -149,16 +153,14 @@ const { chromium } = req('playwright');
   p.on('console', m => logs.push(m.type()[0] + ':' + m.text().slice(0, 300)));
   p.on('pageerror', e => logs.push('P:' + String(e).slice(0, 300)));
   await p.goto(cfg.url);
-  try { await p.evaluate(o => window.__init(o), { subUrl: "/sub.ass", w: cfg.w, h: cfg.h }); }
+  try { await p.evaluate(o => window.__init(o), { subUrl: "/empty.ass", w: cfg.w, h: cfg.h }); }
   catch (e) { console.log('RESULT' + JSON.stringify({ ok:false, err:String(e), logs })); await b.close(); return; }
   await p.waitForTimeout(900);
   for (const [name, b64] of Object.entries(cfg.imgs)) await p.evaluate(([n,d]) => window.__write(n,d), [name, b64]);
   for (const [name, b64] of Object.entries(cfg.fonts)) await p.evaluate(([n,d]) => window.__write(n,d), [name, b64]);
   // 写完之后必须重载 track, 否则 libass 还在用 fallback 字体/找不到图片(满屏豆腐块)
-  if (cfg.subText && (Object.keys(cfg.imgs).length || Object.keys(cfg.fonts).length)) {
-    await p.evaluate(txt => window.__reload(txt), cfg.subText);
-    await p.waitForTimeout(cfg.wait);
-  }
+  await p.evaluate(u => { window.__inst.setTrackByUrl(u); return true; }, cfg.subText);
+  await p.waitForTimeout(cfg.loadwait || cfg.wait);
   // 帧直接写盘, 不经过 stdout: 一次 1920x1080 PNG 的 base64 约 1MB, 多帧会撑爆管道
   const saved = [];
   let idx = 0;
@@ -210,7 +212,10 @@ const { chromium } = req('playwright');
         # 得到"整帧发白但非黑像素只有 14%"这种自相矛盾的数(实测踩过)
         rgb = a[:, :, :3] * (a[:, :, 3:4] / 255.0)
         lit = int((rgb.sum(axis=2) > 20).sum())
-        Image.fromarray(rgb.astype("uint8")).save(dst)
+        if os.environ.get("HXOCTO_ALPHA") == "1":           # render_video overlays the frames: keep the canvas alpha
+            im.save(dst)
+        else:
+            Image.fromarray(rgb.astype("uint8")).save(dst)
         print(f"  t={t:8.2f}s  {im.size[0]}x{im.size[1]}  亮像素 {lit:7d} -> {dst}")
     shutil.rmtree(work, ignore_errors=True)
     print("渲染器: HXLoLi 定制版 libass (VSFilterMod 支持)")

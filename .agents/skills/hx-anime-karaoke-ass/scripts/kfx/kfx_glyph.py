@@ -29,6 +29,10 @@ def render_glyph(g, line, skin, name):
     out = []
     H = g.size
     wipe_times = [g.a, g.b] + [r.a for r in g.rubies] + [r.b for r in g.rubies] + [d[0] for d in g.dim]
+    wipe_times += [k[0] for k in getattr(line, 'acc_keys', ())[1:]]      # 全局 画面: a new segment on each colour change
+    wipe_times += [k[0] for k in getattr(line, 'looks', ())]             # 变装: a new segment on each outfit change
+    wipe_times += list(getattr(line, 'looks_pre', ()))                   # 变装排字: ... and one just before it (坑 46)
+    wipe_times += [k[0] for k in getattr(g, 'looks', ())]                # 快切: one glyph's own outfit changes
     t_cut = min([p['t'] for p in g.pieces], default=None)
     if t_cut is not None:
         wipe_times.append(t_cut)
@@ -50,8 +54,10 @@ def render_glyph(g, line, skin, name):
 
     layers = skin.glyph_layers(g, line)
     end = round(t_cut, 2) if t_cut is not None else g.t_end
-    items = [(g.ch, g.style, 0.0, 0.0, g.a, g.b, False, g.w / 2)]
-    for r in g.rubies:
+    # 纹 (kfx_verbs_kachou5) draws the glyph itself (written stroke by stroke, then textured): the font glyph is not
+    # rendered, only its ruby, so nothing is written over a copy of itself (user 2026-11-29 21:23)
+    items = [] if getattr(g, '_drawn', False) else [(g.ch, g.style, 0.0, 0.0, g.a, g.b, False, g.w / 2)]
+    for r in ([] if getattr(g, '_drawn', False) else g.rubies):     # 纹 draws the ruby too (written in, user 23:45)
         items.append((r.ch, 'RB', r.ox, r.oy, r.a, r.b, True, r.w / 2))
     for (t0, t1) in segs:
         if t0 >= end - 1e-6:
@@ -83,7 +89,7 @@ def render_glyph(g, line, skin, name):
                     if any(abs(p - q) > 0.5 for p, q in zip(A, B)):
                         clip += f'\\t(0,{dur},\\clip(%d,%d,%d,%d))' % tuple(round(v) for v in B)
                 tags = base_tags(t0, fill_rgb(t0))
-                a1, a3 = skin.alphas(layer, is_rb)
+                a1, a3 = skin.alphas(layer, is_rb, line, t0)
                 al = f"\\1a{ahex(255 - (255 - a1) * ama)}\\3a{ahex(255 - (255 - a3) * ama)}"
                 tal = f"\\1a{ahex(255 - (255 - a1) * amb)}\\3a{ahex(255 - (255 - a3) * amb)}"
                 blur = skin.blur(layer, is_rb)
@@ -145,7 +151,7 @@ def render_pieces(g, line, skin, name, items, layers, fill_rgb, fps=30.0):
                     if kind == 'pale':
                         continue
                     tags = base_tags(t0, fill_rgb(t0))
-                    a1, a3 = skin.alphas(layer, is_rb)
+                    a1, a3 = skin.alphas(layer, is_rb, line, t0)
                     al = f"\\1a{ahex(255 - (255 - a1) * am)}\\3a{ahex(255 - (255 - a3) * am)}"
                     blur = skin.blur(layer, is_rb) + v['bl']
                     out.append(ev(layer + (20 if is_rb else 0), t0, t1, st, name,

@@ -1,0 +1,13 @@
+/*
+ * 首页样式入口: Tailwind v4 + HX-UI 2 令牌与组件. 布局全部用工具类写在组件里.
+ */
+@import "tailwindcss";
+@import "@hx/ui/tailwind.css";
+
+@source "../";
+
+html,
+body,
+#root {
+  min-height: 100%;
+}

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Pause, Play, Repeat, SkipBack } from 'lucide-react';
 import { clock } from '../lib/clock';
 import { baseName, clearLoop, loopSelection, REF_SRC, setCompare } from '../lib/actions';
 import { fmtTime, useStore } from '../lib/store';
@@ -27,13 +28,13 @@ export default function Transport() {
   useEffect(() => clock.subscribe((t) => { if (tRef.current) tRef.current.textContent = fmtTime(t); }), []);
   return (
     <div className={s.bar}>
-      <button className={s.btn} onClick={() => clock.seek(0)} title="回到开头">⏮</button>
+      <button className={s.btn} onClick={() => clock.seek(0)} title="回到开头" aria-label="回到开头"><SkipBack size={13} aria-hidden /></button>
       <button className={s.btn} onClick={() => clock.toggle()} title="播放 / 暂停 (Space)" data-testid="play">
-        {playing ? '❚❚' : '▶'}
+        {playing ? <Pause size={13} aria-hidden /> : <Play size={13} aria-hidden />}
       </button>
       <span className={s.time}><span ref={tRef}>00:00.00</span><span className={s.dim}> / {fmtTime(dur)}</span></span>
       <button className={s.btn} data-on={loop ? 1 : undefined} disabled={!loop && !hasSel} data-testid="loop-btn"
-        title={loop ? '取消循环 (L)' : hasSel ? '循环选区 (L)' : '没有选区'} onClick={() => (loop ? clearLoop() : loopSelection(1))}>⟲</button>
+        title={loop ? '取消循环 (L)' : hasSel ? '循环选区 (L)' : '没有选区'} onClick={() => (loop ? clearLoop() : loopSelection(1))} aria-label="循环"><Repeat size={13} aria-hidden /></button>
       <span className={s.grow} />
       {compare !== 'ab' ? (
         <button className={s.wide} disabled={!hasRef} data-testid="ab-btn"

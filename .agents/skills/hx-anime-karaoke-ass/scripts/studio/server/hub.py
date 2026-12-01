@@ -102,6 +102,9 @@ class Registry:
         return k, tpl
 
     def get(self, anime, song):
+        if anime.startswith("ver:"):   # 历史版本 (只读): /s/ver:<番>/<歌>|<仓库相对路径>/, 规则见 hubapi.py
+            import hubapi
+            return hubapi.version_project(self, anime[len("ver:"):], song)
         if anime.startswith("static:"):
             a = anime[len("static:"):]
             f = os.path.realpath(os.path.join(self.root, "static", "music", a, song + ".ass"))

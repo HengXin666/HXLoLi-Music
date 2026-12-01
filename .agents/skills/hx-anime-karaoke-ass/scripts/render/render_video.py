@@ -108,7 +108,9 @@ def main():
         cmd = [sys.executable, os.path.join(HERE, "render_octopus.py"), a.ass,
                "--out", fr_dir + "/", "--times", ",".join("%.3f" % t for t in batch),
                "--width", str(W), "--height", str(H), "--fontsdir", a.fontsdir]
-        r = subprocess.run(cmd, capture_output=True, text=True)
+        # 2026-11-29: render_octopus flattens frames onto black for reading; the overlay needs the alpha (without it
+        # the MV came out black)
+        r = subprocess.run(cmd, capture_output=True, text=True, env=dict(os.environ, HXOCTO_ALPHA="1"))
         if r.returncode != 0:
             print(r.stdout[-1500:]); print(r.stderr[-1500:])
             raise SystemExit("字幕渲染失败(批 %d)" % (bi // B))

@@ -39,3 +39,4 @@ scripts/kfx 里同时躺着 hx-kara 2 到 13, pvfx, kfx3 和 kfx3 v4/v5 十几�
 - 验收台要用 --ass out.kfx.ass 启动才会保存即重建.
 - hx-kfx skill 目录仍在, 只是停用; 彻底删除要同时处理引用它的存量 note.
 - 旧逐句 fx 流程 (assfx 库 + make_ass.py) 仍在, 文档已标为只维护旧工程.
+- 2026-12-01 入库: 11-24 到 12-01 之间加的动作文件 (`kfx_verbs_*`: 罪恶王冠, adrenaline!!!, 果てなき, 華鳥風月 v4-v14) 与自检工具 (`kfx_legibility`, `kfx_timecheck`, `kfx_tailprobe`, `kfx_keyprobe`, `kfx_audit`) 一起提交. 本决策的机制没有变: 仍是 kfx 一个生成器, 设计稿驱动, 动作按表登记, `kfx_test.py` 金样逐字节不变

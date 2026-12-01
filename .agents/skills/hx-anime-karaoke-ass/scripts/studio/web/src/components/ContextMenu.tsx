@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { Check } from 'lucide-react';
 import { menuHeader, menuItems, review, type MEntry, type MItem } from '../lib/actions';
 import { useStore } from '../lib/store';
 import s from './ContextMenu.module.css';
@@ -79,7 +80,7 @@ function List({ items, level, x, y, parent, active, setActive, openSub, onRun, h
             if (it.sub) openSub(i, true);
             else onRun(it);
           }}>
-          <span className={s.check}>{it.checked ? '✓' : ''}</span>
+          <span className={s.check}>{it.checked ? <Check size={12} aria-hidden /> : null}</span>
           <span className={s.label}>{it.label}</span>
           {it.kbd && <span className={s.kbd}>{it.kbd}</span>}
           {it.sub && <span className={s.arrow}>›</span>}

@@ -118,6 +118,7 @@ Decision-ID: karaoke-skill-genericize
 - 已知未做：`examples/mushoku_ed1` 的 `anime.notes.md` 里仍有 2 处作品名 
   那是**示例工程自己的内容**，不是 skill 的契约，保留是正确的。
 - 2026-11-09: `scripts/assfx/base/`, `layer/`, `text/` 与 `templates/` 加预览台参数层 (单元清单, 参数回读, 统一旋钮, 代码追踪), 种子按 key 派生 (`base/seeding.py`), `TEXT_LIFT` 与高亮描边色可按工程设置 (缺省不变), swoop 等拆到 `layer/fx_motion.py`. 本次未改 `scripts/kfx/` 与 `examples/`. 改动的决策见 `.agents/notes/implemented/feature/2026-11-09-karaoke-fx-gate-studio.md`.
+- 2026-12-01 入库: 11-24 到 12-01 之间加的动作文件 (`kfx_verbs_*`: 罪恶王冠, adrenaline!!!, 果てなき, 華鳥風月 v4-v14) 与自检工具 (`kfx_legibility`, `kfx_timecheck`, `kfx_tailprobe`, `kfx_keyprobe`, `kfx_audit`) 一起提交. 本决策的机制没有变: 仍是 kfx 一个生成器, 设计稿驱动, 动作按表登记, `kfx_test.py` 金样逐字节不变
 
 ## 后续变更 (2026-11-24)
 

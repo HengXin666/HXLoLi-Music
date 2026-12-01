@@ -13,10 +13,10 @@
 .chg { color: var(--fg-2); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cands { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .cand { display: inline-flex; gap: 4px; align-items: center; padding: 1px 4px; border: 1px solid var(--line); border-radius: 4px; }
-.cand[data-cur] { border-color: var(--accent); }
+.cand[data-cur] { border-color: var(--st-accent); }
 .cand[data-picked] { border-color: var(--good); }
 .mini { padding: 1px 6px; border: 1px solid var(--line); background: var(--bg-1); border-radius: 4px; cursor: pointer; font-size: 11px; color: var(--fg-0); }
-.mini[data-cur] { border-color: var(--accent); color: var(--accent); }
+.mini[data-cur] { border-color: var(--st-accent); color: var(--st-accent); }
 .mini:disabled { cursor: not-allowed; opacity: 0.5; }
 .ok { color: var(--good); font-size: 11px; }
 .note { color: var(--fg-2); font-size: 11px; }

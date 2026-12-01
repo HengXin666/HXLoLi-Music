@@ -8,8 +8,19 @@ K2 band  : real render on black. The lyric box is the union of everything the ly
            54 px up/down at 1080p).
            The user crops the lyric area when using the subtitle, so anything outside is cut off.
 K3 names : every event is a lyric event (ly:Lnn) or an effect event (fx:Lnn or fx); nothing else (no wx / scene objects).
+K4 size  : file size. > 50 MB -> FAIL (too heavy for the blog player); < 15 MB -> WARN only (exit code unchanged): a finished
+           kfx song is expected to be 15-50 MB, under 15 MB usually means the effects were not worked hard enough
+           (user rule 2026-11-26). Skip with --no-size for synthetic / test files.
+K6 flash : (only with --flash) real render at 24 fps; inside the lyric box grown 5 %, the mean grey level of each frame is
+           compared with the last; a rise or a fall of >= FLASH_DELTA levels is a transition, an opposite pair is one flash.
+           More than 3 flashes inside any 1 s fails (photosensitivity; WCAG 2.3.1 three-flash rule, motion-design-judgment
+           2026-11-28 "大面积闪任意一秒 <= 3 次"). A box-wide mean is a coarse proxy: small bright sparks never trip it.
+K7 image : \\1img (HXLoLi libass only; 2026-11-29 華鳥風月 v6, painted set pieces) is allowed on fx events only; the PNG must
+           exist beside the ass and the drawing must be a rectangle of exactly its size (a bigger one tiles the texture).
+           K2 / K6 render with system libass, which fills it flat: they see its box, not the picture.
+K5 colour: no lyric fill (\\1c of a ly:* event) within 16 (RGB distance) of a colour on the blacklist BANNED below.
 """
-import argparse, os, re, subprocess, sys, tempfile
+import argparse, math, os, re, subprocess, sys, tempfile
 import numpy as np
 
 W, H = 1920, 1080
@@ -19,6 +30,29 @@ SLACK = 40        # lit pixels allowed outside the box per frame (blur fringe)
 STD = set('b i u s bord xbord ybord shad xshad yshad be blur fn fs fscx fscy fsp fe frx fry frz fr fax fay c 1c 2c 3c 4c '
           'alpha 1a 2a 3a 4a an a k K kf ko q r pos move org fad fade clip iclip p pbo t'.split())
 TAG = re.compile(r'\\(\d?[a-z]+)')
+SIZE_MIN_MB, SIZE_MAX_MB = 15, 10 ** 9   # K4: < MIN warns; no upper cap (用户 2026-11-29 16:44 "我的文件大小是无上限")
+# K5 colour blacklist: (rgb, why). Add a colour here the moment the user calls it ugly; it then fails every song.
+BANNED = [
+    ((168, 186, 214), '灰蓝 (失温 v4-v6 的冷色, 粉色光晕上发脏): 用户 2026-11-27 22:27 "34秒处温情这个词的颜色非常难看, 请将其加入黑名单"'),
+]
+C1 = re.compile(r'\\1?c&H([0-9A-Fa-f]{6})&')
+
+
+def k5(evs):
+    bad, seen = [], set()
+    for i, (name, text) in enumerate(evs):
+        if not name.startswith('ly:'):
+            continue
+        for m in C1.finditer(text):
+            v = m.group(1).upper()
+            if v in seen:
+                continue
+            b, g, r = int(v[0:2], 16), int(v[2:4], 16), int(v[4:6], 16)
+            for rgb, why in BANNED:
+                if math.dist((r, g, b), rgb) <= 16:      # 16: the muddy colour itself, not every grey (オンリー golden has #A7B4C2)
+                    bad.append(f'K5 event {i} ({name}): fill #{r:02X}{g:02X}{b:02X} is on the colour blacklist: {why}')
+                    seen.add(v)
+    return bad
 
 
 def events(path):
@@ -40,10 +74,32 @@ def tag_names(text):
     return names
 
 
+def k7(evs, ass_path):
+    from PIL import Image
+    bad, base = [], os.path.dirname(os.path.abspath(ass_path))
+    for i, (name, text) in enumerate(evs):
+        m = re.search(r'\\1img\(([^)]+)\)', text)
+        if not m:
+            continue
+        p = os.path.join(base, m.group(1))
+        if not os.path.exists(p):
+            bad.append(f'K7 event {i} ({name}): image {m.group(1)} not found beside the ass')
+            continue
+        w, h = Image.open(p).size
+        if os.path.basename(p).startswith('tx_'):         # 纹 (kfx_verbs_kachou5): a texture fills the glyph ink, tiling is the point
+            continue
+        r = re.search(r'\\p1\}m 0 0 l (\d+) 0 l \d+ (\d+)', text)
+        if not r or (int(r.group(1)), int(r.group(2))) != (w, h):
+            bad.append(f'K7 event {i} ({name}): drawing is not the image size {w}x{h} (the texture would tile)')
+    return bad
+
+
 def k1(evs):
     bad = []
     for i, (name, text) in enumerate(evs):
         for n in set(tag_names(text)):
+            if n == '1img' and name.startswith('fx'):
+                continue
             if n not in STD:
                 bad.append(f'K1 event {i} ({name}): non-standard tag \\{n}')
         base = 0.0
@@ -84,6 +140,9 @@ def frames(ass, fonts, dur, fps):
     p.wait()
 
 
+BOX = []   # grown lyric box from the last k2 run (X0, Y0, X1, Y1); K6 measures inside it
+
+
 def k2(path, fonts, fps):
     lines = open(path, encoding='utf-8-sig').read().split('\n')
     ly = [l for l in lines if not l.startswith('Dialogue:') or l.split(',', 9)[4].startswith('ly:')]
@@ -100,12 +159,53 @@ def k2(path, fonts, fps):
         return ['K2: no lyric pixel rendered (fonts missing?)']
     print(f'K2 lyric box {x0},{y0}-{x1},{y1}; allowed {x0 - GROW_X},{y0 - GROW_Y}-{x1 + GROW_X},{y1 + GROW_Y}')
     X0, X1, Y0, Y1 = max(0, x0 - GROW_X), min(W, x1 + GROW_X + 1), max(0, y0 - GROW_Y), min(H, y1 + GROW_Y + 1)
+    BOX[:] = [X0, Y0, X1, Y1]
     bad = []
     for t, a in frames(path, fonts, end + 0.5, fps):
         out = int(a.sum() - a[Y0:Y1, X0:X1].sum())
         if out > SLACK:
             ya, xa = np.nonzero(a)
             bad.append(f'K2 t={t:.1f}s: {out} px outside the allowed box (drawn {xa.min()},{ya.min()}-{xa.max()},{ya.max()})')
+    return bad
+
+
+FLASH_DELTA = 20   # K6: grey levels (0-255) of the box mean that count as one transition
+FLASH_MAX = 3      # K6: flashes allowed in any 1 s window
+
+
+def grey_frames(ass, fonts, dur, fps, box):
+    X0, Y0, X1, Y1 = box
+    vf = f"ass={ass}:fontsdir={fonts},crop={X1 - X0}:{Y1 - Y0}:{X0}:{Y0},format=gray"
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', f'color=c=black:s={W}x{H}:r={fps}:d={dur}',
+                          '-vf', vf, '-f', 'rawvideo', '-'], stdout=subprocess.PIPE)
+    n, sz = 0, (X1 - X0) * (Y1 - Y0)
+    while True:
+        b = p.stdout.read(sz)
+        if len(b) < sz:
+            break
+        yield n / fps, float(np.frombuffer(b, np.uint8).mean())
+        n += 1
+    p.wait()
+
+
+def k6(path, fonts, box, fps=24):
+    """Count opposite pairs of big box-mean jumps; > FLASH_MAX inside any 1 s -> problem."""
+    end = max(ts(l.split(',', 9)[2]) for l in open(path, encoding='utf-8-sig') if l.startswith('Dialogue:'))
+    prev, last_dir, flashes = None, 0, []
+    for t, m in grey_frames(path, fonts, end + 0.5, fps, box):
+        if prev is not None and abs(m - prev) >= FLASH_DELTA:
+            d = 1 if m > prev else -1
+            if last_dir and d != last_dir:
+                flashes.append(t)
+            last_dir = d
+        prev = m
+    bad, i = [], 0
+    for j, t in enumerate(flashes):
+        while flashes[i] < t - 1.0:
+            i += 1
+        if j - i + 1 > FLASH_MAX:
+            bad.append(f'K6 t={t:.2f}s: {j - i + 1} flashes in 1 s (box mean jumps >= {FLASH_DELTA} levels)')
+    print(f'K6 flashes: {len(flashes)} over the song, {len(bad)} windows over {FLASH_MAX}/s')
     return bad
 
 
@@ -120,13 +220,24 @@ def main():
     ap.add_argument('--fonts', required=True)
     ap.add_argument('--fps', type=float, default=2)
     ap.add_argument('--only', choices=['tags', 'band'])
+    ap.add_argument('--no-size', action='store_true', help='skip K4 file size check')
+    ap.add_argument('--flash', action='store_true', help='also run K6 (24 fps render, slow): <= 3 big flashes per second')
     a = ap.parse_args()
     evs = events(a.ass)
     bad = []
+    if not a.no_size:
+        mb = os.path.getsize(a.ass) / 1e6
+        if mb > SIZE_MAX_MB:
+            bad.append(f'K4: file is {mb:.1f} MB > {SIZE_MAX_MB} MB, too heavy; simplify outlines / merge events')
+        elif mb < SIZE_MIN_MB:
+            print(f'K4 WARN: file is {mb:.1f} MB < {SIZE_MIN_MB} MB; finished kfx songs are expected at {SIZE_MIN_MB}-{SIZE_MAX_MB} MB '
+                  '(more worked effects), not a failure')
     if a.only != 'band':
-        bad += k1(evs) + k3(evs)
+        bad += k1(evs) + k3(evs) + k5(evs) + k7(evs, a.ass)
     if a.only != 'tags':
         bad += k2(a.ass, a.fonts, a.fps)
+        if a.flash and BOX:
+            bad += k6(a.ass, a.fonts, BOX)
     for b in bad[:60]:
         print(b)
     print(f'{a.ass}: {len(evs)} events, {len(bad)} problems' + (' -> FAIL' if bad else ' -> PASS'))

@@ -42,10 +42,35 @@ BLACK = (0, 0, 0)
 KEYS = ('dx', 'dy', 'sx', 'sy', 'am', 'bl', 'rz')   # rz: degrees, positive = clockwise on screen   # sx/sy/am are deltas (0 = unchanged), am=-1 -> invisible
 
 
+# 全局 `关键帧: 截断` (kfx_build sets this per build): keys are read in the order the verb wrote them. A verb writes
+# "act at the sung time, hold the pose until the glyph leaves" - (b, rest) ... (t_out, pose). When the glyph leaves
+# before it is sung (b > t_out: the line hands over while its last syllable is still sounding), sorting those keys put
+# the held pose *first*, and "before the first key = the first key" then showed the end pose from the line's entrance:
+# the glyph sat displaced / tipped / shrunk the whole line (罪恶王冠 L32 か, 用户 2026-11-26: "3:42 这里有一个 ka, 他的
+# 位置好像就不对" + "后面那几句有好几处"; kfx_README 坑 43). With the switch on, a key that goes back in time cuts the
+# motion there: the keys after it are dropped and the pose is what the motion had reached by then (rest when it had
+# not started). Off (legacy sort) keeps approved songs byte-identical.
+KEY_CUT = False
+
+
+def _cut_keys(keys):
+    out = []
+    for t, v in keys:
+        if out and t < out[-1][0] - 1e-9:
+            reached = Track(out).at(t) if t > out[0][0] else out[0][1]
+            out = [k for k in out if k[0] < t] + [(t, reached)]
+        else:
+            out.append((t, v))
+    return out
+
+
 class Track:
     """piecewise-linear keyframes; value before the first key = first key, after the last = last key."""
 
     def __init__(self, keys):
+        keys = list(keys)
+        if KEY_CUT and any(b[0] < a[0] - 1e-9 for a, b in zip(keys, keys[1:])):
+            keys = _cut_keys(keys)
         self.keys = sorted(keys, key=lambda k: k[0])
 
     def at(self, t):

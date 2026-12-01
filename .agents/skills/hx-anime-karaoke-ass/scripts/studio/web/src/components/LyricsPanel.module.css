@@ -4,7 +4,7 @@
 .grow { flex: 1; }
 .mode { font-size: 10px; color: var(--fg-2); padding: 1px 6px; border-radius: 8px; background: var(--bg-3); }
 .vp { position: relative; overflow: hidden; min-height: 0; outline: none; cursor: default; }
-.vp:focus-visible { box-shadow: inset 0 0 0 1px var(--accent); }
+.vp:focus-visible { box-shadow: inset 0 0 0 1px var(--st-accent); }
 .inner { position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
 .line {
   display: grid; grid-template-columns: 26px minmax(0, 1fr) 44px; gap: 6px; align-items: center;
@@ -16,7 +16,7 @@
   border: 0; background: none; padding: 0; text-align: left; cursor: pointer;
   font-family: var(--font-mono); color: var(--fg-2); font-size: 11px;
 }
-.no:hover { color: var(--accent); }
+.no:hover { color: var(--st-accent); }
 .line[data-role='high'] .no { color: var(--role-high); }
 .texts { min-width: 0; text-align: center; }
 .jp { font-size: 15px; line-height: 1.9; overflow-wrap: anywhere; transition: font-size 0.25s; user-select: none; }
@@ -34,7 +34,7 @@
 .line[data-cur] .ch[data-on] rt { color: #ffd27a; }
 .ch[data-sel] { background: rgba(110, 168, 255, 0.38); }
 .ch[data-caret]::before {
-  content: ''; position: absolute; left: -1px; top: 18%; bottom: 8%; width: 2px; background: var(--accent);
+  content: ''; position: absolute; left: -1px; top: 18%; bottom: 8%; width: 2px; background: var(--st-accent);
   animation: blink 1s steps(1) infinite;
 }
 @keyframes blink { 50% { opacity: 0; } }
@@ -50,7 +50,7 @@
 .mini { display: block; }
 .back {
   position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
-  border: 0; border-radius: 14px; padding: 4px 14px; background: var(--accent); color: #fff; cursor: pointer;
+  border: 0; border-radius: 14px; padding: 4px 14px; background: var(--st-accent); color: #fff; cursor: pointer;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
 }
 /* 歌词不是最新 (热更新失败 / 断线): 文字说明 + 黄色内框. 文字是主信号 (色弱/截图也能看懂), 颜色只是辅助 */

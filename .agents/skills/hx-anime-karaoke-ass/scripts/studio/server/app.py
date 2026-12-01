@@ -28,6 +28,9 @@ from analysis import Analysis  # noqa: E402
 from assfx.text import placement as PLC  # noqa: E402  位置公式唯一实现 (前端不复算)
 import refpick as REF  # noqa: E402  参考 ASS / 音频: 只认明确来源, 不挑
 import hub as HUB  # noqa: E402  多工程: 一个服务挂全部歌, 每首 /s/<番>/<歌>/
+import hubapi as HUBAPI  # noqa: E402  首页: 封面 / 版本 / 发布库树 (只读)
+import hubops as HUBOPS  # noqa: E402  首页: 发布到 static / 内封导出 / /api/hub/* 分发
+import net as NET  # noqa: E402  gzip / 304 / 大块发送
 import loop as LOOP  # noqa: E402  看, 挑, 改, 证: 对比对象 / 候选 / 挑选冻结 / 标注状态 (调 accept)
 from assdoc import design as DESIGN  # noqa: E402  设计稿 design.md: 先写设计稿再渲染 (格式见 kfx/kfx_README.md)
 
@@ -214,8 +217,12 @@ class Project:
                                      mtime=time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(os.stat(c).st_mtime)))
                                 for c in r["candidates"]])
 
+    # Agent Notes: 台子的时钟就是 <audio>.currentTime; VBR mp3 在 Firefox 里 seek 后 currentTime 与实际放出的声音差 3-4 s
+    # (罪恶王冠 2026-11-25 实测: 219 s 处 -2.7 s, 285 s 处 -3.9 s; Chromium 也有 ~1 s), 字幕看起来整段对不上.
+    # m4a (从底片 -c:a copy) 与 flac 的 seek 是准的 (误差 <0.03 s), 所以优先它们; mp3 只在没有别的时用.
+    # .agents/notes/implemented/bug-fix/2026-11-25-studio-vbr-mp3-seek-desync.md
     def audio(self):
-        for c in ("song.mp3", "song.flac", "song.m4a"):
+        for c in ("song.m4a", "song.flac", "song.wav", "song.mp3"):
             if os.path.exists(self.p(c)):
                 return self.p(c)
         return self.resolved("audio")["path"]
@@ -929,29 +936,14 @@ class H(BaseHTTPRequestHandler):
         if getattr(self, "pfx", ""):
             obj = _prefixed(obj, self.pfx)
         b = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-        self.send_response(code)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(b)))
-        self.send_header("Cache-Control", "no-store")
-        self.end_headers()
-        self.wfile.write(b)
+        NET.send_bytes(self, b, "application/json; charset=utf-8", "no-store", code=code)
 
     def send_text(self, text, ctype="text/plain; charset=utf-8", etag=True):
         b = text.encode("utf-8")
         tag = '"%s"' % hashlib.sha1(b).hexdigest()[:16]
-        if etag and self.headers.get("If-None-Match") == tag:
-            self.send_response(304)
-            self.send_header("ETag", tag)
-            self.send_header("Content-Length", "0")
-            self.end_headers()
+        if etag and NET.not_modified(self, tag):
             return
-        self.send_response(200)
-        self.send_header("Content-Type", ctype)
-        self.send_header("Content-Length", str(len(b)))
-        self.send_header("ETag", tag)
-        self.send_header("Cache-Control", "no-cache")
-        self.end_headers()
-        self.wfile.write(b)
+        NET.send_bytes(self, b, ctype, "no-cache", tag)
 
     def err(self, code, msg):
         self.send_json(dict(error=msg), code)
@@ -959,9 +951,15 @@ class H(BaseHTTPRequestHandler):
     def send_file(self, path, cache="no-cache"):
         if not path or not os.path.isfile(path):
             return self.err(404, "not found")
-        size = os.path.getsize(path)
+        st = os.stat(path)
+        size = st.st_size
         ctype = MIME.get(os.path.splitext(path)[1].lower(), "application/octet-stream")
+        tag = NET.file_tag(path, st)
         rng = self.headers.get("Range")
+        if not rng and NET.not_modified(self, tag):
+            return
+        if NET.try_gzip_file(self, path, ctype, cache, tag, size):
+            return
         start, end, code = 0, size - 1, 200
         if rng:
             m = re.match(r"bytes=(\d*)-(\d*)", rng)
@@ -984,6 +982,7 @@ class H(BaseHTTPRequestHandler):
         self.send_header("Accept-Ranges", "bytes")
         self.send_header("Content-Length", str(end - start + 1))
         self.send_header("Cache-Control", cache)
+        self.send_header("ETag", tag)
         if code == 206:
             self.send_header("Content-Range", "bytes %d-%d/%d" % (start, end, size))
         self.end_headers()
@@ -994,7 +993,7 @@ class H(BaseHTTPRequestHandler):
             left = end - start + 1
             try:
                 while left > 0:
-                    chunk = f.read(min(1 << 16, left))
+                    chunk = f.read(min(NET.CHUNK, left))
                     if not chunk:
                         break
                     self.wfile.write(chunk)
@@ -1014,6 +1013,9 @@ class H(BaseHTTPRequestHandler):
         """多工程: /s/<番>/<歌>/... 选工程并去掉前缀; 返回 False = 已经回了 (首页 / 列表 / 404)."""
         _TLS.p, self.pfx = None, ""
         raw = urlparse(self.path)
+        if REG and "/api/hub/" in raw.path:   # 首页接口; 单首歌页面 (/s/<番>/<歌>/api/hub/...) 也走这里
+            HUBOPS.handle(self, REG, raw.path[raw.path.index("/api/hub/"):], raw.query, "GET" if self.command == "HEAD" else self.command)
+            return False
         if raw.path.startswith("/s/"):
             parts = raw.path.split("/", 4)          # ['', 's', 番, 歌, rest]
             if len(parts) < 4 or not REG:
@@ -1029,8 +1031,13 @@ class H(BaseHTTPRequestHandler):
             self.path = rest + (("?" + raw.query) if raw.query else "")
             return True
         if REG and DEFAULT is None:
-            if raw.path in ("/", "/index.html"):
-                self.send_text(HUB.INDEX(), "text/html; charset=utf-8", etag=False)
+            if raw.path in ("/", "/index.html", "/hub.html"):
+                # 首页: React 版 (web/dist/hub.html); 还没 build 时退回老的 hub_index.html
+                f = os.path.join(DIST, "hub.html")
+                if os.path.exists(f):
+                    self.send_file(f)
+                else:
+                    self.send_text(HUB.INDEX(), "text/html; charset=utf-8", etag=False)
                 return False
             if raw.path == "/api/projects":
                 self.send_json(dict(projects=REG.summary()))
@@ -1332,6 +1339,7 @@ class H(BaseHTTPRequestHandler):
 
 class Server(ThreadingHTTPServer):
     daemon_threads = True
+    request_queue_size = 128   # 默认 5: 页面一开同时几十个请求 (字体 / 贴图 / 接口), 队列满了浏览器要重试
 
     def handle_error(self, request, client_address):
         if not isinstance(sys.exc_info()[1], (ConnectionResetError, BrokenPipeError)):  # 浏览器断开媒体流是常态
@@ -1353,6 +1361,7 @@ def make_server(project, host="127.0.0.1", port=5199, review=None, gen_cmd=None,
             return p
         DEFAULT, REG = None, HUB.Registry(root, factory)
         REG.code_sig = code_sig
+        HUBAPI.configure(project_cls=Project, used_fonts=used_fonts, family_of=family_of, skill=SKILL)
         srv = Server((host, port), H)
         srv.daemon_threads = True
         return srv

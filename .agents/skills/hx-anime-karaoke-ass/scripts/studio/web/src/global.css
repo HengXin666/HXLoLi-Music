@@ -1,4 +1,11 @@
-/* 深色主题 token. 零滚动条: 根到每个格子都 overflow hidden, 只有歌词面板与事件列表内部可滚且隐藏原生滚动条. */
+/* 深色主题 token. 零滚动条: 根到每个格子都 overflow hidden, 只有歌词面板与事件列表内部可滚且隐藏原生滚动条.
+ * Tailwind v4 + HX-UI 2 (组件与令牌) 在前, 台子自己的变量与规则不分层写在后面, 所以台子原有的 CSS 模块优先于 Preflight.
+ */
+@import "tailwindcss";
+@import "@hx/ui/tailwind.css";
+
+@source "./";
+
 :root {
   --bg-0: #0d0e11;
   --bg-1: #15171c;
@@ -8,7 +15,7 @@
   --fg-0: #e9ecf2;
   --fg-1: #aab1bf;
   --fg-2: #6f7787;
-  --accent: #6ea8ff;
+  --st-accent: #6ea8ff;
   --warn: #f0a24a;
   --good: #59c38a;
   --bad: #ef6b6b;
@@ -35,3 +42,4 @@ button, select, input { font: inherit; color: inherit; }
 /* 允许内部滚动的两处: 隐藏原生滚动条, 不占布局宽度 */
 [data-scroll-ok] { scrollbar-width: none; overscroll-behavior: contain; }
 [data-scroll-ok]::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.lucide { display: inline-block; vertical-align: middle; flex: none; }

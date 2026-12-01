@@ -38,3 +38,4 @@ Decision-ID: karaoke-station-loop
 - 2026-11-18 沙箱 (aarch64 chromium): selftest_accept 51/51, selftest_selfreview 25/25; e2e_loop 比翼の羽根 (有参考) 6/6, ピンキージョーンズ (无参考无音频, 对比上一版) 6/6. e2e_ui / check_viewports 结果见交付说明
 - `review.jsonl` 多了 `status` / `issue` / `changes` 字段; 老记录读出时补默认并标 `status_src: default`
 - 清单多了 `meta`; revision 不含它, 老清单不受影响
+- 2026-12-01 入库: 验收台改为一个服务挂 `dev/` 下全部歌 (首页选歌, 每首一个标签页), 加设计稿面板与发布/导出对话框, 修 VBR mp3 seek 偏移. 本决策的机制没有变

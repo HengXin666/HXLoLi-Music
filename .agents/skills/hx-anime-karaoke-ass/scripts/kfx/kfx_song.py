@@ -17,7 +17,7 @@ def song_fonts(fontdir, G):
     The face is part of the song's look (a Mincho suits a ballad, a round pop face suits a comic song), so it is a
     design choice, not a constant. Default = the faces the golden sample was made with."""
     F = dict(FONTS)
-    for key, sts in (('jp_font', ('JP', 'RB')), ('cn_font', ('CN',))):
+    for key, sts in (('jp_font', ('JP', 'RB')), ('cn_font', ('CN',)), ('lat_font', ('LAT',))):
         fn = G.get(key)
         if fn:
             nm = TTFont(os.path.join(fontdir, fn))['name']
@@ -46,7 +46,8 @@ class Metrics:
 
 DEFAULT = dict(jp_fs=86, rb_fs=34, cn_fs=48, lat_fs=74, y=905, cn_dy=76, rb_dy=-56, gap=0.42, maxw=1640,
                enter=0.55, exit=0.55, hold=0.35, handover=0.12, beat0=0.0, beat=0.0, cx=960,
-               overlap=0.0, amp=1.0, flow_whole=0.0)
+               overlap=0.0, amp=1.0, flow_whole=0.0, tail_wait=0.0, tail_whole=0.0, dress_fit=0.0,
+               legible=False)   # 全局 字体配色: 模板 (shared/text-legibility.md)
 
 
 def load_song(proj, fontdir, G):
@@ -124,6 +125,11 @@ def flow(lines, P):
             for k, g in enumerate(A.glyphs):
                 g.t_out = max(t0 + min(0.08, 0.008 * k), min(g.a + 0.12, fa - 0.05))
                 g.t_end = g.t_out + ex
+            if P.get('tail_whole', 0) >= 3 and P.get('tail_wait'):      # 换句滚动 (坑 47)
+                tail_scroll(A, B, fa, P['tail_wait'], ex)
+            elif P.get('tail_whole') and P.get('tail_wait'):
+                tail_whole(A, fa, P['tail_wait'], ex, early=P['tail_whole'] >= 2)
+        held = tail_hold(A, P['tail_wait'], ex) if P.get('tail_wait') and not P.get('tail_whole') else []
         A.t_out = min(g.t_out for g in A.glyphs)
         A.t_end = max(g.t_end for g in A.glyphs)
         for h in B.glyphs:
@@ -135,12 +141,120 @@ def flow(lines, P):
             # 用户 2026-11-24 01:14 "02:28 从这里开始就有点跟不上": in the fast part the two lines stood half-faded on top of
             # each other for the whole hand-over. The new line now waits until the old one is gone.
             tin = max(fa - lead, min(g.t_out for g in A.glyphs) + ex)
+            stg = (0.012, 0.12)
+            if P.get('tail_whole', 0) >= 3 and P.get('tail_wait'):    # 换句滚动: on its own place, never late
+                tin, stg = fa - SCROLL_LEAD - SCROLL_STAGGER, (SCROLL_STAGGER / 10, SCROLL_STAGGER)
+                if getattr(A, 'scroll', None) is None:          # the old line is gone in time (a gap): never earlier
+                    tin = max(tin, max(g.t_end for g in A.glyphs if g.kind != 'space'))
+                B.lead = round(fa - tin - min(stg[1], stg[0] * (len(B.glyphs) - 1)), 3)
+            elif P.get('tail_whole') and P.get('tail_wait'):      # 整句等唱完: in only when the whole old line is gone
+                tin = max(fa - lead, max(g.t_end for g in A.glyphs if g.kind != 'space'))
+                B.lead = round(fa - tin - min(0.12, 0.012 * (len(B.glyphs) - 1)), 3)
             for k, h in enumerate(B.glyphs):
-                h.t_in = tin + min(0.12, 0.012 * k)
+                h.t_in = tin + min(stg[1], stg[0] * k)
+            if held:
+                tail_yield(held, B)
+                A.t_end = max(g.t_end for g in A.glyphs)
         B.t_in = min(h.t_in for h in B.glyphs)
         sw = max(B.t_in, A.cn_t[0] + 0.3 if hasattr(A, 'cn_t') else A.t_in + 0.4)
         A.cn_t = (getattr(A, 'cn_t', (A.t_in + 0.12,))[0], sw - 0.15, sw)
         B.cn_t = (sw, B.t_out, B.t_end)
+
+
+# Agent Notes: 离场时机 等唱完 (坑 44): 没唱完的字不跟整行走, 在原位唱完 + 余量再离场; 撞位的新字等它走完再进. 默认关
+# .agents/notes/implemented/feature/2026-11-26-kfx-tail-wait.md
+def tail_hold(A, m, ex):
+    """离场时机: 等唱完 (用户 2026-11-26: 字没唱完就被下一句顶走, 等于没唱). A glyph whose exit was set before its
+    karaoke wipe is over (+ m s for the finished colour to be seen) stays where it is until then and leaves alone; the
+    glyphs already sung still leave with the line on time. Returns the held glyphs."""
+    held = []
+    for g in A.glyphs:
+        if g.kind != 'space' and g.t_out < g.b + m - 1e-6:
+            g.t_out = round(g.b + m, 3)
+            g.t_end = g.t_out + ex
+            held.append(g)
+    return held
+
+
+# Agent Notes: 离场时机 整句等唱完 (坑 45): 整句一起等最后一个字唱完 + 余量再走, 不留孤字; 新句整行等它走完再进. 默认关
+# .agents/notes/implemented/feature/2026-11-26-kfx-residue-whole-wait.md
+def tail_whole(A, fa, m, ex, lead_min=0.4, ex_min=0.12, early=False):
+    """离场时机: 整句等唱完 (用户 2026-11-26 v8c 之后: "前面的一些句子, 尾部部分又会有一些残留" - 只留尾字等唱完, 那个
+    孤字挂在新句旁边就是残留). The old line stays whole until its last glyph is sung + m s, then leaves as one (left first
+    by a hair, as before); it never leaves earlier than the plain hand-over had it. The next line comes in whole once it
+    is gone. To keep >= lead_min s for the new line to be read before it is sung, the stagger and then the exit itself
+    are made quicker (never under ex_min); A.lead_short records a line that still could not get there.
+    early (离场时机: 整句提前走): the new line's lead comes first - a tail still sounding when the line has to start
+    leaving gets its wipe finished by then, but is always seen being sung for >= 0.2 s (L32 か must light up)."""
+    gl = [g for g in A.glyphs if g.kind != 'space']
+    if early:
+        tgt = fa - lead_min - 0.12 - ex          # 0.12 = the new line's own left-to-right stagger
+        for g in gl:
+            nb = round(max(tgt - m, g.a + 0.2), 3)      # wipe done + m s seen in its sung colour, then out
+            if nb < g.b - 1e-6:
+                k = (nb - g.a) / max(1e-6, g.b - g.a)
+                for r in g.rubies:
+                    r.a, r.b = round(g.a + max(0, r.a - g.a) * k, 3), round(g.a + max(0, r.b - g.a) * k, 3)
+                g.b = nb
+    t0 = round(max(g.b for g in gl) + m, 3)
+    if not early:
+        t0 = max(min(g.t_out for g in gl), t0)
+    room = fa - lead_min - 0.12 - t0
+    st, e = 0.08, ex
+    if room < st + e:
+        st = max(0.0, room - e)
+        if room < e:
+            e = max(ex_min, room)
+    n = max(1, len(A.glyphs) - 1)
+    for k, g in enumerate(A.glyphs):
+        g.t_out = round(t0 + st * min(1.0, k / n), 3)
+        g.t_end = round(g.t_out + e, 3)
+    A.lead_short = fa - 0.12 - (t0 + st + e) < lead_min - 1e-6
+    A.exit_cut = round(ex - e, 3)
+
+
+SCROLL_LEAD, SCROLL_STAGGER, SCROLL_PRE = 0.42, 0.1, 0.04
+
+
+# Agent Notes: 离场时机 换句滚动 (坑 47): 无缝换句时旧句整句上退变淡唱完再走, 新句原位提前进场; 默认关
+# .agents/notes/implemented/feature/2026-11-26-kfx-scroll-handover.md
+def tail_scroll(A, B, fa, m, ex):
+    """离场时机: 换句滚动 (用户 2026-11-26 选做法 3). The old line is sung to its end where it is - never cut, never
+    hurried - and leaves whole at last sung + m s (its own exit: 碎 / 光收 ...). When that is later than the new line has
+    to come in (fa - SCROLL_LEAD - stagger), the old line steps up out of the way at that moment (A.scroll; the step
+    itself is kfx_scroll, done in kfx_build once the verbs have posed the glyphs), so the new line comes in on its own
+    place in time. Punctuation that only got the loader's 0.2 s wipe (L09 争うの? : ? 71.93-72.13 over この 71.94) ends
+    before the next first note."""
+    gl = [g for g in A.glyphs if g.kind != 'space']
+    for g in gl:
+        if g.kind == 'punct' and g.b > fa - 0.02:
+            g.b = round(max(g.a + 0.06, fa - 0.02), 3)
+    t0 = round(max(g.b for g in gl) + m, 3)
+    n = max(1, len(A.glyphs) - 1)
+    for k, g in enumerate(A.glyphs):
+        g.t_out = round(t0 + 0.08 * min(1.0, k / n), 3)
+        g.t_end = round(g.t_out + ex, 3)
+    tin = fa - SCROLL_LEAD - SCROLL_STAGGER
+    A.scroll = None
+    if max(g.t_end for g in gl) > tin + 0.02:
+        A.scroll = dict(t=round(tin - SCROLL_PRE, 3), nxt=B.idx)
+
+
+def tail_yield(held, B, lead_min=0.25, gap=0.04):
+    """the new line still comes in whole and early, except a glyph that would land on a held glyph: it comes in as the
+    held one finishes leaving (never two glyphs on one spot). If that would leave it less than lead_min s to be read
+    before it is sung, the held glyph's exit is made quicker instead (it still stays until it is sung)."""
+    for h in B.glyphs:
+        if h.kind == 'space':
+            continue
+        on = [g for g in held if abs(h.x - g.x) < (h.w + g.w) / 2 + 12]
+        if not on:
+            continue
+        latest = h.a - lead_min
+        for g in on:
+            if g.t_end - gap > latest:
+                g.t_end = max(g.t_out + 0.12, latest + gap)
+        h.t_in = max(h.t_in, max(g.t_end for g in on) - gap)
 
 
 def schedule(lines, P):
@@ -174,8 +288,21 @@ class Skin:
         self.kind = kind
 
     def glyph_layers(self, g, line):
+        if getattr(line, 'looks', None) or getattr(g, 'looks', None):   # 变装 / 快切: an outfit from a time on (kfx_verbs_mvact)
+            import kfx_verbs_mvact
+            return kfx_verbs_mvact.dress(self._layers(g, line), g, line)
+        return self._layers(g, line)
+
+    def _layers(self, g, line):
+        if getattr(line, 'acc_keys', None) and not self.kind:    # 全局 画面: the edge follows the shot (kfx_mvlink)
+            import kfx_mvlink
+            return kfx_mvlink.skin_layers(g, line)
         if self.kind == '贴纸':
             return self.sticker(g, line)
+        if self.kind == '糖':
+            return self.candy(g, line)
+        if self.kind == '雅':
+            return self.grace(g, line)
         if self.kind == '跟色':
             return self.follow(g, line)
         acc = line.color
@@ -226,14 +353,65 @@ class Skin:
             ]
         return L
 
-    def alphas(self, layer, is_rb):
+    def candy(self, g, line):
+        """皮肤 糖 (adrenaline!!! v2, 2026-11-28; 用户 23:32: "字体 ... 很模糊, 就像是在 4K 的屏幕上去渲染 72P 的字幕"):
+        crisp, no soft glow. Every edge is a hard line (blur <= 0.6). Unsung: cream fill, a 2.6 px edge in the line's
+        deep tone, a 7 px ink outer rim with a 3 px drop to the lower right (a printed pop sticker). Sung: the fill turns
+        the line colour, a 4 px white rim between it and the ink rim. Only the line's own hue family and white/ink are
+        used, so no glyph ever carries two opposite colours (用户: 蓝色里面又配个橙色 ... 好难看)."""
+        acc = line.color
+        ink = mix(acc, BLACK, 0.78)
+        deep = mix(acc, BLACK, 0.35)
+        cream = mix(acc, WHITE, 0.9)
+        hl = mix(acc, WHITE, 0.55)
+        def L(is_rb):
+            k = 0.55 if is_rb else 1.0
+            return [
+                (1, lambda t, c: f"\\bord{7 * k:.1f}\\shad{3 * k:.1f}\\1c{bgr(ink)}\\3c{bgr(ink)}\\4c{bgr(ink)}", 'all'),
+                (2, lambda t, c: f"\\bord{2.6 * k:.1f}\\shad0\\1c{bgr(cream)}\\3c{bgr(deep)}", 'pale'),
+                (3, lambda t, c: f"\\bord{(4 + 1.5 * g.glow) * k:.1f}\\shad0\\1c&HFFFFFF&\\3c&HFFFFFF&", 'sung'),
+                (4, lambda t, c: f"\\bord{1.4 * k:.1f}\\shad0\\1c{bgr(acc if c in (WHITE, hl) else c)}\\3c{bgr(deep)}", 'sung'),
+            ]
+        return L
+
+    def grace(self, g, line):
+        """皮肤 雅 (華鳥風月, 2026-11-29): the 糖 crispness (every edge a hard line, blur <= 0.6, no glow) for a solemn
+        Mincho song: no drop shadow; unsung = washi cream with a thin deep edge; sung = white fill inside a 4.5 px band
+        of the line colour, the outer rim a dark tone of the same hue."""
+        acc = line.color
+        import kfx_legible                 # v4.3 字体配色模板 (shared/text-legibility.md): light fill inside a dark edge
+        pal = kfx_legible.palette(acc)
+        ink, deep, cream, sung = pal['ink'], pal['edge'], pal['unsung'], pal['sung']
+        def L(is_rb):
+            k = 0.55 if is_rb else 1.0
+            return [
+                # v4.1 (用户 2026-11-29 04:52 "字的边缘调得太大, 字都看不清, 全都粘在一起"): 6.5/4.5 px -> 3.0/2.4 px
+                # v4.3 (用户 16:51 "有些字根本就看不清楚"): unsung near-white, sung the line hue lifted to >= 5:1 on the edge
+                (1, lambda t, c: f"\\bord{3.0 * k:.1f}\\shad0\\1c{bgr(ink)}\\3c{bgr(ink)}", 'all'),
+                (2, lambda t, c: f"\\bord{1.4 * k:.1f}\\shad0\\1c{bgr(cream)}\\3c{bgr(deep)}", 'pale'),
+                (3, lambda t, c: f"\\bord{(2.4 + 0.8 * g.glow) * k:.1f}\\shad0\\1c{bgr(deep)}\\3c{bgr(deep)}", 'sung'),
+                (4, lambda t, c: f"\\bord{0.8 * k:.1f}\\shad0\\1c{bgr(sung)}\\3c{bgr(deep)}", 'sung'),
+            ]
+        return L
+
+    def alphas(self, layer, is_rb, line=None, t=None):
+        if line is not None and layer == 1 and not self.kind and getattr(line, 'acc_keys', None):
+            import kfx_mvlink                     # 全局 画面: on a bright ground the dark outer rim is nearly opaque
+            if kfx_mvlink.at(line.acc_keys, t)[1]:
+                return (255, 0x30)
         if self.kind == '贴纸':
             return {1: (0x30, 0x30), 3: (0x10, 0x10), 4: (0, 0), 5: (0, 0)}[layer]
+        if self.kind == '糖':
+            return {1: (0x10, 0x10), 2: (0x00, 0x00), 3: (0, 0), 4: (0, 0)}[layer]
+        if self.kind == '雅':
+            return {1: (0x30, 0x30), 2: (0x00, 0x00), 3: (0, 0), 4: (0, 0)}[layer]
         return {1: (255, 0x78), 2: (0x48, 0x10), 3: (255, 0x88), 4: (0, 0)}[layer]
 
     def blur(self, layer, is_rb):
         if self.kind == '贴纸':
             return {1: 2.5, 3: 0.6, 4: 0.8, 5: 0.5}[layer]
+        if self.kind in ('糖', '雅'):
+            return {1: 0.6, 2: 0.4, 3: 0.5, 4: 0.4}[layer]
         return {1: 6, 2: 0.6, 3: 7, 4: 0.9}[layer]
 
 

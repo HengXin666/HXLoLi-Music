@@ -58,7 +58,7 @@ export const TRACKS: TrackDef[] = [
  */
 export const hasEye = (t?: TrackDef): boolean => !!(t?.filter || t?.eye);
 
-export const GROUP_NAME = { text: '字层 JP/RB/CN', fx: 'FX 0-8 (9 层, 字后→字前)' } as const;
+export const GROUP_NAME = { text: '字层 JP/RB/CN', fx: 'FX 0-8 (9 层, 字后到字前)' } as const;
 
 export interface Vis { eye: boolean; solo: boolean; lock: boolean }
 export type VisMap = Record<string, Vis>;

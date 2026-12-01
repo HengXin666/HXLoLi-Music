@@ -112,6 +112,7 @@ Decision-ID: karaoke-scripts-grouping
   本 skill 是 Python 工具链，`references/code-quality.md` 的 `SOURCE_SUFFIXES` 本身就认 `.py`。
   这次没有 `.js`/`.mjs`/`.cjs` 需要处理。
 - 2026-11-09: `scripts/assfx/base/` 新增 `seeding.py`, `layer/` 新增 `fx_motion.py`, `manifest.py`, `overrides.py`, `trace.py`, 另新增 `scripts/assfx/presets/` 与 `scripts/assfx/tests/`; 分组结构本次未改. 改动的决策见 `.agents/notes/implemented/feature/2026-11-09-karaoke-fx-gate-studio.md`.
+- 2026-12-01 入库: 11-24 到 12-01 之间加的动作文件 (`kfx_verbs_*`: 罪恶王冠, adrenaline!!!, 果てなき, 華鳥風月 v4-v14) 与自检工具 (`kfx_legibility`, `kfx_timecheck`, `kfx_tailprobe`, `kfx_keyprobe`, `kfx_audit`) 一起提交. 本决策的机制没有变: 仍是 kfx 一个生成器, 设计稿驱动, 动作按表登记, `kfx_test.py` 金样逐字节不变
 
 ## 后续变更 (2026-11-24)
 

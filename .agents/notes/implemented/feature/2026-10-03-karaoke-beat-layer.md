@@ -128,6 +128,7 @@ Decision-ID: karaoke-beat-layer
   换歌要重调; 判据是"任一时刻存活条数"而不是总事件数。
 - `image.py` 的 `a_peak` 是 **alpha 值**(0=不透明, 255=全透明), 图片默认 8。
   (踩过: 传 255 得到全透明, 渲染空白。)
+- 2026-12-01 入库: 11-24 到 12-01 之间加的动作文件 (`kfx_verbs_*`: 罪恶王冠, adrenaline!!!, 果てなき, 華鳥風月 v4-v14) 与自检工具 (`kfx_legibility`, `kfx_timecheck`, `kfx_tailprobe`, `kfx_keyprobe`, `kfx_audit`) 一起提交. 本决策的机制没有变: 仍是 kfx 一个生成器, 设计稿驱动, 动作按表登记, `kfx_test.py` 金样逐字节不变
 
 ## 后续变更 (2026-11-24)
 

@@ -11,6 +11,9 @@ import kfx_song as S
 import kfx_design as D
 import kfx_motif as M
 from kfx_verbs import VERBS, Ctx, exit_line
+import kfx_shatter as SH
+import kfx_mvlink as MVL
+import kfx_scroll as KS
 
 HEADER = """[Script Info]
 Title: {title}
@@ -26,7 +29,7 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: JP,{jpf},{jp},&H00FFFFFF,&H000000FF,&H00000000,&H00000000,{jpb},0,0,0,100,100,0,0,1,2,0,5,0,0,0,1
 Style: RB,{jpf},{rb},&H00FFFFFF,&H000000FF,&H00000000,&H00000000,{jpb},0,0,0,100,100,0,0,1,1.5,0,5,0,0,0,1
 Style: CN,{cnf},{cn},&H00FFFFFF,&H000000FF,&H00000000,&H00000000,{cnb},0,0,0,100,100,1,0,1,2,0,5,0,0,0,1
-Style: LAT,Cormorant Garamond Light,{lat},&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,-1,0,0,100,100,0,0,1,2,0,5,0,0,0,1
+Style: LAT,{latf},{lat},&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,{lati},0,0,100,100,0,0,1,2,0,5,0,0,0,1
 Style: FX,Arial,20,&H00FFFFFF,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
 
 [Events]
@@ -40,7 +43,7 @@ def globals_from(d):
     if g.get('拍'):
         b0, bt = g['拍'].split()[:2]
         G['beat0'], G['beat'] = float(b0), float(bt)
-    for k, key in (('日文字体', 'jp_font'), ('中文字体', 'cn_font')):
+    for k, key in (('日文字体', 'jp_font'), ('中文字体', 'cn_font'), ('拉丁字体', 'lat_font')):
         if g.get(k):
             G[key] = g[k].split()[0]
     if g.get('皮肤'):
@@ -48,6 +51,26 @@ def globals_from(d):
     for k, key in (('整行离场', 'flow_whole'), ('特效跟行', 'fx_clamp')):
         if g.get(k):
             G[key] = 1.0 if g[k].split()[0] in ('是', '1', 'on', 'yes') else 0.0
+    if g.get('离场'):                      # 离场: 碎 = every line leaves by a random glyph shatter (kfx_shatter); off by default
+        G['exit_all'] = g['离场'].split()[0].split('·')[0]
+        G['exit_mv'] = g['离场'].split()[0] == '碎·画面'        # ... that follows the break in the picture (kfx_mvlink)
+        G['exit_seed'] = int((g.get('离场种子') or '1').split()[0])
+        G['exit_cap'] = int((g.get('离场碎片上限') or '44').split()[0])
+    if g.get('画面'):                      # 画面: mv_shots.json = the lyrics answer the picture (kfx_mvlink); off by default
+        G['mv'] = g['画面'].split()[0]
+        G['mv_swing'] = float((g.get('画面色摆幅') or '35').split()[0])
+        G['mv_lock'] = [x.upper() for x in re.findall(r'#[0-9A-Fa-f]{6}', g.get('画面色锁', ''))]
+    import kfx_core                       # 关键帧: 截断 = a verb's held pose never shows before the verb acts (坑 43); off by default
+    kfx_core.KEY_CUT = (g.get('关键帧') or '').split()[:1] == ['截断']
+    w = (g.get('离场时机') or '').split()       # 离场时机: 等唱完 [余量 s] = no glyph leaves before it is sung (坑 44); off by default
+    if w[:1] in (['等唱完'], ['整句等唱完'], ['整句提前走'], ['换句滚动']):  # 整句* = the line leaves whole (坑 45)
+        G['tail_wait'] = float(w[1]) if len(w) > 1 and re.fullmatch(r'[0-9.]+', w[1]) else 0.15
+        if w[0] != '等唱完':                # 换句滚动 = the old line steps up while it is still sung (坑 47)
+            G['tail_whole'] = {'整句提前走': 2.0, '换句滚动': 3.0}.get(w[0], 1.0)
+    if (g.get('变装排字') or '').split()[:1] == ['墨迹']:   # 变装 face changes re-set by ink: no overlap, same width (坑 46); off by default
+        G['dress_fit'] = 1.0
+    if (g.get('字体配色') or '').split()[:1] == ['模板']:   # 字体配色模板 (shared/text-legibility.md): CN edge from the palette
+        G['legible'] = True
     for k, key in (('日文字号', 'jp_fs'), ('中文字号', 'cn_fs'), ('行高', 'y'), ('交叠', 'overlap'), ('幅度', 'amp')):
         if g.get(k):
             G[key] = float(g[k].split()[0])
@@ -59,6 +82,16 @@ def cn_events(L, P):
     acc = L.color
     dark = mix(acc, BLACK, 0.82)
     t_in, t_out, t_end = getattr(L, 'cn_t', (L.t_in + 0.12, L.t_out, L.t_end))   # flow sets cn_t: the CN lines swap, never overlap
+    mvk = getattr(L, 'acc_keys', None)
+    if mvk:                                      # 全局 画面: the CN edge starts in the colour of the shot it comes in on
+        acc = MVL.at(mvk, t_in)[0]
+        dark = mix(acc, BLACK, 0.82)
+    if P.get('legible'):                         # 字体配色模板: white CN inside the line hue's dark edge (>= 7:1)
+        import kfx_legible
+        acc = kfx_legible.palette(acc)['edge']
+        dark = mix(acc, BLACK, 0.5)
+    if getattr(L, 'cn_shatter', None):           # 离场 碎: the CN line breaks with its JP line, gone when the next CN comes
+        t_out, t_end = SH.cn_window(L, t_in, t_out, t_end)
     a, b = L.s, max(g.b for g in L.glyphs)
     x = P['cx']
     y = L.cn_y
@@ -72,8 +105,15 @@ def cn_events(L, P):
             clip = (f"\\clip({x0:.0f},{y-40:.0f},{x0:.0f},{y+40:.0f})"
                     f"\\t({int((a-t_in)*1000)},{int((b-t_in)*1000)},\\clip({x0:.0f},{y-40:.0f},{x1:.0f},{y+40:.0f}))")
         fade = f"\\fad(250,{int((t_end-t_out)*1000)})"
-        out.append(ev(lay, t_in, t_end, 'CN', f'ly:L{L.idx:02d}',
+        if getattr(L, 'cn_shatter', None):    # 离场 碎: the CN line holds until it breaks, no fade
+            fade = "\\fad(250,0)"
+        e1 = t_out if getattr(L, 'cn_shatter', None) else t_end
+        if mvk:
+            tags += MVL.cn_transitions(L, t_in, e1, lay)
+        out.append(ev(lay, t_in, e1, 'CN', f'ly:L{L.idx:02d}',
                       f"\\an5\\move({x:.1f},{y+10:.1f},{x:.1f},{y:.1f},0,300){fade}" + tags + clip, L.cn))
+    if getattr(L, 'cn_shatter', None):
+        out += SH.shatter_cn(L, P, L.cn_shatter, t_out, t_end, f'fx:L{L.idx:02d}')
     return out
 
 
@@ -87,6 +127,7 @@ def check_design(proj, text, fontdir):
     """parse + validate a design against the project's lyrics; returns (design, song lines, globals, errors)"""
     d = D.parse(text)
     lines, P = S.load_song(proj, fontdir, globals_from(d))
+    P['proj'] = proj                             # verbs that read the project's own data (kfx_verbs_mvfield 粒子场)
     errs = D.validate(d, lines)
     for no, Dl in sorted(d['lines'].items()):
         if Dl['fields'].get('物象'):
@@ -96,6 +137,10 @@ def check_design(proj, text, fontdir):
         import json
         b = json.load(open(bp))
         P['beats'], P['bar0'] = b['beats'], b['bar0']
+    pp = os.path.join(proj, 'pitch.json')
+    if os.path.exists(pp):                       # sung pitch per mora (kfx_pitch.py): verbs that draw the melody (晶棱) read it
+        import json
+        P['pitch'] = json.load(open(pp))['moras']
     return d, lines, P, errs
 
 
@@ -111,9 +156,34 @@ def build(proj, design_path, out_path, fontdir):
     # the area the user keeps (lyric box + 5 %, kfx_check K2), for set pieces to stay inside (kfx_verbs_pop _clip)
     P['box'] = (min(L.x0 for L in lines) - 90, P['y'] - 195, max(L.x1 for L in lines) + 90, max(L.cn_y for L in lines) + 80)
     events = []
+    shat = G_.get('exit_all') == '碎'
+    prev_pl, used = None, set()
+    mv = MVL.load(proj, G_['mv']) if G_.get('mv') else None
+    pending = None
+
+    def finish(L, N):
+        """render line L; a line that steps up (换句滚动) is measured against N, the next line as its verbs pose it."""
+        out = []
+        if N is not None:                         # the step: glyphs by a track, what the verbs drew event by event
+            KS.plan(L, N, P)
+            if os.environ.get('KFX_SCROLL_LOG'):
+                print('scroll', f'L{L.idx:02d}', {k: L.scroll[k] for k in ('t', 'D', 'ay', 'top')})
+            L.fx[:] = KS.fx(L.fx, L.scroll)
+            for g in L.glyphs:
+                KS.track(g, L.scroll)
+        for g in L.glyphs:
+            out += render_glyph(g, L, skin, f'ly:L{L.idx:02d}')
+        out += cn_events(L, P)
+        out += L.fx
+        return out
+    P['_lines'] = lines                           # verbs that time an entrance against the line before (kfx_verbs_mvact 登场)
     for L in lines:
         Dl = d['lines'][L.idx]
         L.color = hexrgb(Dl['fields']['色'][:7])
+        if mv:                                    # 全局 画面: the line's colour leans toward the shot it is on (kfx_mvlink)
+            lock = Dl['fields']['色'][:7].upper() in G_['mv_lock']
+            L.acc_keys = MVL.keys(mv, L.t_in, L.t_end, L.color, G_['mv_swing'], lock)
+            L.color = MVL.at(L.acc_keys, L.s)[0]
         for k, g in enumerate(L.glyphs):
             S.entrance(g, k)
             S.onset(g)
@@ -121,26 +191,52 @@ def build(proj, design_path, out_path, fontdir):
         cmap = [k for k, g in enumerate(flat) for _ in g.ch.replace(' ', '')]   # char index -> glyph index
         name = f'fx:L{L.idx:02d}'
         n0 = [len(g.tracks) for g in flat]
+        drawn = set()                             # glyphs a verb draws on in place (物象字, 虚空, 冰晶): no knock on them
         for p in Dl['patches']:
             span = flat[cmap[p['at']]:cmap[p['at'] + p['len'] - 1] + 1]
+            if any(v.startswith('字') or v in MVL.DRAWN for v, _ in p['fx']):
+                drawn.update(id(g) for g in span)
             for v, args in p['fx']:
                 VERBS[v](Ctx(L, span, args, P, rnd, name, p['text']))
         if P['amp'] != 1.0:
             for g, k in zip(flat, n0):
                 g.tracks[k:] = [scaled(tr, P['amp']) for tr in g.tracks[k:]]
-        exit_line(L, Dl['fields']['出场'].split()[0], rnd)
+        if mv:                                    # a break in the picture mid-line knocks the words once
+            MVL.hits(mv, L, lambda g: id(g) in drawn or bool(g.pieces))
+        sc = getattr(L, 'scroll', None)           # 离场时机 换句滚动: how far up, measured on the posed ink (kfx_scroll)
+        if sc:
+            KS.plan(L, lines[lines.index(L) + 1], P, final=False)
+        if not shat:
+            exit_line(L, Dl['fields']['出场'].split()[0], rnd)
         for b, args in M.parse(Dl['fields'].get('物象', '')):
             mc = M.MCtx(L, args, P, rnd, name, proj)
             mc.lines = lines
             M.MOTIFS[b](mc)
         for f in getattr(L, 'late', []):          # set pieces drawn where the glyphs really are (kfx_verbs_pop)
             f()
+        own = getattr(L, 'own_exit', None)        # a line that leaves its own way (kfx_verbs_hope 光收) is not broken
+        if own:
+            own()
+        if shat and not own:                      # 离场: 碎 - after every verb has posed the glyphs, break them where they are
+            prev_pl = SH.plan(L.idx, G_['exit_seed'], prev_pl, used)
+            b = MVL.exit_break(mv, L.idx) if G_.get('exit_mv') else None
+            if b:                                 # 离场 碎·画面: this line breaks the way the picture is breaking
+                prev_pl = MVL.follow_plan(prev_pl, b, L, prev_pl, G_['exit_seed'])
+            SH.shatter_line(L, P, skin, prev_pl, name, cap=G_['exit_cap'])
+            L.cn_shatter = prev_pl
+        if mv:
+            MVL.recolor(L)
         if G_.get('fx_clamp'):                    # 特效跟行: nothing outlives its line
-            L.fx[:] = [dict(e, e=min(e['e'], L.t_end)) for e in L.fx if e['s'] < L.t_end - 0.02]
-        for g in L.glyphs:
-            events += render_glyph(g, L, skin, f'ly:L{L.idx:02d}')
-        events += cn_events(L, P)
-        events += L.fx
+            L.fx[:] = [e if e.get('_free') else dict(e, e=min(e['e'], L.t_end)) for e in L.fx if e.get('_free') or e['s'] < L.t_end - 0.02]
+        if pending:                               # 换句滚动: the line before steps up now that this one is posed
+            events += finish(pending, L)          # (its verbs, late set pieces and all; finish draws no random)
+            pending = None
+        if sc:                                    # ... rendered once the next line is posed (finish)
+            pending = L
+            continue
+        events += finish(L, None)
+    if pending:                                   # (a last line never steps up: nothing comes after it)
+        events += finish(pending, None)
     bad = [e for L in lines for e in order_errors(L)]
     if bad:
         raise DesignError(bad)
@@ -148,7 +244,8 @@ def build(proj, design_path, out_path, fontdir):
     title = d['globals'].get('标题', os.path.basename(os.path.abspath(proj)))
     F = P['fonts']
     head = HEADER.format(title=title, jp=int(P['jp_fs']), rb=int(P['rb_fs']), cn=int(P['cn_fs']), lat=int(P['lat_fs']),
-                         jpf=F['JP'][1], jpb=-F['JP'][2], cnf=F['CN'][1], cnb=-F['CN'][2])
+                         jpf=F['JP'][1], jpb=-F['JP'][2], cnf=F['CN'][1], cnb=-F['CN'][2],
+                         latf=F['LAT'][1], lati=0 if F['LAT'][0] != 'CormorantGaramond-Light.ttf' else -1)
     open(out_path, 'w', encoding='utf-8-sig').write(head + '\n'.join(dump(e) for e in events) + '\n')
     write_manifest(out_path, lines, design_path)
     return len(events), len(lines)
@@ -192,6 +289,8 @@ def write_manifest(out_path, lines, design_path):
                           lines=[L.idx], t=[round(L.t_in, 3), round(L.t_end, 3)],
                           band=[round(L.x0, 1), round(min(ys) - 80, 1), round(L.x1, 1), round(L.cn_y + 40, 1)],
                           chars=chars, cn=L.cn, params=dict(fx='kfx')))
+        if getattr(L, 'scroll', None):            # 换句滚动: kfx_residue checks the old line against the new one's ink
+            units[-1]['params']['scroll'] = {k: L.scroll[k] for k in ('t', 'dur', 'D', 's', 'nxt')}
     m = dict(format='hx-assfx-manifest', version=1, generator='kfx_build',
              inputs=dict(design=os.path.basename(design_path)), meta=dict(text_lift=0), units=units)
     mp = re.sub(r'\.ass$', '', out_path) + '.manifest.json'

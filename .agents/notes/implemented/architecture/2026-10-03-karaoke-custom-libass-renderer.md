@@ -48,6 +48,8 @@ Decision-ID: karaoke-custom-libass-renderer
 第 4 条尤其容易骗过自己: 第一版量出"非黑像素 291565"看着像有内容, 实际那是 alpha 通道的
 非零计数, 与画面亮度无关.
 
+- 2026-11-29 (華鳥風月 v8, 82-103 MB 的 ass): 字幕文本不再经 page.evaluate 传进页面 (大文件时浏览器直接崩, render_video 第二批起失败), 也不再解析两遍: 先用空 track (empty.ass) 初始化, 写完字体和图后在 worker 里 setTrackByUrl('/sub.ass'), 按文件大小等待 (1.5 s + 0.15 s/MB) 再出帧. 同日发现 render_video 出的片 MV 全黑: render_octopus 为了读数把帧压到黑底存 RGB, render_video 叠加时就成了不透明黑帧; 现在 render_video 调用时设 HXOCTO_ALPHA=1, 帧保留透明通道.
+
 ## Alternatives considered
 
 - **什么都不做, 目检继续用 snapshots.py(ffmpeg)**: 最强理由是"它一直能用, 且带视频底更好看".

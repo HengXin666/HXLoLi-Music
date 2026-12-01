@@ -46,3 +46,4 @@ Decision-ID: kfx-motifs-beats-sync
 - 物象会增加事件数 (本曲 52k -> 56k); 描图层数要控制, 层数 x 拍数 = 事件数.
 - kfx_check K2 仍是越界门禁; 物象按固定 BOX 自限, 不依赖 K2 放宽.
 - 金样 (オンリー) 不用物象, 逐字节不变.
+- 2026-12-01 入库: 11-24 到 12-01 之间加的动作文件 (`kfx_verbs_*`: 罪恶王冠, adrenaline!!!, 果てなき, 華鳥風月 v4-v14) 与自检工具 (`kfx_legibility`, `kfx_timecheck`, `kfx_tailprobe`, `kfx_keyprobe`, `kfx_audit`) 一起提交. 本决策的机制没有变: 仍是 kfx 一个生成器, 设计稿驱动, 动作按表登记, `kfx_test.py` 金样逐字节不变

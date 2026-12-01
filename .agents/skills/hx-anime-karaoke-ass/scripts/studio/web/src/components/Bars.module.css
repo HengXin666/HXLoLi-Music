@@ -28,5 +28,5 @@
 .chip[data-state='busy'] { color: var(--warn); }
 .chip[data-state='warn'] { color: var(--warn); cursor: help; }
 button.chip { border: 0; cursor: pointer; }
-button.chip[aria-expanded='true'] { color: var(--accent); }
-.sel { color: var(--accent); }
+button.chip[aria-expanded='true'] { color: var(--st-accent); }
+.sel { color: var(--st-accent); }

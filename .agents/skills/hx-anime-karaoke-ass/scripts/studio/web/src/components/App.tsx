@@ -13,6 +13,7 @@ import StatusBar from './StatusBar';
 import Timeline from './Timeline';
 import TopBar from './TopBar';
 import Transport from './Transport';
+import { Tabs, TabsList, TabsTrigger } from '@hx/ui/ui/tabs';
 import s from './App.module.css';
 
 const LS_TL = 'hxstudio.tlH';
@@ -150,10 +151,12 @@ export default function App() {
           <div className={s.vsplit} onPointerDown={onSide} role="separator" aria-orientation="vertical" />
           <div className={s.side} data-ins={inspector || undefined}>
             <div className={s.sideTop}>
-              <div className={s.tabs} role="tablist">
-                <button role="tab" aria-selected={tab === 'lyrics'} data-on={tab === 'lyrics' || undefined} onClick={() => pickTab('lyrics')}>歌词</button>
-                <button role="tab" aria-selected={tab === 'design'} data-on={tab === 'design' || undefined} onClick={() => pickTab('design')} data-testid="tab-design">设计稿</button>
-              </div>
+              <Tabs value={tab} onValueChange={(v) => pickTab(v as 'lyrics' | 'design')} className={s.tabs}>
+                <TabsList variant="line" className="h-6 p-0">
+                  <TabsTrigger value="lyrics" className="h-6 px-3 text-[11px]">歌词</TabsTrigger>
+                  <TabsTrigger value="design" className="h-6 px-3 text-[11px]" data-testid="tab-design">设计稿</TabsTrigger>
+                </TabsList>
+              </Tabs>
               {tab === 'lyrics' ? <LyricsPanel /> : <DesignPanel />}
             </div>
             {inspector && <Inspector />}

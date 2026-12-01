@@ -15,10 +15,10 @@
 .head[data-small] .hb svg { width: 9px; height: 9px; }
 .hb:hover { background: var(--bg-3); color: var(--fg-0); }
 .hb[aria-pressed='false'][data-act='eye'] { color: var(--bad); }
-.hb[data-on] { background: var(--accent); color: #fff; }
+.hb[data-on] { background: var(--st-accent); color: #fff; }
 .hb[data-act='lock'][data-on] { background: var(--warn); color: #1a1205; }
 .rz { position: absolute; left: 0; right: 0; bottom: -2px; height: 5px; cursor: row-resize; z-index: 2; }
-.rz:hover { background: var(--accent); opacity: 0.6; }
+.rz:hover { background: var(--st-accent); opacity: 0.6; }
 .grp {
   position: absolute; left: 0; width: 12px; padding: 0; border: 0; border-right: 1px solid var(--line);
   background: #232731; color: var(--fg-2); font-size: 9px; cursor: pointer; z-index: 1;
@@ -43,7 +43,7 @@
   position: absolute; left: 6px; z-index: 2; padding: 0 8px; border: 1px solid var(--line); border-radius: 3px;
   background: rgba(20, 22, 28, 0.88); color: var(--fg-1); font-size: 10px; line-height: 1; white-space: nowrap; cursor: pointer; pointer-events: auto;
 }
-.gpill:hover { color: var(--fg-0); border-color: var(--accent); }
+.gpill:hover { color: var(--fg-0); border-color: var(--st-accent); }
 .fxwin { position: absolute; left: 0; right: 0; overflow: hidden; }
 /* FX 滚动窗口的自绘细滚动条: 不占布局宽度, 指针在时间线上才显 (与歌词面板一样不用原生滚动) */
 .vbar {

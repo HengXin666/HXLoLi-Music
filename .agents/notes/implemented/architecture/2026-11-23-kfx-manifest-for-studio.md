@@ -33,3 +33,4 @@ kfx_test.py ALL PASS (オンリー 金样逐字节不变); 新工程 /api/lyrics
 
 - 每次 kfx_build 多写一个 json (~70KB); 验收台歌词栏、设计稿跟随、选区评审对所有 kfx 工程可用.
 - manifest 的 band / chars 是排版结果的快照, 只给台子用, 不是输入.
+- 2026-12-01 入库: 11-24 到 12-01 之间加的动作文件 (`kfx_verbs_*`: 罪恶王冠, adrenaline!!!, 果てなき, 華鳥風月 v4-v14) 与自检工具 (`kfx_legibility`, `kfx_timecheck`, `kfx_tailprobe`, `kfx_keyprobe`, `kfx_audit`) 一起提交. 本决策的机制没有变: 仍是 kfx 一个生成器, 设计稿驱动, 动作按表登记, `kfx_test.py` 金样逐字节不变

@@ -43,3 +43,4 @@ Decision-ID: karaoke-compositional-generator
 - 新歌的逐句设计写在 IR 里, 验收台单元与种子不变 (key 仍按 lines 取).
 - 逃生口函数要用 `@main_motif` 声明它调用的主母题函数, 否则门禁只认 IR 声明.
 - 指纹只能说 "长得像", 不能说 "好不好"; 上限质量仍靠盲审.
+- 2026-12-01 入库: 11-24 到 12-01 之间加的动作文件 (`kfx_verbs_*`: 罪恶王冠, adrenaline!!!, 果てなき, 華鳥風月 v4-v14) 与自检工具 (`kfx_legibility`, `kfx_timecheck`, `kfx_tailprobe`, `kfx_keyprobe`, `kfx_audit`) 一起提交. 本决策的机制没有变: 仍是 kfx 一个生成器, 设计稿驱动, 动作按表登记, `kfx_test.py` 金样逐字节不变

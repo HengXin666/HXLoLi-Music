@@ -16,7 +16,7 @@
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 3px; width: 96px; height: 54px; }
 .cell { position: relative; padding: 0; border: 1px solid var(--line); background: var(--bg-1); border-radius: 3px; cursor: pointer; }
 .cell[data-cur] { border-color: var(--fg-2); }
-.cell[aria-checked='true'] { background: var(--accent); border-color: var(--accent); }
+.cell[aria-checked='true'] { background: var(--st-accent); border-color: var(--st-accent); }
 .cell:disabled { cursor: not-allowed; opacity: 0.5; }
 .dot { position: absolute; width: 14px; height: 4px; border-radius: 2px; background: var(--fg-1); }
 .dot[data-v='top'] { top: 3px; } .dot[data-v='middle'] { top: calc(50% - 2px); } .dot[data-v='bottom'] { bottom: 3px; }
@@ -26,9 +26,9 @@
 .seg button, .acts button {
   flex: 1; padding: 3px 4px; border: 1px solid var(--line); background: var(--bg-1); border-radius: 4px; cursor: pointer; white-space: nowrap;
 }
-.seg button[aria-checked='true'] { background: var(--bg-3); border-color: var(--accent); color: var(--accent); }
+.seg button[aria-checked='true'] { background: var(--bg-3); border-color: var(--st-accent); color: var(--st-accent); }
 .acts { display: flex; gap: 4px; }
-.apply:not(:disabled) { background: var(--accent) !important; color: #0b1020; border-color: var(--accent) !important; }
+.apply:not(:disabled) { background: var(--st-accent) !important; color: #0b1020; border-color: var(--st-accent) !important; }
 button:disabled { cursor: not-allowed; opacity: 0.5; }
 .msg { margin-top: 8px; color: var(--fg-1); font-size: 11px; min-height: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .panel[data-running] .msg { color: var(--warn); }

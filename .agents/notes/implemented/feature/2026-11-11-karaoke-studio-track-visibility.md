@@ -34,3 +34,4 @@ Decision-ID: karaoke-studio-track-visibility
 - studio e2e_ui 68/68, e2e_placement 13/13, 九视口 9/9 零滚动条, 均不退.
 - 以后新增轨: 对监视器没作用就不要给 `filter` 或 `eye`.
 - 2026-11-18: 工程自定义样式 (如 比翼の羽根 的 `NAME`) 原来 `trackOf` 返回 null, 眼睛 / 独显永远藏不掉它 (e2e 字层 8644 != 8642); 改为按 Name 前缀 `ly:/fx:/card:` 归轨. 无音频工程的时钟改走墙钟 (`lib/clock.ts`), 见 `.agents/notes/implemented/feature/2026-11-17-karaoke-station-loop.md`.
+- 2026-12-01 入库: 验收台改为一个服务挂 `dev/` 下全部歌 (首页选歌, 每首一个标签页), 加设计稿面板与发布/导出对话框, 修 VBR mp3 seek 偏移. 本决策的机制没有变

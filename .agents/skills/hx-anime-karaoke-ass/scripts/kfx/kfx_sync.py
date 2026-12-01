@@ -111,7 +111,7 @@ def beats(P, b0=None, bt=None):
         bt = g['period']
 
     def at(a, t, r=0.03):
-        i = int(t / dt)
+        i = max(int(t / dt), 0)   # 首拍贴着 0 s 时检查里的 t + o 会是负数 (东方 果てなき: 首拍 0.034 s), 负下标切出空数组
         k = int(r / dt)
         seg = a[max(i - k, 0):i + k + 1]
         return seg

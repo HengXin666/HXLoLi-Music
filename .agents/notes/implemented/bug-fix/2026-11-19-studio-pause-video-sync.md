@@ -30,3 +30,4 @@ Decision-ID: studio-pause-video-sync
 - 订阅者在 play/pause/seek 时会多收到一次相同 t 的回调, 订阅者需幂等 (现有的 setCurrentTime / 视频同步都是).
 - `web/dist` 重建: `assets/index-Db9ajxHr.js`, `assets/index-BjshpjrH.css`; 旧 `index-B4LIslik.js` / `index-GSzkAqGN.css` 已不被 index.html 引用.
 - 验证 (2026-11-19, 沙箱 chromium, webm 片源): 有音频与静音两种工程各 5 轮暂停均 PASS; 旧构建在静音工程上视频根本不跟时钟起播.
+- 2026-12-01 入库: 验收台改为一个服务挂 `dev/` 下全部歌 (首页选歌, 每首一个标签页), 加设计稿面板与发布/导出对话框, 修 VBR mp3 seek 偏移. 本决策的机制没有变

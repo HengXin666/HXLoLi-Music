@@ -29,5 +29,6 @@ Decision-ID: kfx-guilty-crown-verbs
 ## Consequences
 
 - 罪恶王冠 工程 (dev/罪恶王冠/The Everlasting Guilty Crown) 用 kfx 重做, 旧 assfx 成品与生成器在 `backup-2026-11-24-assfx/`.
-- 别的歌可以用这 4 个动作, 但它们来自这部番; 不是这部番的歌不该用 (skill 第 1 条: 换到别的歌也成立的意象不算意象).
+- 2026-11-24 v2 (用户反馈): 王冠 删除 (太粗糙), 改为 罪 字头做的 字冠; 晶 不再每句两端用, 改为路径式 晶径 + 高潮 晶破. 见 .agents/notes/implemented/feature/2026-11-24-kfx-glyph-forms-crystal-path.md
+- 别的歌可以用这些动作, 但它们来自这部番; 不是这部番的歌不该用 (skill 第 1 条: 换到别的歌也成立的意象不算意象).
 - 首页会把用 kfx 的其它歌标「待重建」(代码签名变了); 它们不用这些动作, 重建结果不变.

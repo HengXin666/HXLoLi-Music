@@ -34,6 +34,7 @@ Decision-ID: karaoke-studio
 - 2026-11-09 实测: studio e2e 68/68, 九视口 (1280x720 / 1920x1080 / 2560x1440 x DPR 1 / 1.5 / 2) 9/9 零滚动条.
 - `scripts/studio/web/node_modules/` 与 `dist/` 由 `scripts/studio/web/.gitignore` 忽略, 运行时由 python 服务直接发 `dist/`, 需先 `npm run build`.
 - 本记录从特效门禁记录 (Decision-ID karaoke-fx-gate-studio) 拆出, 使 studio 可独立提交, 不牵动特效门禁与生成器目录.
+- 2026-12-01 入库: 验收台改为一个服务挂 `dev/` 下全部歌 (首页选歌, 每首一个标签页), 加设计稿面板与发布/导出对话框, 修 VBR mp3 seek 偏移. 本决策的机制没有变
 
 ## 追加: 2026-11-10 歌词位置预设
 

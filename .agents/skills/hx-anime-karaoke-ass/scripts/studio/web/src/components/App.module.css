@@ -30,7 +30,7 @@
 .vsplit, .hsplit { background: var(--bg-0); position: relative; touch-action: none; }
 .vsplit { cursor: col-resize; }
 .hsplit { cursor: row-resize; }
-.vsplit:hover, .hsplit:hover { background: var(--accent); opacity: 0.6; }
+.vsplit:hover, .hsplit:hover { background: var(--st-accent); opacity: 0.6; }
 .side { display: grid; grid-template-rows: minmax(0, 1fr); overflow: hidden; min-height: 0; }
 .side[data-ins] { grid-template-rows: minmax(0, 45fr) minmax(0, 55fr); }
 .side > * { min-height: 0; min-width: 0; overflow: hidden; }
@@ -43,6 +43,4 @@
 /* 侧栏: 歌词 / 设计稿 两个标签 */
 .sideTop { display: grid; grid-template-rows: 24px minmax(0, 1fr); min-height: 0; overflow: hidden; }
 .sideTop > * { min-height: 0; min-width: 0; overflow: hidden; }
-.tabs { display: flex; gap: 2px; padding: 2px 8px 0; background: var(--bg-0); border-bottom: 1px solid var(--line); }
-.tabs > button { border: 0; border-radius: 4px 4px 0 0; padding: 0 12px; background: var(--bg-2); color: var(--fg-2); cursor: pointer; font-size: 11px; }
-.tabs > button[data-on] { background: var(--bg-1); color: var(--fg-0); }
+.tabs { display: flex; padding: 0 8px; background: var(--bg-0); border-bottom: 1px solid var(--line); }
