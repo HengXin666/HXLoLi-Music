@@ -6,13 +6,24 @@ on:
     paths:
       - 'static/**'
   workflow_dispatch:
+  # 流水线的 [LoLi-Bot] 提交 (gz / 切片 / static/info / 字体子集) 由 GITHUB_TOKEN 推送, 不会触发上面的 push,
+  # 只能在流水线跑完后再部署一次, 否则 CF Worker 缺新歌的派生文件
+  workflow_run:
+    workflows: ["[LoLi-Music]: 自动生成播放列表 & CDN Tag"]
+    types: [completed]
 
 permissions:
   contents: read
 
+# 用户 push 与流水线完成各触发一次, 排队执行, 后到的 (含 Bot 提交) 最后生效
+concurrency:
+  group: deploy-cf-worker
+  cancel-in-progress: false
+
 jobs:
   deploy-worker:
     runs-on: ubuntu-latest
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     steps:
       - uses: actions/checkout@v4
         with:
