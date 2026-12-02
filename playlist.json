@@ -263,6 +263,22 @@
         "coverUrl": "/static/music/无职转生/大原ゆい子 - オンリー.jpg"
     },
     {
+        "id": "8e447c0d1f60",
+        "title": "オラシオン",
+        "artist": "茅野愛衣",
+        "audioUrl": "/static/music/游戏人生/茅野愛衣 - オラシオン (游戏人生 ED).mp3",
+        "anime": {
+            "title": "游戏人生"
+        },
+        "assUrl": "/static/music/游戏人生/茅野愛衣 - オラシオン (游戏人生 ED).ass",
+        "assFonts": [
+            "Cormorant Garamond Light",
+            "Unifont",
+            "Unifont-JP"
+        ],
+        "coverUrl": "/static/music/游戏人生/茅野愛衣 - オラシオン (游戏人生 ED).jpg"
+    },
+    {
         "id": "216f6d500c45",
         "title": "トコハナ (常花)",
         "artist": "やなぎなぎ",
