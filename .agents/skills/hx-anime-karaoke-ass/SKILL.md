@@ -15,6 +15,7 @@ description: "为番剧与同人曲的 MV 制作字幕组级的卡拉OK 特效�
 - `shared/hard-rules.md`: 跨步骤铁律, 每次开工先读; 违反任一条都要返工. 第 4c 条是写作规范 (STE), 第 14 条是改动纪律
 - `templates/song-brief.md`: 第 10 步填的歌曲调研模板. 进入 `4-kfx` 的每一步前重读工程里那份
 - `shared/rejected.md`: 用户否决过的做法. 设计前读, 设计稿不许出现
+- **优先: 每句先定逐字像素式, 再配字周围会动的东西** (规则 54 55 56, `steps/4-kfx/42-text-main/impl/read-first.md`). 用户认可的做法 (オラシオン v12), 比字外物象高一档: 设计稿每句先写 逐·<式>, 再写物象
 
 跑任何脚本一律 `hx-karaoke <脚本>`, 不用裸 `python` 与 `uv run`
 
@@ -81,9 +82,9 @@ hx-karaoke scripts/setup/setup_env.py   # 缺什么补什么, 幂等
 
 | 规则 | 在哪 | 管什么 |
 |---|---|---|
-| 1-6, 45, 47 | `steps/4-kfx/39-directions/impl/method.md` | 调研, 主菜与高潮, 递进, 角色登场, 高潮大物件 |
+| 1-6, 45, 47, 53 | `steps/4-kfx/39-directions/impl/method.md` | 调研, 主菜与高潮, 递进, 高潮按段, 角色登场, 高潮大物件 |
 | 7-8, 28-31, 40 | `steps/4-kfx/45-bg/impl/mv-action.md` | 逐句读 MV, 字演画面动作, 粒子, 大战, 换景, 精度 |
-| 9-13, 20-22, 34-35, 51-52 | `steps/4-kfx/42-text-main/impl/read-first.md` | 出场与可读, 离场, 框, 字的动态, 每句样式, 注音 |
+| 9-13, 20-22, 34-35, 51-52, 54-56 | `steps/4-kfx/42-text-main/impl/read-first.md` | 出场与可读, 离场, 框, 字的动态, 每句样式, 注音, 每句逐字特效, 逐字像素式 (优先), 周围要动 |
 | 14-16, 49-50 | `steps/4-kfx/46-image/impl/motifs.md` | 物象做在字上, 字外物件要活着 |
 | 17 | `steps/2-lyrics/08-review-timing/impl/kfx-timecheck.md` | 时间轴先查再做特效 |
 | 18, 27 | `steps/1-source/00-env/index.md` | 播放链路, 重做旧歌备份 |

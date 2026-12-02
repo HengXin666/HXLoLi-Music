@@ -33,6 +33,8 @@ TAG = re.compile(r'\\(\d?[a-z]+)')
 SIZE_MIN_MB, SIZE_MAX_MB = 15, 10 ** 9   # K4: < MIN warns; no upper cap (用户 2026-11-29 16:44 "我的文件大小是无上限")
 # K5 colour blacklist: (rgb, why). Add a colour here the moment the user calls it ugly; it then fails every song.
 BANNED = [
+    ((246, 210, 122), '盟约金光 #F6D27A (オラシオン v1 行色, 压出褐边): 用户 2026-12-02 01:24 "颜色太丑了 ... 这个奖杯是一个屎的颜色"'),
+    ((240, 176, 60), '金瞳 #F0B03C (オラシオン v1 行色, 同一族): 用户 2026-12-02 01:24 "颜色太丑了 ... 配色也很出戏"'),
     ((168, 186, 214), '灰蓝 (失温 v4-v6 的冷色, 粉色光晕上发脏): 用户 2026-11-27 22:27 "34秒处温情这个词的颜色非常难看, 请将其加入黑名单"'),
 ]
 C1 = re.compile(r'\\1?c&H([0-9A-Fa-f]{6})&')

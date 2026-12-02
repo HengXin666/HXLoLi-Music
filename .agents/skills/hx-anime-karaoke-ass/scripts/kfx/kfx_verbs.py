@@ -55,6 +55,14 @@ from kfx_verbs_kachou3 import KACHOU3_VERBS
 from kfx_verbs_kachou4 import KACHOU4_VERBS
 from kfx_verbs_kachou5 import KACHOU5_VERBS
 from kfx_verbs_kachou6 import KACHOU6_VERBS
+from kfx_verbs_ngnl import NGNL_VERBS
+from kfx_verbs_ngnl2 import NGNL2_VERBS
+from kfx_verbs_ngnl3 import NGNL3_VERBS
+from kfx_verbs_ngnl4 import NGNL4_VERBS
+from kfx_verbs_ngnl5 import NGNL5_VERBS
+from kfx_verbs_ngnl6 import NGNL6_VERBS
+from kfx_verbs_ngnl7 import NGNL7_VERBS
+from kfx_verbs_ngnl8 import NGNL8_VERBS
 from kfx_draw import Ctx
 from kfx_motif import V_burst
 
@@ -67,7 +75,7 @@ VERBS = {
     '印': V_stamp,
     '蹦': V_hop, '拳': V_punch, '礼': V_curtsy, '碰': V_clink, '映': V_tune, '猜拳': V_janken, '齐舞': V_chorus, '迸': V_burst,
     **POP_VERBS, **GC_VERBS, **FORM_VERBS, **ICE_VERBS, **RIDGE_VERBS, **GLASS_VERBS,
-    **SEA_VERBS, **LIGHT_VERBS, **LIFE_VERBS, **GENE_VERBS, **MVACT_VERBS, **MVCRYS_VERBS, **SCENE_VERBS, **HOPE_VERBS, **CLIMAX_VERBS, **GLYPHFX_VERBS, **FLARE_VERBS, **WIND_VERBS, **MAGIC_VERBS, **MAGIC2_VERBS, **MV_VERBS, **MV2_VERBS, **GENSOKYO_VERBS, **GENSOKYO2_VERBS, **INK_VERBS, **MVFIELD_VERBS, **RIPPLE_VERBS, **MEMORY_VERBS, **MEMORY2_VERBS, **MEMORY3_VERBS, **MEMORY4_VERBS, **MEMORY5_VERBS, **KALEI_VERBS, **LAUNDRY_VERBS, **FIZZ_VERBS, **SAGIRI_VERBS, **MVSYNC_VERBS, **KACHOU_VERBS, **FUUGETSU_VERBS, **EIKI_VERBS, **JUDGE_VERBS, **KACHOU2_VERBS, **KACHOU3_VERBS, **KACHOU4_VERBS, **KACHOU5_VERBS, **KACHOU6_VERBS,
+    **SEA_VERBS, **LIGHT_VERBS, **LIFE_VERBS, **GENE_VERBS, **MVACT_VERBS, **MVCRYS_VERBS, **SCENE_VERBS, **HOPE_VERBS, **CLIMAX_VERBS, **GLYPHFX_VERBS, **FLARE_VERBS, **WIND_VERBS, **MAGIC_VERBS, **MAGIC2_VERBS, **MV_VERBS, **MV2_VERBS, **GENSOKYO_VERBS, **GENSOKYO2_VERBS, **INK_VERBS, **MVFIELD_VERBS, **RIPPLE_VERBS, **MEMORY_VERBS, **MEMORY2_VERBS, **MEMORY3_VERBS, **MEMORY4_VERBS, **MEMORY5_VERBS, **KALEI_VERBS, **LAUNDRY_VERBS, **FIZZ_VERBS, **SAGIRI_VERBS, **MVSYNC_VERBS, **KACHOU_VERBS, **FUUGETSU_VERBS, **EIKI_VERBS, **JUDGE_VERBS, **KACHOU2_VERBS, **KACHOU3_VERBS, **KACHOU4_VERBS, **KACHOU5_VERBS, **KACHOU6_VERBS, **NGNL_VERBS, **NGNL2_VERBS, **NGNL3_VERBS, **NGNL4_VERBS, **NGNL5_VERBS, **NGNL6_VERBS, **NGNL7_VERBS, **NGNL8_VERBS,
 }
 ATMOS = {'照', '星', '飘', '迸'}
 WEAK = ATMOS | {'亮'}           # do not count toward the per-line minimum          # no subject: never the only thing on a line
@@ -93,13 +101,18 @@ def exit_line(line, kind, rnd):
                 s = -1 if j % 2 == 0 else 1
                 pc['trs'].append(kf((t0, {}), (t1, dict(dx=s * rnd.uniform(8, 18), dy=rnd.uniform(-10, 30), rz=s * rnd.uniform(6, 18)))))
             g.tracks.append(kf((t0, {}), (t1, dict(am=-1, bl=1.5))))
+        elif kind == '像':                   # 皮肤 像: the glyph goes off in three steps, its rows closing to a line (a CRT off)
+            d = t1 - t0
+            g.tracks.append(kf((t0, {}), (t0 + d / 3 - 0.001, {}), (t0 + d / 3, dict(am=-0.35, sy=-0.45)),
+                               (t0 + 2 * d / 3 - 0.001, dict(am=-0.35, sy=-0.45)), (t0 + 2 * d / 3, dict(am=-0.7, sy=-0.85, sx=0.15)),
+                               (t1, dict(am=-1, sy=-0.95, sx=0.2))))
         elif kind == '化':
             g.tracks.append(kf((t0, {}), (t1, dict(sx=0.35, sy=0.35, am=-1, bl=8))))
         else:
             g.tracks.append(kf((t0, {}), (t1, dict(am=-1))))
 
 
-EXITS = {'升', '沉', '散', '碎', '化'}
+EXITS = {'升', '沉', '散', '碎', '化', '像', '括'}   # 括 lives in kfx_bracket (entrance too)
 
 
 if __name__ == '__main__':

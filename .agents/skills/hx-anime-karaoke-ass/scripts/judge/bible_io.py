@@ -115,9 +115,11 @@ def background_names(proj):
 
 
 def name_hit(name, pool):
-    """名字对得上: 相等, 或一方包含另一方 (日文全名与简称). 至少 2 个字."""
+    """名字对得上: 相等, 或一方包含另一方 (日文全名与简称). 包含要至少 2 个字; 单字名 (游戏人生 空 白) 只认相等."""
     n = (name or "").strip()
-    return len(n) >= 2 and any(n == p or n in p or (len(p) >= 2 and p in n) for p in pool)
+    if n and any(n == (p or "").strip() for p in pool):
+        return True
+    return len(n) >= 2 and any(n in p or (len(p) >= 2 and p in n) for p in pool)
 
 
 def dump(obj):

@@ -14,6 +14,7 @@ from kfx_verbs import VERBS, Ctx, exit_line
 import kfx_shatter as SH
 import kfx_mvlink as MVL
 import kfx_scroll as KS
+import kfx_bracket as KB
 
 HEADER = """[Script Info]
 Title: {title}
@@ -48,7 +49,7 @@ def globals_from(d):
             G[key] = g[k].split()[0]
     if g.get('皮肤'):
         G['skin'] = g['皮肤'].split()[0]
-    for k, key in (('整行离场', 'flow_whole'), ('特效跟行', 'fx_clamp')):
+    for k, key in (('整行离场', 'flow_whole'), ('特效跟行', 'fx_clamp'), ('特效让位', 'fx_yield')):
         if g.get(k):
             G[key] = 1.0 if g[k].split()[0] in ('是', '1', 'on', 'yes') else 0.0
     if g.get('离场'):                      # 离场: 碎 = every line leaves by a random glyph shatter (kfx_shatter); off by default
@@ -67,11 +68,14 @@ def globals_from(d):
         G['tail_wait'] = float(w[1]) if len(w) > 1 and re.fullmatch(r'[0-9.]+', w[1]) else 0.15
         if w[0] != '等唱完':                # 换句滚动 = the old line steps up while it is still sung (坑 47)
             G['tail_whole'] = {'整句提前走': 2.0, '换句滚动': 3.0}.get(w[0], 1.0)
+    if (g.get('交叠') or '').split()[1:2] == ['整行']:
+        G['flow_line'] = 1.0
     if (g.get('变装排字') or '').split()[:1] == ['墨迹']:   # 变装 face changes re-set by ink: no overlap, same width (坑 46); off by default
         G['dress_fit'] = 1.0
     if (g.get('字体配色') or '').split()[:1] == ['模板']:   # 字体配色模板 (shared/text-legibility.md): CN edge from the palette
         G['legible'] = True
-    for k, key in (('日文字号', 'jp_fs'), ('中文字号', 'cn_fs'), ('行高', 'y'), ('交叠', 'overlap'), ('幅度', 'amp')):
+    for k, key in (('日文字号', 'jp_fs'), ('中文字号', 'cn_fs'), ('行高', 'y'), ('交叠', 'overlap'), ('幅度', 'amp'),
+                   ('注音字号', 'rb_fs'), ('注音高度', 'rb_dy'), ('中文距离', 'cn_dy')):
         if g.get(k):
             G[key] = float(g[k].split()[0])
     return G
@@ -126,7 +130,10 @@ class DesignError(Exception):
 def check_design(proj, text, fontdir):
     """parse + validate a design against the project's lyrics; returns (design, song lines, globals, errors)"""
     d = D.parse(text)
-    lines, P = S.load_song(proj, fontdir, globals_from(d))
+    G = globals_from(d)
+    lines, P = S.load_song(proj, fontdir, G)
+    if G.get('flow_line'):                       # 交叠 <s> 整行: whole-line hand-over (kfx_bracket)
+        KB.handover(lines, P)
     P['proj'] = proj                             # verbs that read the project's own data (kfx_verbs_mvfield 粒子场)
     errs = D.validate(d, lines)
     for no, Dl in sorted(d['lines'].items()):
@@ -175,6 +182,9 @@ def build(proj, design_path, out_path, fontdir):
             out += render_glyph(g, L, skin, f'ly:L{L.idx:02d}')
         out += cn_events(L, P)
         out += L.fx
+        win = getattr(L, 'window', None)          # a verb that frames the whole line in a window (kfx_verbs_ngnl8 盟窗)
+        if win:
+            out = win(out)
         return out
     P['_lines'] = lines                           # verbs that time an entrance against the line before (kfx_verbs_mvact 登场)
     for L in lines:
@@ -184,9 +194,13 @@ def build(proj, design_path, out_path, fontdir):
             lock = Dl['fields']['色'][:7].upper() in G_['mv_lock']
             L.acc_keys = MVL.keys(mv, L.t_in, L.t_end, L.color, G_['mv_swing'], lock)
             L.color = MVL.at(L.acc_keys, L.s)[0]
+        brk = Dl['fields']['出场'].split()[0] == '括'      # 出场 括: 『』 opens and closes the line (kfx_bracket)
         for k, g in enumerate(L.glyphs):
-            S.entrance(g, k)
+            if not brk:
+                S.entrance(g, k, skin.kind)
             S.onset(g)
+        if brk:
+            KB.entrance(L, P)
         flat = L.glyphs
         cmap = [k for k, g in enumerate(flat) for _ in g.ch.replace(' ', '')]   # char index -> glyph index
         name = f'fx:L{L.idx:02d}'
@@ -207,7 +221,10 @@ def build(proj, design_path, out_path, fontdir):
         if sc:
             KS.plan(L, lines[lines.index(L) + 1], P, final=False)
         if not shat:
-            exit_line(L, Dl['fields']['出场'].split()[0], rnd)
+            if brk:
+                KB.exit_line(L, P)
+            else:
+                exit_line(L, Dl['fields']['出场'].split()[0], rnd)
         for b, args in M.parse(Dl['fields'].get('物象', '')):
             mc = M.MCtx(L, args, P, rnd, name, proj)
             mc.lines = lines
@@ -240,6 +257,8 @@ def build(proj, design_path, out_path, fontdir):
     bad = [e for L in lines for e in order_errors(L)]
     if bad:
         raise DesignError(bad)
+    if G_.get('fx_yield'):                        # 特效让位: a line's set pieces are gone once the next line starts to come in
+        events = fx_yield(events)
     events.sort(key=lambda e: (e['s'], e['L']))
     title = d['globals'].get('标题', os.path.basename(os.path.abspath(proj)))
     F = P['fonts']
@@ -249,6 +268,28 @@ def build(proj, design_path, out_path, fontdir):
     open(out_path, 'w', encoding='utf-8-sig').write(head + '\n'.join(dump(e) for e in events) + '\n')
     write_manifest(out_path, lines, design_path)
     return len(events), len(lines)
+
+
+def fx_yield(events):
+    """特效让位 (用户 2026-12-02 21:57: "很多元素都重叠在一起了, 尤其是上一句和下一句"): one row of lyrics, so a
+    line's effects end where the next line's first glyph appears; its held last word stays, bare."""
+    import re
+    first = {}
+    for e in events:
+        m = re.match(r'ly:L(\d+)', e['n'])
+        if m:
+            i = int(m.group(1))
+            first[i] = min(first.get(i, 1e9), e['s'])
+    out = []
+    for e in events:
+        m = re.match(r'fx:L(\d+)', e['n'])
+        cut = first.get(int(m.group(1)) + 1) if m else None
+        if cut is not None and e['e'] > cut:
+            if e['s'] >= cut - 0.02:
+                continue
+            e = dict(e, e=cut)
+        out.append(e)
+    return out
 
 
 def order_errors(L, step=1 / 24):

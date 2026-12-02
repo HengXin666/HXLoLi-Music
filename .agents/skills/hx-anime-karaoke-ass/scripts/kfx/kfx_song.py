@@ -303,6 +303,12 @@ class Skin:
             return self.candy(g, line)
         if self.kind == '雅':
             return self.grace(g, line)
+        if self.kind == '游':
+            return self.logo(g, line)
+        if self.kind == '盟':
+            return self.oath(g, line)
+        if self.kind == '像':
+            return self.pixel(g, line)
         if self.kind == '跟色':
             return self.follow(g, line)
         acc = line.color
@@ -394,6 +400,58 @@ class Skin:
             ]
         return L
 
+    def logo(self, g, line):
+        """皮肤 游 (オラシオン v2, 2026-12-02; 用户: "颜色太丑了 ... 符合这个番剧字形的设计"): the look of the show's
+        title logo. Unsung = white fill inside a rim of the line colour mixed toward the logo pink, a navy outer rim;
+        sung = the fill turns the line colour inside a white rim and the same navy rim (light / dark never flips)."""
+        acc = line.color
+        navy = (28, 22, 56)
+        rim = mix(acc, (255, 76, 129), 0.5) if acc != (255, 76, 129) else acc
+        def L(is_rb):
+            k = 0.55 if is_rb else 1.0
+            return [
+                (1, lambda t, c: f"\\bord{7 * k:.1f}\\shad0\\1c{bgr(navy)}\\3c{bgr(navy)}", 'all'),
+                (2, lambda t, c: f"\\bord{3 * k:.1f}\\shad0\\1c&HFFFFFF&\\3c{bgr(rim)}", 'pale'),
+                (3, lambda t, c: f"\\bord{(3.4 + 1.2 * g.glow) * k:.1f}\\shad0\\1c&HFFFFFF&\\3c&HFFFFFF&", 'sung'),
+                (4, lambda t, c: f"\\bord0\\shad0\\1c{bgr(acc if sum(c) > 700 else c)}", 'sung'),
+            ]
+        return L
+
+    def oath(self, g, line):
+        """皮肤 盟 (オラシオン v3, 2026-12-02; 用户: "参考 MV 里面的十条盟约, 用他们那种字体以及那种颜色"): the look of
+        the Ten Covenants card in the MV (0:31-0:34): a light Mincho, pale lavender-white fill with a thin deep edge,
+        a soft halo of the line colour round it; sung = pink-white fill, the halo turns magenta and brighter."""
+        acc = line.color
+        deep = mix(acc, (18, 8, 40), 0.72)
+        sung_glow = mix(acc, (255, 79, 192), 0.55)
+        sung_deep = mix(sung_glow, (30, 6, 34), 0.7)
+        def L(is_rb):
+            k = 0.55 if is_rb else 1.0
+            return [
+                (1, lambda t, c: f"\\bord{5.5 * k:.1f}\\shad0\\1c{bgr(acc)}\\3c{bgr(acc)}", 'all'),
+                (2, lambda t, c: f"\\bord{1.5 * k:.1f}\\shad0\\1c&HFFEEF6&\\3c{bgr(deep)}", 'pale'),
+                (3, lambda t, c: f"\\bord{(5 + 1.5 * g.glow) * k:.1f}\\shad0\\1c{bgr(sung_glow)}\\3c{bgr(sung_glow)}", 'sung'),
+                (4, lambda t, c: f"\\bord{1.4 * k:.1f}\\shad0\\1c{bgr((255, 232, 250) if sum(c) > 700 else c)}\\3c{bgr(sung_deep)}", 'sung'),
+            ]
+        return L
+
+    def pixel(self, g, line):
+        """皮肤 像 (オラシオン v7, 2026-12-02; 用户 19:51: "像素方块风格的字体, 应该是在 OP 里面出过 ... 字体风格包括阴影,
+        描边, 炫光等效果, 好像都不像"): the OP title card (ノーゲーム・ノーライフ, p96 0:12 / 1:28) on a pixel face: no shadow,
+        every edge hard. Unsung = standby: pale lavender-white blocks in a thin deep magenta rim, a faint bloom.
+        Sung = powered on: white blocks in a thick bright magenta rim, the title card's full magenta bloom."""
+        mag = (232, 21, 125)
+        deep = (118, 12, 70)
+        def L(is_rb):
+            k = 0.5 if is_rb else 1.0
+            return [
+                (1, lambda t, c: f"\\bord{8 * k:.1f}\\shad0\\1c{bgr(mag)}\\3c{bgr(mag)}", 'all'),
+                (2, lambda t, c: f"\\bord{2.2 * k:.1f}\\shad0\\1c{bgr((236, 226, 246))}\\3c{bgr(deep)}", 'pale'),
+                (3, lambda t, c: f"\\bord{(3.4 + 1.2 * g.glow) * k:.1f}\\shad0\\1c{bgr(mag)}\\3c{bgr(mag)}", 'sung'),
+                (4, lambda t, c: f"\\bord0\\shad0\\1c{bgr(c if sum(c) < 600 else (255, 255, 255))}", 'sung'),
+            ]
+        return L
+
     def alphas(self, layer, is_rb, line=None, t=None):
         if line is not None and layer == 1 and not self.kind and getattr(line, 'acc_keys', None):
             import kfx_mvlink                     # 全局 画面: on a bright ground the dark outer rim is nearly opaque
@@ -405,18 +463,34 @@ class Skin:
             return {1: (0x10, 0x10), 2: (0x00, 0x00), 3: (0, 0), 4: (0, 0)}[layer]
         if self.kind == '雅':
             return {1: (0x30, 0x30), 2: (0x00, 0x00), 3: (0, 0), 4: (0, 0)}[layer]
+        if self.kind == '游':
+            return {1: (0x18, 0x18), 2: (0x00, 0x00), 3: (0, 0), 4: (0, 0)}[layer]
+        if self.kind == '盟':
+            return {1: (0x9A, 0x9A), 2: (0x00, 0x00), 3: (0x58, 0x58), 4: (0, 0)}[layer]
+        if self.kind == '像':
+            return {1: (0xC8, 0x48), 2: (0x00, 0x00), 3: (0, 0), 4: (0, 0)}[layer]
         return {1: (255, 0x78), 2: (0x48, 0x10), 3: (255, 0x88), 4: (0, 0)}[layer]
 
     def blur(self, layer, is_rb):
         if self.kind == '贴纸':
             return {1: 2.5, 3: 0.6, 4: 0.8, 5: 0.5}[layer]
+        if self.kind == '游':
+            return {1: 0.8, 2: 0.45, 3: 0.5, 4: 0.4}[layer]
+        if self.kind == '盟':
+            return {1: 6.0, 2: 0.5, 3: 5.0, 4: 0.5}[layer]
+        if self.kind == '像':
+            return {1: 10.0, 2: 0.0, 3: 0.3, 4: 0.0}[layer]
         if self.kind in ('糖', '雅'):
             return {1: 0.6, 2: 0.4, 3: 0.5, 4: 0.4}[layer]
         return {1: 6, 2: 0.6, 3: 7, 4: 0.9}[layer]
 
 
-def entrance(g, k):
+def entrance(g, k, kind=''):
     t = g.t_in
+    if kind == '像':                  # 皮肤 像: a pixel screen has no fades, the glyph comes on in three steps
+        g.tracks.append(kf((t, dict(am=-1)), (t + 0.059, dict(am=-1)), (t + 0.06, dict(am=-0.6)), (t + 0.119, dict(am=-0.6)),
+                           (t + 0.12, dict(am=-0.25)), (t + 0.179, dict(am=-0.25)), (t + 0.18, {})))
+        return
     g.tracks.append(kf((t, dict(dy=16, am=-1, bl=4, sy=0.12)), (t + 0.28, {})))
 
 

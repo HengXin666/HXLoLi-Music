@@ -29,14 +29,34 @@ def check_lyrics(proj, res, min_ruby):
     return mora
 
 
+SMALL = set("ぁぃぅぇぉゃゅょゎァィゥェォャュョヮ")
+
+
+def _kfx_tokens(proj):
+    """kfx 工程 (有 design.md) 的音拍数: kfx_units.py 把 きゅ じょ 拆成两个记号, 所以比解析器多出小假名的个数.
+    没有 design.md 或解析失败时返回 None. 2026-12-02 オラシオン: 门禁按解析器数 601, kfx 记号 605, 误判 FAIL."""
+    if not os.path.exists(os.path.join(proj, "design.md")):
+        return None
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        from assfx.base.lyrics import load as load_lyrics
+        lines = load_lyrics(os.path.join(proj, "lyrics.txt"))
+    except Exception:
+        return None
+    return sum(1 + (1 if len(m) == 2 and m[1] in SMALL else 0) for ln in lines for u in ln["units"] for m in u["morae"])
+
+
 def check_timing(proj, res, expect_mora):
     p, pa = os.path.join(proj, "timing.json"), os.path.join(proj, "timing_auto.json")
     d = load(p)
     if not d:
         res.append((BAD, "timing.json", "缺失  人工校时（第 08 步）没做"))
         return
-    if expect_mora and len(d) != expect_mora:
+    kfx_n = _kfx_tokens(proj) if expect_mora and len(d) != expect_mora else None
+    if expect_mora and len(d) != expect_mora and len(d) != kfx_n:
         res.append((BAD, "timing.json", "音拍数 %d ≠ lyrics.txt 的 %d  用了别的歌词或漏了行" % (len(d), expect_mora)))
+    elif kfx_n and len(d) == kfx_n:
+        res.append((OK, "timing.json", "%d 个音拍 (kfx 记号: 拗音的小假名单独一拍, kfx_units.py, kfx README 坑 12)" % len(d)))
     else:
         res.append((OK, "timing.json", "%d 个音拍" % len(d)))
     fx = load(os.path.join(proj, "fixes.json"))

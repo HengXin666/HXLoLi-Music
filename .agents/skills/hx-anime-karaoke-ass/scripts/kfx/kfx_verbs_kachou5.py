@@ -146,6 +146,8 @@ def V_texture(c):
     n = max(1, len(allg))
     em = max(q.w for q in allg)
     st_in, st_sing, st_out, st_rb = _styles(nm)
+    if '无瓣' in args and st_out == 'petal':          # オラシオン v4: a song with no flowers in it leaves as dust
+        st_out = 'dust'
     for g in span:                                        # 逐字: each glyph lifts and swells a little as it is sung
         g.tracks.append(kf((g.a - 0.01, {}), (g.a + 0.11, dict(sx=0.09, sy=0.09, dy=-0.035 * em)),
                            (g.a + min(0.42, max(0.3, g.b - g.a)), {})))
