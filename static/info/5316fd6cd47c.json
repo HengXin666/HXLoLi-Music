@@ -96,6 +96,758 @@
         "kachou-art/tx_gold.png",
         "kachou-art/m_smile2_182.png"
     ],
+    "assImageUses": {
+        "kachou-art/tx_marble.png": [
+            [
+                4.1,
+                9.7
+            ],
+            [
+                16.0,
+                21.4
+            ],
+            [
+                27.7,
+                35.9
+            ],
+            [
+                70.6,
+                83.6
+            ],
+            [
+                313.6,
+                321.4
+            ]
+        ],
+        "kachou-art/c_bud_18.png": [
+            [
+                4.4,
+                4.5
+            ]
+        ],
+        "kachou-art/c_bud_26.png": [
+            [
+                4.4,
+                4.5
+            ]
+        ],
+        "kachou-art/c_bud_34.png": [
+            [
+                4.4,
+                4.6
+            ]
+        ],
+        "kachou-art/c_bud_42.png": [
+            [
+                4.5,
+                4.6
+            ]
+        ],
+        "kachou-art/c_bud_48.png": [
+            [
+                4.5,
+                4.8
+            ]
+        ],
+        "kachou-art/c_half_52.png": [
+            [
+                4.6,
+                4.7
+            ]
+        ],
+        "kachou-art/c_half_62.png": [
+            [
+                4.6,
+                4.8
+            ]
+        ],
+        "kachou-art/c_half_72.png": [
+            [
+                4.7,
+                4.8
+            ]
+        ],
+        "kachou-art/c_half_80.png": [
+            [
+                4.7,
+                5.0
+            ]
+        ],
+        "kachou-art/c_full_84.png": [
+            [
+                4.8,
+                5.0
+            ]
+        ],
+        "kachou-art/c_full_94.png": [
+            [
+                4.9,
+                5.0
+            ]
+        ],
+        "kachou-art/c_full_104.png": [
+            [
+                4.9,
+                5.9
+            ]
+        ],
+        "kachou-art/c_full_112.png": [
+            [
+                4.9,
+                5.1
+            ]
+        ],
+        "kachou-art/c_full_108.png": [
+            [
+                5.0,
+                5.3
+            ]
+        ],
+        "kachou-art/c_birdA_30.png": [
+            [
+                16.8,
+                16.9
+            ]
+        ],
+        "kachou-art/c_birdA_40.png": [
+            [
+                16.8,
+                16.9
+            ]
+        ],
+        "kachou-art/c_birdB_52.png": [
+            [
+                16.9,
+                18.1
+            ]
+        ],
+        "kachou-art/c_birdB_64.png": [
+            [
+                16.9,
+                17.8
+            ]
+        ],
+        "kachou-art/c_birdA_64.png": [
+            [
+                16.9,
+                17.7
+            ]
+        ],
+        "kachou-art/c_birdA_52.png": [
+            [
+                17.7,
+                18.1
+            ],
+            [
+                131.7,
+                134.8
+            ]
+        ],
+        "kachou-art/b_wind.png": [
+            [
+                28.0,
+                29.2
+            ]
+        ],
+        "kachou-art/c_moon_40.png": [
+            [
+                37.8,
+                37.9
+            ],
+            [
+                107.8,
+                114.2
+            ]
+        ],
+        "kachou-art/c_moon_56.png": [
+            [
+                37.8,
+                38.0
+            ]
+        ],
+        "kachou-art/c_moon_72.png": [
+            [
+                37.9,
+                38.2
+            ]
+        ],
+        "kachou-art/c_moon_88.png": [
+            [
+                38.1,
+                41.0
+            ]
+        ],
+        "kachou-art/tx_moon.png": [
+            [
+                39.3,
+                45.0
+            ],
+            [
+                102.6,
+                115.0
+            ]
+        ],
+        "kachou-art/tx_rod.png": [
+            [
+                53.4,
+                60.8
+            ],
+            [
+                62.8,
+                69.7
+            ],
+            [
+                116.5,
+                122.8
+            ],
+            [
+                241.5,
+                249.2
+            ]
+        ],
+        "kachou-art/k_rod_190.png": [
+            [
+                53.5,
+                60.6
+            ]
+        ],
+        "kachou-art/m_judge_182.png": [
+            [
+                53.7,
+                60.6
+            ]
+        ],
+        "kachou-art/k_chrys_180.png": [
+            [
+                61.3,
+                69.1
+            ]
+        ],
+        "kachou-art/ic_peony_18.png": [
+            [
+                75.2,
+                75.3
+            ],
+            [
+                319.6,
+                319.7
+            ]
+        ],
+        "kachou-art/ic_peony_26.png": [
+            [
+                75.2,
+                75.4
+            ],
+            [
+                319.6,
+                319.8
+            ]
+        ],
+        "kachou-art/ic_peony_34.png": [
+            [
+                75.3,
+                75.5
+            ],
+            [
+                319.7,
+                319.9
+            ]
+        ],
+        "kachou-art/ic_peony_40.png": [
+            [
+                75.4,
+                83.3
+            ],
+            [
+                319.8,
+                321.1
+            ]
+        ],
+        "kachou-art/ic_lily_18.png": [
+            [
+                75.7,
+                75.8
+            ]
+        ],
+        "kachou-art/ic_lily_26.png": [
+            [
+                75.7,
+                75.9
+            ]
+        ],
+        "kachou-art/ic_lily_34.png": [
+            [
+                75.8,
+                76.0
+            ]
+        ],
+        "kachou-art/ic_lily_40.png": [
+            [
+                75.9,
+                83.3
+            ]
+        ],
+        "kachou-art/ic_rice_18.png": [
+            [
+                76.1,
+                76.3
+            ]
+        ],
+        "kachou-art/ic_rice_26.png": [
+            [
+                76.2,
+                76.3
+            ]
+        ],
+        "kachou-art/ic_rice_34.png": [
+            [
+                76.2,
+                76.4
+            ]
+        ],
+        "kachou-art/ic_rice_40.png": [
+            [
+                76.3,
+                83.3
+            ]
+        ],
+        "kachou-art/ic_iris_18.png": [
+            [
+                76.6,
+                76.7
+            ]
+        ],
+        "kachou-art/ic_iris_26.png": [
+            [
+                76.6,
+                76.8
+            ]
+        ],
+        "kachou-art/ic_iris_34.png": [
+            [
+                76.7,
+                76.9
+            ]
+        ],
+        "kachou-art/ic_iris_40.png": [
+            [
+                76.8,
+                83.3
+            ]
+        ],
+        "kachou-art/tx_higan.png": [
+            [
+                85.4,
+                91.6
+            ],
+            [
+                95.0,
+                99.5
+            ],
+            [
+                305.0,
+                313.6
+            ]
+        ],
+        "kachou-art/s_phoenix_90.png": [
+            [
+                103.3,
+                106.6
+            ]
+        ],
+        "kachou-art/m_jizo_182.png": [
+            [
+                116.8,
+                122.5
+            ]
+        ],
+        "kachou-art/tx_daily.png": [
+            [
+                125.9,
+                131.2
+            ],
+            [
+                136.2,
+                138.9
+            ],
+            [
+                225.6,
+                241.5
+            ]
+        ],
+        "kachou-art/tx_rose.png": [
+            [
+                141.3,
+                146.2
+            ]
+        ],
+        "kachou-art/tx_sword.png": [
+            [
+                147.1,
+                154.2
+            ],
+            [
+                204.3,
+                208.8
+            ]
+        ],
+        "kachou-art/s_sun_24.png": [
+            [
+                155.1,
+                155.3
+            ]
+        ],
+        "kachou-art/s_sun_34.png": [
+            [
+                155.2,
+                155.4
+            ]
+        ],
+        "kachou-art/s_sun_46.png": [
+            [
+                155.4,
+                155.6
+            ]
+        ],
+        "kachou-art/s_sun_60.png": [
+            [
+                155.5,
+                162.3
+            ]
+        ],
+        "kachou-art/tx_field.png": [
+            [
+                161.0,
+                162.8
+            ],
+            [
+                165.3,
+                169.6
+            ]
+        ],
+        "kachou-art/s_suzuran_50.png": [
+            [
+                163.8,
+                164.0
+            ]
+        ],
+        "kachou-art/s_suzuran_64.png": [
+            [
+                163.9,
+                164.3
+            ]
+        ],
+        "kachou-art/s_suzuran_80.png": [
+            [
+                164.2,
+                169.1
+            ]
+        ],
+        "kachou-art/ic_blossom_18.png": [
+            [
+                169.3,
+                169.5
+            ],
+            [
+                247.4,
+                247.5
+            ],
+            [
+                319.9,
+                320.1
+            ]
+        ],
+        "kachou-art/ic_blossom_26.png": [
+            [
+                169.4,
+                169.5
+            ],
+            [
+                247.4,
+                247.6
+            ],
+            [
+                320.0,
+                320.1
+            ]
+        ],
+        "kachou-art/ic_blossom_34.png": [
+            [
+                169.4,
+                169.6
+            ],
+            [
+                247.5,
+                247.7
+            ],
+            [
+                320.1,
+                320.2
+            ]
+        ],
+        "kachou-art/tx_sakura.png": [
+            [
+                169.4,
+                177.5
+            ],
+            [
+                297.4,
+                304.7
+            ],
+            [
+                323.4,
+                327.7
+            ]
+        ],
+        "kachou-art/ic_blossom_40.png": [
+            [
+                169.5,
+                177.2
+            ],
+            [
+                247.6,
+                248.9
+            ],
+            [
+                320.2,
+                321.1
+            ]
+        ],
+        "kachou-art/ic_hydrangea_18.png": [
+            [
+                169.7,
+                169.8
+            ]
+        ],
+        "kachou-art/ic_hydrangea_26.png": [
+            [
+                169.7,
+                169.9
+            ]
+        ],
+        "kachou-art/ic_hydrangea_34.png": [
+            [
+                169.8,
+                170.0
+            ]
+        ],
+        "kachou-art/ic_hydrangea_40.png": [
+            [
+                169.9,
+                177.2
+            ]
+        ],
+        "kachou-art/ic_dandelion_18.png": [
+            [
+                169.9,
+                170.1
+            ],
+            [
+                248.0,
+                248.1
+            ],
+            [
+                320.2,
+                320.3
+            ]
+        ],
+        "kachou-art/ic_dandelion_26.png": [
+            [
+                170.0,
+                170.1
+            ],
+            [
+                248.0,
+                248.2
+            ],
+            [
+                320.2,
+                320.4
+            ]
+        ],
+        "kachou-art/ic_dandelion_34.png": [
+            [
+                170.1,
+                170.2
+            ],
+            [
+                248.1,
+                248.3
+            ],
+            [
+                320.3,
+                320.5
+            ]
+        ],
+        "kachou-art/ic_dandelion_40.png": [
+            [
+                170.2,
+                177.2
+            ],
+            [
+                248.2,
+                248.9
+            ],
+            [
+                320.4,
+                321.1
+            ]
+        ],
+        "kachou-art/ic_rose_18.png": [
+            [
+                170.3,
+                170.4
+            ]
+        ],
+        "kachou-art/ic_rose_26.png": [
+            [
+                170.4,
+                170.5
+            ]
+        ],
+        "kachou-art/ic_rose_34.png": [
+            [
+                170.4,
+                170.6
+            ]
+        ],
+        "kachou-art/ic_rose_40.png": [
+            [
+                170.5,
+                177.2
+            ]
+        ],
+        "kachou-art/m_calm_122.png": [
+            [
+                174.1,
+                177.1
+            ]
+        ],
+        "kachou-art/tx_spark.png": [
+            [
+                179.1,
+                194.6
+            ],
+            [
+                217.3,
+                224.8
+            ]
+        ],
+        "kachou-art/tx_lantern.png": [
+            [
+                194.7,
+                201.0
+            ],
+            [
+                211.1,
+                216.9
+            ]
+        ],
+        "kachou-art/m_drunk_100.png": [
+            [
+                211.4,
+                216.8
+            ]
+        ],
+        "kachou-art/ic_higan_18.png": [
+            [
+                247.6,
+                247.8
+            ]
+        ],
+        "kachou-art/ic_higan_26.png": [
+            [
+                247.7,
+                247.8
+            ]
+        ],
+        "kachou-art/ic_higan_34.png": [
+            [
+                247.7,
+                247.9
+            ]
+        ],
+        "kachou-art/ic_higan_40.png": [
+            [
+                247.8,
+                248.9
+            ]
+        ],
+        "kachou-art/ic_chrys_18.png": [
+            [
+                248.5,
+                248.6
+            ],
+            [
+                320.6,
+                320.8
+            ]
+        ],
+        "kachou-art/ic_chrys_26.png": [
+            [
+                248.5,
+                248.7
+            ],
+            [
+                320.7,
+                320.9
+            ]
+        ],
+        "kachou-art/ic_chrys_34.png": [
+            [
+                248.6,
+                248.8
+            ],
+            [
+                320.8,
+                321.0
+            ]
+        ],
+        "kachou-art/ic_chrys_40.png": [
+            [
+                248.7,
+                248.9
+            ],
+            [
+                320.9,
+                321.1
+            ]
+        ],
+        "kachou-art/tx_dawn.png": [
+            [
+                251.8,
+                255.5
+            ],
+            [
+                258.9,
+                263.3
+            ]
+        ],
+        "kachou-art/m_mirror_182.png": [
+            [
+                305.3,
+                313.4
+            ]
+        ],
+        "kachou-art/k_goldrod_190.png": [
+            [
+                329.1,
+                335.3
+            ]
+        ],
+        "kachou-art/tx_gold.png": [
+            [
+                329.1,
+                335.5
+            ]
+        ],
+        "kachou-art/m_smile2_182.png": [
+            [
+                329.4,
+                335.3
+            ]
+        ]
+    },
     "assBounds": {
         "topYMin": 0,
         "topYMax": 0,
