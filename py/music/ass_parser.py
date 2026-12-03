@@ -4,6 +4,7 @@
 并将外部图片以 base64 方式记录供渲染引擎虚拟文件系统加载
 """
 import re
+import math
 import base64
 from pathlib import Path
 
@@ -110,6 +111,50 @@ def extract_ass_images(ass_path: Path, ass_hash: str) -> list[str]:
     images = _extract_ass_images_impl(ass_path)
     set_cache('ass_images', cache_key, ass_hash, {'images': images})
     return images
+
+
+# 同一张图两次使用相隔不到这么多秒就合成一段, 每张图只留几段
+_IMAGE_USE_GAP_SEC = 1.0
+_RE_DIALOGUE_TIMES = re.compile(r'^\s*Dialogue:\s*[^,]*,([^,]+),([^,]+),')
+
+
+def _collect_image_uses(text: str, paths: list[str]) -> dict[str, list[list[float]]]:
+    """每张图在哪些时间段被 Dialogue 用到: {路径: [[开始秒, 结束秒], ...]}, 按开始排序, 开始向下结束向上取到 0.1 秒"""
+    wanted = set(paths)
+    spans: dict[str, list[tuple[float, float]]] = {}
+    for line in text.splitlines():
+        if '\\1img(' not in line:
+            continue
+        m = _RE_DIALOGUE_TIMES.match(line)
+        if not m:
+            continue
+        start, end = _ass_time_to_sec(m.group(1)), _ass_time_to_sec(m.group(2))
+        for rel in {r.strip() for r in _RE_ASS_IMG.findall(line)}:
+            if rel in wanted:
+                spans.setdefault(rel, []).append((start, end))
+    out: dict[str, list[list[float]]] = {}
+    for rel in paths:
+        merged: list[list[float]] = []
+        for start, end in sorted(spans.get(rel, [])):
+            if merged and start <= merged[-1][1] + _IMAGE_USE_GAP_SEC:
+                merged[-1][1] = max(merged[-1][1], end)
+            else:
+                merged.append([start, end])
+        if merged:
+            out[rel] = [[math.floor(s * 10) / 10, math.ceil(e * 10) / 10] for s, e in merged]
+    return out
+
+
+def extract_ass_image_uses(ass_path: Path, ass_hash: str, paths: list[str]) -> dict[str, list[list[float]]]:
+    """贴图的使用时间段, 播放器据此先下载离播放位置最近要用的图; 优先使用缓存"""
+    cache_key = str(ass_path.relative_to(STATIC_MUSIC_DIR))
+    cached = get_cache('ass_image_uses', cache_key, ass_hash)
+    if cached is not None:
+        return cached.get('uses', {})
+    text = _read_ass_text(ass_path)
+    uses = _collect_image_uses(text, paths) if text is not None else {}
+    set_cache('ass_image_uses', cache_key, ass_hash, {'uses': uses})
+    return uses
 
 
 def build_ass_image_data(ass_path: Path, image_paths: list[str]) -> dict[str, str]:
