@@ -15,7 +15,7 @@ from .cache import file_md5, get_file_id, path_to_url
 from .metadata import extract_metadata, extract_cover_from_audio, find_matching_cover
 from .ass_parser import (
     find_matching_ass, extract_ass_fonts, extract_ass_images,
-    build_ass_image_data,
+    extract_ass_image_uses, build_ass_image_data,
 )
 from .ass_prescan import prescan_ass_bounds
 from .lyric_box import declared_box, is_kfx, as_fixed
@@ -74,7 +74,8 @@ def dir_covers_of(audio_path: Path) -> dict[str, str]:
 def inline_image_data(ass_path: Path, ass_images: list[str]) -> dict[str, str]:
     """
     .agents/notes/implemented/bug-fix/2026-12-01-ass-images-by-url.md
-    贴图合计不超过 ASS_IMAGE_INLINE_MAX 时编码成 data URI 内联; 超过时返回空, 播放器按 assImages 的路径从 CDN 取.
+    贴图合计不超过 ASS_IMAGE_INLINE_MAX 时编码成 data URI 内联; 超过时返回空, 播放器按 assImages 的路径从 CDN 取,
+    下载顺序看 assImageUses.
     """
     total = 0
     for rel in ass_images:
@@ -89,7 +90,7 @@ def inline_image_data(ass_path: Path, ass_images: list[str]) -> dict[str, str]:
 
 def ass_detail(ass_path: Path, audio_path: Path, meta: dict) -> dict | None:
     """
-    一份 ASS 的红线检查 + 字体 / 图片 / 边界框字段 (assFonts assFontMap assImages assImageData assBounds assBoundsTimeline).
+    一份 ASS 的红线检查 + 字体 / 图片 / 边界框字段 (assFonts assFontMap assImages assImageData assImageUses assBounds assBoundsTimeline).
     红线未通过返回 None. 默认歌词和带标签的歌词 (lyrics.py) 都走这里.
     """
     out: dict = {}
@@ -146,6 +147,10 @@ def ass_detail(ass_path: Path, audio_path: Path, meta: dict) -> dict | None:
         image_data = inline_image_data(ass_path, ass_images)
         if image_data:
             out["assImageData"] = image_data
+        else:
+            uses = extract_ass_image_uses(ass_path, ass_hash, ass_images)
+            if uses:
+                out["assImageUses"] = uses
 
     # 裁剪范围: 新版歌词有固定展示范围, 直接给常量矩形 (lyric_box.py);
     # 老歌词才用 ffmpeg 预扫描的动态时间轴 (滑动窗口 + EMA 平滑)
