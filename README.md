@@ -125,7 +125,8 @@ uv run python music/gen_music_playlist.py
 ### CDN
 
 - 超过 19MB 的音频, 字体等由 `scripts/cdn-split.sh` 切片到 `static/cdn/all/`
-- `.ass` 等文本不切片, 由 `scripts/cdn-compress.sh` 压成 `static/cdn/gzip/` 下的 `.gz` (约原大小的 1/10 到 1/5)。主站要开 `enablePreCompression`
+- `.ass` 等文本不切片, 由 `scripts/cdn-compress.sh` 压成 `static/cdn/gzip/` 下的 `.gz` (约原大小的 1/10 到 1/5)。每个 `.gz` 再由 `scripts/cdn_split_gzip.py` 切成 `static/cdn/all/cdn/gzip/<m>/<file>/<file>.gz/` 下最大 1MiB 的分片, 主站对 `.gz` 路径用 `reqByCDNAuto` 并行下分片
 - 字体按每首歌实际用到的字裁成子集, 放在 `static/cdn/subset/` (`py/music/font_subset.py`)
 - CF Worker 部署会跳过超过 25MB 的文件 (Cloudflare 的单文件上限), 这些文件由切片或 `.gz` 提供
+- CF Worker 是纯静态资源 (没有脚本), 请求不计 Workers 额度; `/static/*` 缓存一周, 主站靠 `?v=<MUSIC_CDN_TAG>` 换缓存
 - 进了 `static/music/` 的歌都算在验收台发布过, 扫描时的 kfx 红线只提示, 不拦截
