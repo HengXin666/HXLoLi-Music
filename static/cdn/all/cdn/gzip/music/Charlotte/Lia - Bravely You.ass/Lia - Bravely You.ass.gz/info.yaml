@@ -1,0 +1,14 @@
+originalName: Lia - Bravely You.ass.gz
+totalSize: 89777
+mimeType: application/gzip
+chunkSize: 44889
+createdAt: "2026-12-03T15:07:20.100Z"
+chunks:
+  - fileName: 0-Lia - Bravely You.ass.gz
+    index: 0
+    size: 44889
+    sha256: ee9c4056ea2dc2a2cc983a2c85ff9f69671f33b02786fbea479dad1fbcf9246a
+  - fileName: 1-Lia - Bravely You.ass.gz
+    index: 1
+    size: 44888
+    sha256: b9b4bae98cf0c4c6b2470d20daf88a311c2bbe095ace70ce035328b39dc7b7c9

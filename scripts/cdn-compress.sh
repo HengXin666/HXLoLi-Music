@@ -1,23 +1,5 @@
 #!/bin/bash
-# HXLoLi-Music CDN 文本文件预压缩脚本
-#
-# 对文本类文件 (如 .ass 字幕) 进行 gzip 预压缩
-# 生成 .gz 文件 + info-zip.yaml, 配合 HX-CDN-Forge 的 reqByCDNAuto()
-# 实现「预压缩 + Range 并行下载 + 客户端 DecompressionStream 解压」
-#
-# 与 cdn-split.sh 互补:
-#   - cdn-split.sh:    处理超过 19MB 的大文件 (切片), 输出到 static/cdn/all
-#   - cdn-compress.sh: 处理文本文件 (预压缩), 输出到 static/cdn/gzip
-#   - 文本文件无论大小都应该走预压缩 (压缩率远优于切片)
-#   - reqByCDNAuto 优先检查 info.yaml (切片), 再检查 info-zip.yaml (压缩)
-#     因此如果同一文件同时有切片和压缩, 压缩会被优先使用 — 不对, 切片优先
-#     但文本文件压缩后通常远小于切片阈值, 不需要切片
-#
-# 用法:
-#   cd HXLoLi-Music
-#   bash scripts/cdn-compress.sh
-#
-# 依赖: hx-cdn-compress (来自 hx-cdn-forge 包)
+# 大文本文件 (.ass 等) 预压缩成 .gz, 再由 cdn_split_gzip.py 切成分片. 用法: bash scripts/cdn-compress.sh (需 hx-cdn-forge 的 CLI)
 
 set -e
 
@@ -38,9 +20,6 @@ echo "  目标: 文件大小 > ${MIN_SIZE} bytes 的文本文件"
 echo "  扩展名: ${TEXT_EXTENSIONS}"
 echo ""
 
-COMPRESSED_COUNT=0
-SKIPPED_COUNT=0
-
 # 构建 find 的 -name 条件
 FIND_ARGS=""
 for ext in $TEXT_EXTENSIONS; do
@@ -59,7 +38,7 @@ eval "find \"$STATIC_DIR\" -path \"$STATIC_DIR/cdn\" -prune -o -type f \\( $FIND
         continue
     fi
 
-    SIZE_KB=$(echo "scale=1; $SIZE / 1024" | bc)
+    SIZE_KB=$((SIZE / 1024))
     echo "🗜️  预压缩: $file (${SIZE_KB}KB)"
 
     hx-cdn-compress \
@@ -69,14 +48,17 @@ eval "find \"$STATIC_DIR\" -path \"$STATIC_DIR/cdn\" -prune -o -type f \\( $FIND
         --encoding gzip \
         --level 9
 
-    COMPRESSED_COUNT=$((COMPRESSED_COUNT + 1))
     echo ""
 done
 
-echo "✅ 预压缩完成! (共 ${COMPRESSED_COUNT} 个文件)"
+echo "✅ 预压缩完成!"
+echo ""
+
+echo "=== .gz 分片 ==="
+python3 scripts/cdn_split_gzip.py
+echo "✅ 分片完成!"
 echo ""
 echo "前端配置:"
+echo "  reqByCDNAuto('/static/cdn/gzip/<m>/<file>/<file>.gz')"
 echo "  splitStoragePath: 'static/cdn/all'"
-echo "  preCompressionStoragePath: 'static/cdn/gzip'"
-echo "  mappingPrefix: '$STATIC_DIR'"
-echo "  # enablePreCompression 默认 true，无需额外设置"
+echo "  mappingPrefix: '${STATIC_DIR}'"
