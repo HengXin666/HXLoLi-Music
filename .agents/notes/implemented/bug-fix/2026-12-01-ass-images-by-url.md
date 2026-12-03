@@ -20,8 +20,8 @@ Decision-ID: ass-images-by-url
 
 - 新增 `inline_image_data`: 贴图原始字节合计不超过 `ASS_IMAGE_INLINE_MAX` (2MB, 在 `config.py`) 才内联。超过时只写 `assImages`, 不写 `assImageData`, 并打印一行说明。
 - 前端对 `assImages` 里没内联的路径, 按 ASS 所在目录拼出 `/static/...` 路径从音乐 CDN 逐张取回, 每到一张写进 Worker 虚拟 FS, 不 `setTrack` 重载 (定制 libass 每次合成都按路径找图, 失败不记)。
-- 没内联时另写 `assImageUses`: 每张图被 Dialogue 用到的时间段 `[[开始秒, 结束秒], ...]`, 相隔不到 1 秒的合成一段, 开始向下结束向上取到 0.1 秒 (`ass_parser.extract_ass_image_uses`, 按 ASS 哈希缓存)。前端按离播放位置的远近决定先下哪张, 拖动进度后跟着变。華鳥風月 95 张共 140 段, 4.7KB。
-- 本次直接从 `static/info/5316fd6cd47c.json` 去掉 `assImageData` (35.7MB 降到 4KB), 其余字段不变。之后流水线重新生成时结果相同。
+- 没内联时另写 `assImageUses`: 每张图被 Dialogue 用到的时间段 `[[开始秒, 结束秒], ...]`, 相隔不超过 1 秒的合成一段, 开始向下结束向上取到 0.1 秒 (`ass_parser.extract_ass_image_uses`, 按 ASS 哈希缓存)。前端按离播放位置的远近决定先下哪张, 拖动进度后跟着变。華鳥風月 95 张共 140 段, 4.7KB。
+- 当初直接从 `static/info/5316fd6cd47c.json` 去掉 `assImageData` (35.7MB 降到 4KB)。流水线重新生成后多出 `assImageUses` (按 indent=4 写出约 12KB, 紧凑 JSON 4.7KB)。
 - `deploy-cf-worker.yaml` 增加 `workflow_run`: 流水线成功后再部署一次; 用 `concurrency` 排队, 不取消进行中的部署。
 
 ## Alternatives considered

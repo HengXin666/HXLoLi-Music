@@ -113,7 +113,7 @@ def extract_ass_images(ass_path: Path, ass_hash: str) -> list[str]:
     return images
 
 
-# 同一张图两次使用相隔不到这么多秒就合成一段, 每张图只留几段
+# 同一张图两次使用相隔不超过这么多秒就合成一段, 每张图只留几段
 _IMAGE_USE_GAP_SEC = 1.0
 _RE_DIALOGUE_TIMES = re.compile(r'^\s*Dialogue:\s*[^,]*,([^,]+),([^,]+),')
 
@@ -128,7 +128,10 @@ def _collect_image_uses(text: str, paths: list[str]) -> dict[str, list[list[floa
         m = _RE_DIALOGUE_TIMES.match(line)
         if not m:
             continue
-        start, end = _ass_time_to_sec(m.group(1)), _ass_time_to_sec(m.group(2))
+        try:
+            start, end = _ass_time_to_sec(m.group(1)), _ass_time_to_sec(m.group(2))
+        except (ValueError, IndexError):
+            continue  # 时间戳写坏的一行不影响其余
         for rel in {r.strip() for r in _RE_ASS_IMG.findall(line)}:
             if rel in wanted:
                 spans.setdefault(rel, []).append((start, end))
