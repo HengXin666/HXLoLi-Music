@@ -1,0 +1,26 @@
+originalName: adrenaline!!! - TrySail.ass.gz
+totalSize: 4500291
+mimeType: application/gzip
+chunkSize: 1048576
+createdAt: "2026-12-03T15:07:20.882Z"
+chunks:
+  - fileName: 0-adrenaline!!! - TrySail.ass.gz
+    index: 0
+    size: 1048576
+    sha256: a513c9001a7fa11b89043368e0909c76b1de17662bd77903e43dcc81930285b3
+  - fileName: 1-adrenaline!!! - TrySail.ass.gz
+    index: 1
+    size: 1048576
+    sha256: 4a6a858e7421b49364cb9a42770ab20ae5b4f3b7b737f7d649c1eef1f386bd03
+  - fileName: 2-adrenaline!!! - TrySail.ass.gz
+    index: 2
+    size: 1048576
+    sha256: f90b92d80de576ff11e308a00d1bec9157c3c7508429dae76206f253a90b25ea
+  - fileName: 3-adrenaline!!! - TrySail.ass.gz
+    index: 3
+    size: 1048576
+    sha256: f60f0a8836f81ad04dc4277f3b0a15d276b042e2e96f0aaf03b024d1dee8e2b2
+  - fileName: 4-adrenaline!!! - TrySail.ass.gz
+    index: 4
+    size: 305987
+    sha256: 7f0b45f3b73c6ccf672d8dd3145b67ebc31e4b8150c7a5d4f9363c9228418412
