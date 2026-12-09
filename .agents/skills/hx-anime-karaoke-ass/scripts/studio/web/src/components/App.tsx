@@ -5,6 +5,7 @@ import { clock } from '../lib/clock';
 import { lineAt, sync, syncFail, syncOk, useStore } from '../lib/store';
 import { onPlacementChanged, refreshPlacement } from '../lib/placement';
 import { PAGES } from '../lib/base';
+import { installHashSeek } from '../lib/hashSeek';
 import ContextMenu from './ContextMenu';
 import DesignPanel from './DesignPanel';
 import Inspector from './Inspector';
@@ -64,11 +65,13 @@ export default function App() {
   const [tlH, onTl] = useSplit(LS_TL, Math.round(window.innerHeight * 0.42), 120, maxTl, 'y', true);
 
   const [tab, setTab] = useState<SideTab>(() => {
+    if (!PAGES && /[#&]tab=redline/.test(location.hash)) return 'redline';   // 首页红线总表点时间跳过来
     const t = localStorage.getItem(LS_TAB);
     return t === 'design' || (t === 'redline' && !PAGES) ? t : 'lyrics';
   });
   const pickTab = (t: SideTab) => { setTab(t); localStorage.setItem(LS_TAB, t); };
   const redline = useRedline();
+  useEffect(() => installHashSeek(), []);   // #t=<秒>: 载入后跳到那一刻
   const open = undecided(redline.data);
   const [sideW, onSide] = useSplit(LS_SIDE, Math.round(Math.min(420, window.innerWidth * 0.26)), 240, maxSide, 'x', true);
 

@@ -65,25 +65,36 @@ def state(P):
     return dict(title=s["title"], banned=banned(), hits=hits, file=P.rel(K.REDLINE))
 
 
-def decide(P, b):
-    """upsert one decision; the hit must be one the song's ASS really has"""
+def check(s, b):
+    """validate one decision against a scan() of the song's ASS; returns (title, key, record) ready for save()"""
     if not isinstance(b, dict):
         raise ValueError("需要 {hex_used, line, banned_hex, decision, note}")
     if b.get("decision") not in K.DECISIONS:
         raise ValueError("decision 只能是 %s" % "/".join(K.DECISIONS))
     used, line, ban = str(b.get("hex_used", "")).upper(), str(b.get("line", "")), str(b.get("banned_hex", "")).upper()
-    s = P.cached("redline:" + P.out(), P.out(), scan)
     if not any(h["used"] == used and h["line"] == line and h["banned"] == ban for h in s["hits"]):
         raise ValueError("这首没有这条红线命中: %s %s ~ %s" % (line, used, ban))
     if not s["title"]:
         raise ValueError("ASS 没有 [Script Info] Title, 门禁认不出是哪首")
     rec = dict(banned=ban, decision=b["decision"], note=str(b.get("note") or ""), at=time.strftime("%Y-%m-%d %H:%M"))
+    return s["title"], K.redline_key(line, used), rec
+
+
+def save(items):
+    """upsert [(title, key, record)] in one locked, atomic rewrite of the decisions file (首页批量也走这里)"""
     with LOCK:
         d = K.load_redline()
-        d.setdefault(s["title"], {})[K.redline_key(line, used)] = rec
+        for title, key, rec in items:
+            d.setdefault(title, {})[key] = rec
         tmp = K.REDLINE + ".tmp"
         with open(tmp, "w", encoding="utf-8") as f:
             json.dump(d, f, ensure_ascii=False, indent=1, sort_keys=True)
             f.write("\n")
         os.replace(tmp, K.REDLINE)
-    return rec
+
+
+def decide(P, b):
+    """upsert one decision; the hit must be one the song's ASS really has"""
+    item = check(P.cached("redline:" + P.out(), P.out(), scan), b)
+    save([item])
+    return item[2]

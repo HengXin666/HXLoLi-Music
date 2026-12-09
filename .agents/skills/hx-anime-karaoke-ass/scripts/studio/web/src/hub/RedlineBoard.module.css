@@ -1,0 +1,16 @@
+/* 首页红线总表: 歌词对比格固定深底 (与成品画面一致), 其余用 HX-UI 令牌 (写在组件的工具类里) */
+.table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12px; }
+.table th { position: sticky; top: 0; z-index: 1; text-align: left; font-weight: 500; white-space: nowrap; padding: 6px 8px; }
+.table td { padding: 6px 8px; vertical-align: middle; border-top: 1px solid color-mix(in oklab, currentColor 12%, transparent); }
+.row[data-state='open'] td:first-child { box-shadow: inset 3px 0 0 #f5a524; }
+.row[data-state='exempt'] td:first-child { box-shadow: inset 3px 0 0 #17c964; }
+.row[data-state='recolor'] td:first-child { box-shadow: inset 3px 0 0 #f31260; }
+.row[data-sel] td { background: color-mix(in oklab, #3b82f6 10%, transparent); }
+.dark { background: #07080a !important; min-width: 180px; max-width: 320px; }
+.lyric { display: block; font-size: 18px; font-weight: 700; line-height: 1.3; word-break: break-all; }
+.cap { display: flex; align-items: center; gap: 4px; margin-top: 3px; color: #9aa0aa; font-size: 10px; font-family: ui-monospace, monospace; white-space: nowrap; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid #ffffff33; flex: none; }
+.big { display: inline-block; width: 28px; height: 28px; border-radius: 6px; border: 1px solid #ffffff33; flex: none; }
+.mono { font-family: ui-monospace, monospace; }
+.group td { padding-top: 14px; font-weight: 600; }
+.quote { max-width: 260px; }

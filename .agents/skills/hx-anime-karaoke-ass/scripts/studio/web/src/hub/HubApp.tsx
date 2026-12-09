@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronsDownUp, ChevronsUpDown, FolderTree, LayoutGrid, Moon, Search, Sun } from 'lucide-react';
+import { Ban, ChevronsDownUp, ChevronsUpDown, FolderTree, LayoutGrid, Moon, Search, Sun } from 'lucide-react';
 import { Badge } from '@hx/ui/ui/badge';
 import { Button } from '@hx/ui/ui/button';
 import { Input } from '@hx/ui/ui/input';
@@ -14,6 +14,7 @@ import { hubApi, type ProjectRow, type TreeNode, type Version } from '../shared/
 import { PAGES } from '../lib/base';
 import LibraryTree, { type Expand } from './LibraryTree';
 import ProjectCard from './ProjectCard';
+import RedlineBoard, { useHubRedline } from './RedlineBoard';
 
 /*
  * 验收台首页: 工程 (dev/ 下的, 按最近编辑排, 封面卡片; 不叫 "在做的", 发布过的也在这里) / 发布库 (static/music 目录树).
@@ -22,10 +23,14 @@ import ProjectCard from './ProjectCard';
  * .agents/notes/implemented/feature/2026-11-27-studio-hub-hxui.md
  */
 const LS_TAB = 'hxhub.tab';
-type Tab = 'projects' | 'library';
+type Tab = 'projects' | 'library' | 'redline';
 
 export default function HubApp() {
-  const [tab, setTab] = useState<Tab>(() => (PAGES || localStorage.getItem(LS_TAB) === 'library' ? 'library' : 'projects'));
+  const [tab, setTab] = useState<Tab>(() => {
+    const t = localStorage.getItem(LS_TAB);
+    return PAGES || t === 'library' ? 'library' : t === 'redline' ? 'redline' : 'projects';
+  });
+  const red = useHubRedline();   // 红线总表: 全部歌的颜色黑名单命中, 首页直接审
   const [projects, setProjects] = useState<ProjectRow[] | null>(null);
   const [tree, setTree] = useState<TreeNode | null>(null);
   const [online, setOnline] = useState(true);
@@ -89,14 +94,30 @@ export default function HubApp() {
       </header>
 
       <main className="mx-auto max-w-7xl px-4 py-5 sm:px-6">
+        {!PAGES && red.data && red.data.undecided > 0 && tab !== 'redline' && (
+          <button type="button" onClick={() => pickTab('redline')} data-testid="hub-redline-banner"
+            className="mb-4 flex w-full items-center gap-2 rounded-xl border border-destructive/50 bg-destructive/10 px-4 py-3 text-left text-sm hover:bg-destructive/15">
+            <Ban className="size-4 shrink-0 text-destructive" />
+            <b>红线: {red.data.undecided} 条颜色黑名单命中待你审</b>
+            <span className="text-muted-foreground">({new Set(red.data.hits.filter((h) => !h.decision).map((h) => `${h.anime}/${h.song}`)).size} 首歌, 一张表批量豁免 / 改色)</span>
+            <span className="flex-1" /><span className="text-destructive">去审 →</span>
+          </button>
+        )}
         <Tabs value={tab} onValueChange={pickTab} className="gap-4">
           <div className="flex flex-wrap items-center gap-2">
             <TabsList>
               {!PAGES && <TabsTrigger value="projects"><LayoutGrid />工程{projects ? <span className="text-muted-foreground">{projects.length}</span> : null}</TabsTrigger>}
+              {!PAGES && (
+                <TabsTrigger value="redline" data-testid="hub-tab-redline"><Ban />红线
+                  {red.data ? <span className={red.data.undecided ? 'rounded-full bg-destructive px-1.5 text-[11px] leading-4 text-white' : 'text-muted-foreground'}
+                    data-testid="hub-redline-badge">{red.data.undecided}</span> : null}
+                </TabsTrigger>
+              )}
               <TabsTrigger value="library"><FolderTree />{PAGES ? '作品' : '发布库'}{tree ? <span className="text-muted-foreground">{tree.count}</span> : null}</TabsTrigger>
             </TabsList>
             <span className="flex-1" />
             {tab === 'projects' && <span className="text-xs text-muted-foreground">按最近编辑排序 · dev/&lt;番&gt;/&lt;歌&gt;</span>}
+            {tab === 'redline' && <span className="text-xs text-muted-foreground">全部歌的颜色黑名单命中 (kfx_check K5) · 搜索框也筛这张表</span>}
             {tab === 'library' && (
               <>
                 <span className="hidden text-xs text-muted-foreground sm:inline">{PAGES ? '点开即可在浏览器里看字幕特效' : 'static/music · 只读, 没有视频也照样渲染字幕'}</span>
@@ -122,6 +143,12 @@ export default function HubApp() {
               </div>
             )}
           </TabsContent>
+
+          {!PAGES && (
+            <TabsContent value="redline">
+              <RedlineBoard {...red} q={ql} />
+            </TabsContent>
+          )}
 
           <TabsContent value="library">
             <div className="rounded-xl border bg-card p-2">
