@@ -1,15 +1,16 @@
 import { Checkbox } from '@hx/ui/ui/checkbox';
 import { Button } from '@hx/ui/ui/button';
 import type { HubBanned, HubRedlineHit, HubRedlineKind } from './redlineApi';
+import { ShotImg } from './RedlineShot';
 import s from './RedlineBoard.module.css';
 
 export const fmtT = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(2).padStart(5, '0')}`;
 const DECIDE: Record<HubRedlineKind, string> = { exempt: '已豁免', recolor: '要改色' };
 
-/** 一条命中: 歌, 行, 时间 (点开这首并跳到那一刻), 歌词用了的色 / 黑名单色并排在深底上, ΔRGB, 用户原话, 决定 */
-export function RedlineRow({ h, sel, busy, onSel, onDecide }: {
+/** 一条命中: 歌, 行, 时间 (点开这首并跳到那一刻), 那一刻的真实渲染 原样 / 换成黑名单色 (点图放大), ΔRGB, 用户原话, 决定 */
+export function RedlineRow({ h, sel, busy, onSel, onDecide, onZoom }: {
   h: HubRedlineHit; sel: boolean; busy: boolean;
-  onSel: (on: boolean) => void; onDecide: (h: HubRedlineHit, d: HubRedlineKind) => void;
+  onSel: (on: boolean) => void; onDecide: (h: HubRedlineHit, d: HubRedlineKind) => void; onZoom: (h: HubRedlineHit) => void;
 }) {
   const state = h.decision?.decision;
   const at = `${h.url}#t=${h.t0.toFixed(2)}&tab=redline`;
@@ -25,11 +26,11 @@ export function RedlineRow({ h, sel, busy, onSel, onDecide }: {
         <a href={at} target="_blank" rel="noreferrer" className="text-sky-400 underline decoration-dotted underline-offset-2 hover:decoration-solid" title="打开这首并跳到这一刻">{fmtT(h.t0)}</a>
       </td>
       <td className={s.dark}>
-        <span className={s.lyric} style={{ color: h.used }}>{h.lyric}</span>
-        <span className={s.cap}><i className={s.sw} style={{ background: h.used }} />用了 {h.used}</span>
+        <button type="button" className={s.zoom} onClick={() => onZoom(h)} title={`${h.lyric} · 点开放大对比`}><ShotImg h={h} mode="used" /></button>
+        <span className={s.cap}><i className={s.sw} style={{ background: h.used }} />用了 {h.used}{h.shot_t != null ? ` · 截于 ${fmtT(h.shot_t)}` : ''}</span>
       </td>
       <td className={s.dark}>
-        <span className={s.lyric} style={{ color: h.banned }}>{h.lyric}</span>
+        <button type="button" className={s.zoom} onClick={() => onZoom(h)} title={`${h.lyric} · 点开放大对比`}><ShotImg h={h} mode="banned" /></button>
         <span className={s.cap}>
           <i className={s.sw} style={{ background: h.used }} />{h.used}
           <span>vs</span>

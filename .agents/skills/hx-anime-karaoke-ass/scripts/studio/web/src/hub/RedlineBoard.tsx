@@ -6,6 +6,7 @@ import { Skeleton } from '@hx/ui/ui/skeleton';
 import { PAGES } from '../lib/base';
 import { hitKey, hubRedlineApi, type HubRedline, type HubRedlineHit, type HubRedlineKind } from './redlineApi';
 import { BlacklistStrip, RedlineRow } from './RedlineRow';
+import { ShotLightbox } from './RedlineShot';
 import s from './RedlineBoard.module.css';
 
 /** 首页红线数据: 进首页取一次, 之后每 10 s 轮询 (服务端按文件 mtime 缓存, 没改的歌不重扫) */
@@ -39,6 +40,7 @@ export default function RedlineBoard({ data, err, setData, setErr, q }: ReturnTy
   const [group, setGroup] = useState(false);
   const [picked, setPicked] = useState<Set<string>>(new Set());
   const [busy, setBusy] = useState(false);
+  const [zoom, setZoom] = useState<HubRedlineHit | null>(null);
 
   const shown = useMemo(() => (data?.hits ?? []).filter((h) =>
     (!onlyOpen || !h.decision) && (!song || `${h.anime}/${h.song}` === song) && (!color || h.banned === color) &&
@@ -111,7 +113,7 @@ export default function RedlineBoard({ data, err, setData, setErr, q }: ReturnTy
             <thead className="bg-muted text-muted-foreground">
               <tr>
                 <th><Checkbox checked={allOn} onCheckedChange={(v) => toggle(shown, v === true)} aria-label="全选" data-testid="hub-redline-all" /></th>
-                <th>歌曲</th><th>行</th><th>时间</th><th>歌词 (用了的色)</th><th>对比 (黑名单色)</th><th>ΔRGB</th><th>用户原话</th><th>决定</th>
+                <th>歌曲</th><th>行</th><th>时间</th><th>真实渲染 (成品原样)</th><th>对比 (这句换成黑名单色)</th><th>ΔRGB</th><th>用户原话</th><th>决定</th>
               </tr>
             </thead>
             <tbody>
@@ -134,7 +136,7 @@ export default function RedlineBoard({ data, err, setData, setErr, q }: ReturnTy
                     )}
                     {g.hits.map((h) => (
                       <RedlineRow key={hitKey(h)} h={h} sel={picked.has(hitKey(h))} busy={busy}
-                        onSel={(on) => toggle([h], on)} onDecide={(x, d) => decide([x], d)} />
+                        onSel={(on) => toggle([h], on)} onDecide={(x, d) => decide([x], d)} onZoom={setZoom} />
                     ))}
                   </Fragment>
                 );
@@ -143,7 +145,8 @@ export default function RedlineBoard({ data, err, setData, setErr, q }: ReturnTy
           </table>
         </div>
       )}
-      <p className="text-[11px] text-muted-foreground">决定写在 {data.file}, kfx_check K5 读它: 豁免的不再算失败, 改色的仍失败. 点时间在新标签页打开这首并跳到那一刻.</p>
+      <p className="text-[11px] text-muted-foreground">决定写在 {data.file}, kfx_check K5 读它: 豁免的不再算失败, 改色的仍失败. 点时间在新标签页打开这首并跳到那一刻. 图是那一刻的真实 ASS 渲染 (与播放器同一个 libass) 叠在 MV 上, 点图放大并排对比.</p>
+      <ShotLightbox h={zoom} onClose={() => setZoom(null)} />
     </div>
   );
 }

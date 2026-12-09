@@ -10,12 +10,22 @@ export interface HubRedlineHit {
   used: string; banned: string; dist: number; lyric: string; banned_name: string | null;
   quote: string | null; date: string | null; time: string | null;
   decision: HubRedlineDecision | null; shared_title: boolean;
+  /** 截帧的时刻 (这句里命中色同时在场最多的那一刻) 与成品 mtime (拼进图 URL, 成品一改就换图) */
+  shot_t: number | null; shot_v: number;
 }
 export interface HubRedlineSong { anime: string; song: string; url: string; ass: string; title: string; hits: number }
 export interface HubRedline {
   banned: HubBanned[]; songs: HubRedlineSong[]; hits: HubRedlineHit[]; undecided: number;
   dup_titles: Record<string, string[]>; file: string; written?: number;
 }
+
+export type ShotMode = 'used' | 'banned';
+
+/** 真实渲染截帧: used = 成品原样, banned = 这句的命中色换成黑名单色; size=full 是放大用的全宽图 */
+export const shotUrl = (h: HubRedlineHit, mode: ShotMode, size?: 'full') => `/api/hub/redline/shot?${new URLSearchParams({
+  a: h.anime, s: h.song, line: h.line, used: h.used, banned: h.banned, mode,
+  ...(h.shot_t != null ? { t: h.shot_t.toFixed(2) } : {}), v: String(h.shot_v), ...(size ? { size } : {}),
+})}`;
 
 export const hitKey = (h: HubRedlineHit) => `${h.anime}/${h.song} ${h.line} ${h.used}`;
 

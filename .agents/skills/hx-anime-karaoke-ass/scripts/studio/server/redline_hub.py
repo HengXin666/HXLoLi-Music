@@ -9,6 +9,7 @@ import os, threading
 
 import hub as HUB
 import redline as RL
+import redline_shot as RLS
 
 K = RL.K
 _CACHE = {}          # 成品绝对路径 -> ((mtime_ns, size), scan 结果)
@@ -63,13 +64,15 @@ def state(reg):
             continue
         texts = _lyrics(reg, a, s)
         dec = dec_all.get(sc["title"], {})
+        ver = os.stat(f).st_mtime_ns   # 截帧 URL 带上成品的 mtime: 成品一改浏览器就换新图
         for h in sc["hits"]:
             b = by_hex.get(h["banned"], {})
             hits.append(dict(
                 anime=a, song=s, url=url, title=sc["title"], line=h["line"], name=h["name"], t0=h["t0"], t1=h["t1"],
                 used=h["used"], banned=h["banned"], dist=h["dist"], lyric=texts.get(h["line"]) or h["text"],
                 banned_name=b.get("name"), quote=b.get("quote"), date=b.get("date"), time=b.get("time"),
-                decision=dec.get(K.redline_key(h["line"], h["used"]))))
+                decision=dec.get(K.redline_key(h["line"], h["used"])),
+                shot_t=RLS.shot_t(reg, a, s, f, h), shot_v=ver))
     # 两首歌同一个 Title 时决定会串 (键是 Title), 首页标出来
     dup = sorted(t for t, v in titles.items() if t and len(v) > 1)
     for h in hits:

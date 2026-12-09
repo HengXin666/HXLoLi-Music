@@ -1402,6 +1402,7 @@ def main(argv=None):
         print("hx-studio  http://%s:%d/  工程 %s" % (a.host, a.port, PROJECT.rel(PROJECT.dir)), flush=True)
     else:
         print("hx-studio  http://%s:%d/  多工程 %d 首 (%s/dev)" % (a.host, a.port, len(REG.scan(True)), REG.root), flush=True)
+        HUBOPS.RLS.warm(REG)   # 后台把待定红线命中的真实渲染截帧预先渲好 (只在真起服务时, 测试的 make_server 不渲)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
