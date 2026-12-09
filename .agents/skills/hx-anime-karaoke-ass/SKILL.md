@@ -84,7 +84,7 @@ hx-karaoke scripts/setup/setup_env.py   # 缺什么补什么, 幂等
 |---|---|---|
 | 1-6, 45, 47, 53 | `steps/4-kfx/39-directions/impl/method.md` | 调研, 主菜与高潮, 递进, 高潮按段, 角色登场, 高潮大物件 |
 | 7-8, 28-31, 40 | `steps/4-kfx/45-bg/impl/mv-action.md` | 逐句读 MV, 字演画面动作, 粒子, 大战, 换景, 精度 |
-| 9-13, 20-22, 34-35, 51-52, 54-56 | `steps/4-kfx/42-text-main/impl/read-first.md` | 出场与可读, 离场, 框, 字的动态, 每句样式, 注音, 每句逐字特效, 逐字像素式 (优先), 周围要动 |
+| 9-13, 20-22, 34-35, 51-52, 54-57 | `steps/4-kfx/42-text-main/impl/read-first.md` | 出场与可读, 离场, 框, 字的动态, 每句样式, 注音, 每句逐字特效, 逐字像素式 (优先), 周围要动, 唱前不亮不闪 (门禁 K8 + flash_errors) |
 | 14-16, 49-50 | `steps/4-kfx/46-image/impl/motifs.md` | 物象做在字上, 字外物件要活着 |
 | 17 | `steps/2-lyrics/08-review-timing/impl/kfx-timecheck.md` | 时间轴先查再做特效 |
 | 18, 27 | `steps/1-source/00-env/index.md` | 播放链路, 重做旧歌备份 |

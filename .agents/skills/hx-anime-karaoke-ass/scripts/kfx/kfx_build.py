@@ -254,7 +254,7 @@ def build(proj, design_path, out_path, fontdir):
         events += finish(L, None)
     if pending:                                   # (a last line never steps up: nothing comes after it)
         events += finish(pending, None)
-    bad = [e for L in lines for e in order_errors(L)]
+    bad = [e for L in lines for e in order_errors(L) + flash_errors(L)]
     if bad:
         raise DesignError(bad)
     if G_.get('fx_yield'):                        # 特效让位: a line's set pieces are gone once the next line starts to come in
@@ -309,6 +309,30 @@ def order_errors(L, step=1 / 24):
             if x2 < x1 - 2:
                 return [f'L{L.idx:02d}: {t:.2f}s 字序颠倒 ({g1.ch} 跑到了 {g2.ch} 右边); 动作不许改变阅读顺序']
         t += step
+    return []
+
+
+FLASH_SHOWN = 0.5   # s; a glyph hidden again sooner than this after it first showed reads as a flash
+
+
+def flash_errors(L, step=0.01):
+    """闪现门禁 (issue #10): 字露出来不到 FLASH_SHOWN 秒就在唱到前整字藏起, 再出现时就是 "特效又快速重播一遍":
+    逐·<式> 曾经按错开的生成起点才藏字, 靠后的字先整字闪 0.03-0.4 s 再被像素重新生成. 唱到时及以后的藏字是唱到
+    动作; 字已经稳稳读了一阵 (>= FLASH_SHOWN) 再在唱前收起蓄力 (果てなき L08 創 从两倍大砸下, 罪恶王冠 L35 罪) 是
+    设计的一次砸入, 不算闪."""
+    from kfx_core import total
+    for g in L.glyphs:
+        if g.kind == 'space':
+            continue
+        shown, t, end = None, g.t_in, min(g.a, g.t_out) - 0.03
+        while t < end:
+            am = total(g.tracks, t).get('am', 0)
+            if am > -0.5 and shown is None:
+                shown = t
+            elif am <= -0.95 and shown is not None and t - shown < FLASH_SHOWN:
+                return [f'L{L.idx:02d}: {g.ch} {shown:.2f}s 已露出, {t:.2f}s 唱到前又被藏起 (唱到 {g.a:.2f}s); '
+                        f'进场要藏字就从字的第一帧藏 (issue #10)']
+            t += step
     return []
 
 

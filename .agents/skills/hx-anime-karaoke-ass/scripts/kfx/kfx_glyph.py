@@ -25,6 +25,8 @@ def _wrect(f, kind, hw):
     return (edge, -260, hw + 60, 260)
 
 
+# Agent Notes: 擦字比例用与时间段相同的分秒取整时间, 唱前不生成已唱层 (issue #10)
+# .agents/notes/implemented/bug-fix/2026-12-09-kfx-presung-sliver-and-enter-flash.md
 def render_glyph(g, line, skin, name):
     out = []
     H = g.size
@@ -39,7 +41,8 @@ def render_glyph(g, line, skin, name):
     segs = _segments(g, wipe_times)
 
     def fill_frac(t, a, b):
-        if t <= a:
+        a, b = round(a, 2), round(b, 2)          # _segments cuts on centiseconds: a sung time rounded up must not leave
+        if t <= a:                               # a sliver of fill on the whole segment before it (issue #10)
             return 0.0
         if t >= b:
             return 1.0
