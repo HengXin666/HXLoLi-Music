@@ -18,6 +18,9 @@ K6 flash : (only with --flash) real render at 24 fps; inside the lyric box grown
 K7 image : \\1img (HXLoLi libass only; 2026-11-29 華鳥風月 v6, painted set pieces) is allowed on fx events only; the PNG must
            exist beside the ass and the drawing must be a rectangle of exactly its size (a bigger one tiles the texture).
            K2 / K6 render with system libass, which fills it flat: they see its box, not the picture.
+K8 sliver: (issue #10) no lyric glyph event whose rect clip is parked just outside the glyph (57*sx wide, at
+           cx -/+ (hw+3)*sx, i.e. a karaoke wipe at fill 0 or 1) for more than 0.08 s: it lights only the glow's fringe or
+           a stray stroke on one side of a glyph that is not being sung. A real wipe leaves that spot within a few cs.
 K5 colour: no lyric fill (\\1c of a ly:* event) within 16 (RGB distance) of a colour on the blacklist BANNED below.
 """
 import argparse, math, os, re, subprocess, sys, tempfile
@@ -74,6 +77,40 @@ def tag_names(text):
             k = next((s for s in sorted(STD, key=len, reverse=True) if n.startswith(s)), None)
             names.append(k or n)
     return names
+
+
+CLIP_R = re.compile(r'\\clip\((-?\d+),(-?\d+),(-?\d+),(-?\d+)\)')
+
+
+def _parked(rect, cx, sx):
+    x0, y0, x1, y1 = rect
+    if abs((x1 - x0) - 57 * sx) > 1.5 or y1 - y0 < 400 * min(1, sx):
+        return False
+    hw = ((cx - x1) if x1 < cx else (x0 - cx)) / sx - 3
+    return 4 < hw < 120
+
+
+def k8(path):
+    """parked karaoke-wipe clips (see K8 in the module doc)."""
+    bad = []
+    for i, raw in enumerate(l for l in open(path, encoding='utf-8-sig') if l.startswith('Dialogue:')):
+        f = raw.rstrip('\n').split(',', 9)
+        tx = f[9]
+        if not f[4].startswith('ly:') or '\\p1' in tx or ts(f[2]) - ts(f[1]) <= 0.08:
+            continue
+        head = tx[:tx.find('}') + 1]
+        m = (re.search(r'\\move\((-?[\d.]+),(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)', head)
+             or re.search(r'\\pos\((-?[\d.]+),(-?[\d.]+)', head))
+        clips = [tuple(map(int, c)) for c in CLIP_R.findall(head)]
+        if not m or not clips or len(clips) > 2:
+            continue
+        cxa = float(m.group(1))
+        cxb = float(m.group(3)) if m.lastindex >= 3 else cxa
+        sxs = [float(v) / 100 for v in re.findall(r'\\fscx([\d.]+)', head)] or [1.0]
+        if _parked(clips[0], cxa, sxs[0]) and (len(clips) == 1 or _parked(clips[1], cxb, sxs[-1])):
+            bad.append(f'K8 event {i} ({f[4]}) {f[1]}-{f[2]}: wipe clip parked beside {tx[tx.rfind("}") + 1:]!r}, '
+                       f'one side of an unsung glyph lights up (issue #10)')
+    return bad
 
 
 def k7(evs, ass_path):
@@ -235,7 +272,7 @@ def main():
             print(f'K4 WARN: file is {mb:.1f} MB < {SIZE_MIN_MB} MB; finished kfx songs are expected at {SIZE_MIN_MB}-{SIZE_MAX_MB} MB '
                   '(more worked effects), not a failure')
     if a.only != 'band':
-        bad += k1(evs) + k3(evs) + k5(evs) + k7(evs, a.ass)
+        bad += k1(evs) + k3(evs) + k5(evs) + k7(evs, a.ass) + k8(a.ass)
     if a.only != 'tags':
         bad += k2(a.ass, a.fonts, a.fps)
         if a.flash and BOX:
