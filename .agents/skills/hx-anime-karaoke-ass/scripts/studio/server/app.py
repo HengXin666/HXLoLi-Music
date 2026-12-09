@@ -7,6 +7,7 @@
 
 运行时直接发 web/dist (vite build 产物), 不需要 node. 开发时 vite dev 把 /api /media /octopus /fonts 代理到这里.
 只读: out.ass, 参考 ASS, timing/manifest/arc. 只在收到写请求时写: review.jsonl (POST /api/review), mv.edl.json (PUT /api/edl),
+kfx/kfx_redline.json (POST /api/redline/decision: 红线命中的豁免 / 改色),
 placement.json + 重跑生成器换 out.ass/清单 (POST /api/placement: 单飞, 忙时直接 409; 预设与产物都先落临时目录,
 全部成功才原子改名进工程, 失败时工程文件一个都不动).
 check_fx_profile 只 import, 不复制, 不修改.
@@ -32,6 +33,7 @@ import hubapi as HUBAPI  # noqa: E402  首页: 封面 / 版本 / 发布库树 (�
 import hubops as HUBOPS  # noqa: E402  首页: 发布到 static / 内封导出 / /api/hub/* 分发
 import net as NET  # noqa: E402  gzip / 304 / 大块发送
 import loop as LOOP  # noqa: E402  看, 挑, 改, 证: 对比对象 / 候选 / 挑选冻结 / 标注状态 (调 accept)
+import redline as RL  # noqa: E402  红线: K5 颜色黑名单命中与逐条决定 (kfx/kfx_redline.json)
 from assdoc import design as DESIGN  # noqa: E402  设计稿 design.md: 先写设计稿再渲染 (格式见 kfx/kfx_README.md)
 
 MIME = {".html": "text/html; charset=utf-8", ".js": "application/javascript", ".mjs": "application/javascript",
@@ -522,7 +524,7 @@ class Project:
             ("out", self.out()), ("edl", self.p("mv.edl.json")), ("review", self.review_path()),
             ("manifest", self.man_path()), ("placement", self.p(PLC.FILE)),
             ("ref", self.p(REF.FILE)), ("playlist", os.path.join(self.root, "playlist.json")),
-            ("prev", self.p("review", "accept", "prev.ass")), ("design", self.p("design.md")))}
+            ("prev", self.p("review", "accept", "prev.ass")), ("design", self.p("design.md")), ("redline", RL.K.REDLINE))}
         w["job"] = self.job["seq"]
         w["accept"] = LOOP.stamp(self)
         w["cmp"] = self.cmp_seq
@@ -1084,6 +1086,8 @@ class H(BaseHTTPRequestHandler):
                 return self.send_json(dict(lines=P.lyrics_cached()))
             if path == "/api/design":
                 return self.send_json(P.design())
+            if path == "/api/redline":
+                return self.send_json(RL.state(P))
             if path == "/api/clips":
                 return self.send_json(dict(clips=P.A.clips() or [], beats=P.A.beats()))
             if path == "/api/explain":
@@ -1205,6 +1209,12 @@ class H(BaseHTTPRequestHandler):
             return self.post_ref()
         if u.path.startswith("/api/loop/"):
             return LOOP.post(self, cur(), u.path)
+        if u.path == "/api/redline/decision":
+            try:
+                RL.decide(cur(), self.body())
+            except ValueError as e:
+                return self.err(400, str(e))
+            return self.send_json(RL.state(cur()))
         if u.path != "/api/review":
             return self.err(404, "unknown api")
         b = self.body() or {}

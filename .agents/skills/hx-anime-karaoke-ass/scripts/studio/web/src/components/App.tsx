@@ -4,11 +4,13 @@ import { api, watch } from '../lib/api';
 import { clock } from '../lib/clock';
 import { lineAt, sync, syncFail, syncOk, useStore } from '../lib/store';
 import { onPlacementChanged, refreshPlacement } from '../lib/placement';
+import { PAGES } from '../lib/base';
 import ContextMenu from './ContextMenu';
 import DesignPanel from './DesignPanel';
 import Inspector from './Inspector';
 import LyricsPanel from './LyricsPanel';
 import Monitor from './Monitor';
+import RedlinePanel, { undecided, useRedline } from './RedlinePanel';
 import StatusBar from './StatusBar';
 import Timeline from './Timeline';
 import TopBar from './TopBar';
@@ -19,6 +21,7 @@ import s from './App.module.css';
 const LS_TL = 'hxstudio.tlH';
 const LS_SIDE = 'hxstudio.sideW';
 const LS_TAB = 'hxstudio.sideTab';
+type SideTab = 'lyrics' | 'design' | 'redline';
 
 function useSplit(key: string, def: number, min: number, max: () => number, axis: 'x' | 'y', invert: boolean) {
   const [v, setV] = useState(() => Number(localStorage.getItem(key)) || def);
@@ -60,8 +63,13 @@ export default function App() {
   const maxSide = useCallback(() => Math.max(260, Math.min(640, window.innerWidth * 0.45)), []);
   const [tlH, onTl] = useSplit(LS_TL, Math.round(window.innerHeight * 0.42), 120, maxTl, 'y', true);
 
-  const [tab, setTab] = useState<'lyrics' | 'design'>(() => (localStorage.getItem(LS_TAB) === 'design' ? 'design' : 'lyrics'));
-  const pickTab = (t: 'lyrics' | 'design') => { setTab(t); localStorage.setItem(LS_TAB, t); };
+  const [tab, setTab] = useState<SideTab>(() => {
+    const t = localStorage.getItem(LS_TAB);
+    return t === 'design' || (t === 'redline' && !PAGES) ? t : 'lyrics';
+  });
+  const pickTab = (t: SideTab) => { setTab(t); localStorage.setItem(LS_TAB, t); };
+  const redline = useRedline();
+  const open = undecided(redline.data);
   const [sideW, onSide] = useSplit(LS_SIDE, Math.round(Math.min(420, window.innerWidth * 0.26)), 240, maxSide, 'x', true);
 
   // 数据
@@ -97,6 +105,7 @@ export default function App() {
         api.project().then((p) => set({ fontsMissing: p.fonts_missing ?? [], fontsUnparsed: p.fonts_unparsed ?? [] })).catch(() => undefined);
       }
       if (what.includes('design')) window.dispatchEvent(new Event('hx-design'));
+      if (what.includes('redline')) window.dispatchEvent(new Event('hx-redline'));
       if (what.includes('review')) await step('review', async () => set({ reviews: await api.reviews() }));
       if (what.includes('edl')) await step('edl', async () => set({ edl: await api.edl() }));
       if (what.includes('job') || what.includes('placement')) await step('place', onPlacementChanged);
@@ -151,13 +160,18 @@ export default function App() {
           <div className={s.vsplit} onPointerDown={onSide} role="separator" aria-orientation="vertical" />
           <div className={s.side} data-ins={inspector || undefined}>
             <div className={s.sideTop}>
-              <Tabs value={tab} onValueChange={(v) => pickTab(v as 'lyrics' | 'design')} className={s.tabs}>
+              <Tabs value={tab} onValueChange={(v) => pickTab(v as SideTab)} className={s.tabs}>
                 <TabsList variant="line" className="h-6 p-0">
                   <TabsTrigger value="lyrics" className="h-6 px-3 text-[11px]">歌词</TabsTrigger>
                   <TabsTrigger value="design" className="h-6 px-3 text-[11px]" data-testid="tab-design">设计稿</TabsTrigger>
+                  {!PAGES && (
+                    <TabsTrigger value="redline" className="h-6 px-3 text-[11px]" data-testid="tab-redline">
+                      红线{open > 0 && <span className={s.badge} data-testid="redline-badge">{open}</span>}
+                    </TabsTrigger>
+                  )}
                 </TabsList>
               </Tabs>
-              {tab === 'lyrics' ? <LyricsPanel /> : <DesignPanel />}
+              {tab === 'lyrics' ? <LyricsPanel /> : tab === 'design' ? <DesignPanel /> : <RedlinePanel {...redline} />}
             </div>
             {inspector && <Inspector />}
           </div>
