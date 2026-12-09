@@ -840,7 +840,7 @@ def V_glyph(c):
         k = allg.index(g) if g in allg else 0
         w = _win(L, g, k)
         if w and en:
-            hide(g, *w)
+            hide(g, g.t_in, w[1])       # from its first frame: a glyph shown until its staggered build starts flashes (issue #10)
 
     def late():
         for g in span:
