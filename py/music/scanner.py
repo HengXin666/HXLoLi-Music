@@ -21,6 +21,7 @@ from .ass_prescan import prescan_ass_bounds
 from .lyric_box import declared_box, is_kfx, as_fixed
 from .fonts import ensure_ass_fonts, find_fonts_in_dir
 from .lyrics import find_lyric_variants, lyric_label, lyric_desc
+from .remux import seekable_audio
 
 
 def anime_of(audio_path: Path) -> dict | None:
@@ -232,7 +233,7 @@ def scan_music_dir() -> list[dict]:
             "id": get_file_id(audio_path),
             "title": title,
             "artist": artist,
-            "audioUrl": path_to_url(audio_path),
+            "audioUrl": path_to_url(seekable_audio(audio_path, audio_hash)),
             "anime": anime_of(audio_path),
         }
         dir_covers = dir_covers_of(audio_path)
