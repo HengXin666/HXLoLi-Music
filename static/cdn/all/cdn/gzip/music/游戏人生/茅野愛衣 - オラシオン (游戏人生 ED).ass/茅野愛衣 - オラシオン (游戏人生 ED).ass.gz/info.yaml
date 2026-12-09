@@ -1,22 +1,22 @@
 originalName: 茅野愛衣 - オラシオン (游戏人生 ED).ass.gz
-totalSize: 3346299
+totalSize: 3274219
 mimeType: application/gzip
 chunkSize: 1048576
-createdAt: "2026-12-03T15:07:20.688Z"
+createdAt: "2026-12-09T14:57:06.635Z"
 chunks:
   - fileName: 0-茅野愛衣 - オラシオン (游戏人生 ED).ass.gz
     index: 0
     size: 1048576
-    sha256: cf77a426cba1505520aa2388d9c144d89fc7eb8b84d45fc79d94edf1a5ba2b67
+    sha256: fbb7869967476ae36abd8cee7435369da86c944d8c3841afbfa1ce20345171be
   - fileName: 1-茅野愛衣 - オラシオン (游戏人生 ED).ass.gz
     index: 1
     size: 1048576
-    sha256: 73e358a0698c7f31db0ea544a1f099473a762056598681488568d5107670ed5b
+    sha256: 224246248f63c4e64a69ccfb46c0222da01f1441159f5ffa6307b3fa8fc38dc8
   - fileName: 2-茅野愛衣 - オラシオン (游戏人生 ED).ass.gz
     index: 2
     size: 1048576
-    sha256: 1380e0bbbde23520b97005b050f7cf8c4ab5a78f571293798b5d30ddb82785c5
+    sha256: e1a5fdcc660d51c46fb7eafdc2587f7d28664efe9c88403e5c801bc0f8d610ed
   - fileName: 3-茅野愛衣 - オラシオン (游戏人生 ED).ass.gz
     index: 3
-    size: 200571
-    sha256: 1dea018dede3dd210dbce035f4cbecda9ee79eaa62d44009aee1dd451094219e
+    size: 128491
+    sha256: 63835a456bd5d3d3cb89933d01b98b55fd698a78359fe157e59ac6274866bf96

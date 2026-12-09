@@ -1,14 +1,14 @@
 originalName: EGOIST - The Everlasting Guilty Crown (罪恶王冠 OP2).ass.gz
-totalSize: 1423580
+totalSize: 1414216
 mimeType: application/gzip
-chunkSize: 711790
-createdAt: "2026-12-03T15:07:20.816Z"
+chunkSize: 707108
+createdAt: "2026-12-09T14:57:06.676Z"
 chunks:
   - fileName: 0-EGOIST - The Everlasting Guilty Crown (罪恶王冠 OP2).ass.gz
     index: 0
-    size: 711790
-    sha256: 303eac233481d3e25efd362a203b6324de44750dc30d923cf036d3d3379f924a
+    size: 707108
+    sha256: 978fa69a949884c4839846e28c312f0109f49e9488d28965e9851b1dc98bff4b
   - fileName: 1-EGOIST - The Everlasting Guilty Crown (罪恶王冠 OP2).ass.gz
     index: 1
-    size: 711790
-    sha256: c1e10ecc43ed8fa2c0b55b934885869a056d71030fa53789b4033d5026c53863
+    size: 707108
+    sha256: f1b18a065d44d864ed9ac3eb00d93808a56d9de0cc4d5fec24a913d80399b974

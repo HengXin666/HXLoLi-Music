@@ -1,14 +1,14 @@
 originalName: 魔法映像ひろめ隊 - ときめきアン・ドゥ・トロワ♪.ass.gz
-totalSize: 1530217
+totalSize: 1519543
 mimeType: application/gzip
-chunkSize: 765109
-createdAt: "2026-12-03T15:07:20.409Z"
+chunkSize: 759772
+createdAt: "2026-12-09T14:57:06.504Z"
 chunks:
   - fileName: 0-魔法映像ひろめ隊 - ときめきアン・ドゥ・トロワ♪.ass.gz
     index: 0
-    size: 765109
-    sha256: fff41f7bb892e13614cf7c8e62cec21ed3a61c3562fa63b7771d002308e70e19
+    size: 759772
+    sha256: fa60dd2a02c9e8db00ea47ecc833f5eb4cbe76c4d8e4202e30558e91498366bb
   - fileName: 1-魔法映像ひろめ隊 - ときめきアン・ドゥ・トロワ♪.ass.gz
     index: 1
-    size: 765108
-    sha256: 9c2a827c4ce2e5f5c6a312e1ec60a4acf3f2c7428d548a8226ed4da6b2ff0450
+    size: 759771
+    sha256: 0974f4a285261da67c3d3014a4fdbbbc93e8e14671e027fc8e5b4da3c25e1ff7

@@ -1,14 +1,14 @@
 originalName: 大原ゆい子 - オンリー.ass.gz
-totalSize: 1180509
+totalSize: 1161290
 mimeType: application/gzip
-chunkSize: 590255
-createdAt: "2026-12-03T15:07:20.626Z"
+chunkSize: 580645
+createdAt: "2026-12-09T14:57:06.590Z"
 chunks:
   - fileName: 0-大原ゆい子 - オンリー.ass.gz
     index: 0
-    size: 590255
-    sha256: f4cad07493a9a17741963abd975e794fb5015014e256615df59ae20b12da6845
+    size: 580645
+    sha256: 24a59232a8c9274a2535ab5539ea65dcfda569d415401c65e2c79e08435e3669
   - fileName: 1-大原ゆい子 - オンリー.ass.gz
     index: 1
-    size: 590254
-    sha256: 353609e50cdff787d0a9044454d80fb516b58886c7a3d96feac1a7bcf61f3586
+    size: 580645
+    sha256: 86b8886ff95575758ef5b4a93fae876b6fd58f9e9648c99457db045165bc970d
