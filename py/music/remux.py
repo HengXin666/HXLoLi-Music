@@ -86,7 +86,10 @@ def _remux(src: Path, out: Path) -> None:
     cmd += ['-c', 'copy', '-map_metadata', '0', '-f', 'mp4', '-movflags', '+faststart']
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_name(out.name + '.tmp')
-    subprocess.run(cmd + [str(tmp)], check=True, capture_output=True, timeout=300)
+    r = subprocess.run(cmd + [str(tmp)], capture_output=True, text=True, timeout=300)
+    if r.returncode != 0:
+        tmp.unlink(missing_ok=True)
+        raise RuntimeError(r.stderr.strip() or f'ffmpeg 退出码 {r.returncode}')
     tmp.replace(out)
 
 
