@@ -20,8 +20,8 @@ function serveParentStatic(): Plugin {
 
         const decodedUrl = decodeURIComponent(req.url.split('?')[0]);
 
-        // 代理 /static/music/* 到父目录 (支持 Range 请求, 以便音频可拖动)
-        if (decodedUrl.startsWith('/static/music/')) {
+        // 代理 /static/music/* 与流水线产物 /static/cdn/* (VBR 换容器的 m4a, 字体子集) 到父目录 (支持 Range 请求, 以便音频可拖动)
+        if (decodedUrl.startsWith('/static/music/') || decodedUrl.startsWith('/static/cdn/')) {
           const filePath = path.join(parentRoot, decodedUrl);
           if (fs.existsSync(filePath)) {
             const stat = fs.statSync(filePath);

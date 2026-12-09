@@ -22,7 +22,7 @@ from .config import OUTPUT_FILE, PROJECT_ROOT, INFO_DIR
 from .cache import load_cache, save_cache
 from .fonts import ensure_cjk_fallback_font
 from .scanner import scan_music_dir
-from . import font_subset
+from . import font_subset, remux
 
 
 def ass_paths_of(*urls):
@@ -98,6 +98,7 @@ def main():
         for detail_id, vdetail in track.get('_lyricDetails', {}).items():
             subset_detail_fonts(vdetail, [by_detail.get(detail_id)])
     font_subset.cleanup_unused()
+    remux.cleanup_unused()
 
     print()
     print(f"[信息] 共 {len(tracks)} 首歌曲")

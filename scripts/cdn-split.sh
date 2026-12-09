@@ -24,7 +24,10 @@ echo ""
 # 文本文件 (.ass 等) 不切片: cdn-compress.sh 会给它们做 .gz (原大小的 1/10 到 1/5).
 # hx-cdn-forge 的 reqByCDNAuto 先查切片再查预压缩, 有切片就下原文件, 28MB 的 kfx 歌词会比 .gz 慢好几倍.
 TEXT_RE='\.(ass|ssa|srt|lrc|json|xml|txt|csv|html|css|js|svg)$'
-find "$STATIC_DIR" -path "$STATIC_DIR/cdn" -prune -o -type f -size +${THRESHOLD}c -print | grep -v -i -E "$TEXT_RE" | while read -r file; do
+# static/cdn 是产物目录不扫, 但 VBR MP3 换容器的 static/cdn/remux/ (py/music/remux.py) 是播放列表直接引用的音频, 照样切
+REMUX_DIR="$STATIC_DIR/cdn/remux"
+[ -d "$REMUX_DIR" ] || REMUX_DIR=
+find "$STATIC_DIR" $REMUX_DIR -path "$STATIC_DIR/cdn" -prune -o -type f -size +${THRESHOLD}c -print | grep -v -i -E "$TEXT_RE" | while read -r file; do
     SIZE=$(stat -c%s "$file" 2>/dev/null || stat -f%z "$file" 2>/dev/null)
     SIZE_MB=$(echo "scale=2; $SIZE / 1024 / 1024" | bc)
     echo "📦 发现大文件: $file (${SIZE_MB}MB)"
