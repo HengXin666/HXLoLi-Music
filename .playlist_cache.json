@@ -5889,7 +5889,7 @@
     }
   },
   "metadata:ヨスガノソラ/eufonius - 比翼の羽根 (OP).mp3": {
-    "hash": "e19e8362d73447fff82ad09ec9fc0714",
+    "hash": "7eca8d074f89699f20d62c2bd1406610",
     "data": {
       "title": "eufonius - 比翼の羽根 (OP)",
       "artist": "Unknown",
@@ -40605,7 +40605,7 @@
     }
   },
   "metadata:漆黑子弹/やなぎなぎ - トコハナ (常花).mp3": {
-    "hash": "36f3e49c4820fe9fc8ce921e269989b5",
+    "hash": "93408f989ce79c1699bda9781d942245",
     "data": {
       "title": "トコハナ (常花)",
       "artist": "やなぎなぎ",
@@ -44101,7 +44101,7 @@
     }
   },
   "metadata:罪恶王冠/EGOIST - The Everlasting Guilty Crown (罪恶王冠 OP2).mp3": {
-    "hash": "a6e899728852da624f638436ae8152d0",
+    "hash": "f4f24adcdc9792548d2982525408c6d0",
     "data": {
       "title": "EGOIST - The Everlasting Guilty Crown (罪恶王冠 OP2)",
       "artist": "Unknown",
@@ -75825,7 +75825,7 @@
     }
   },
   "metadata:东方/華鳥風月 (花鸟风月) - 幽閉サテライト.mp3": {
-    "hash": "e57a0fd9f540128da4729075f224aab8",
+    "hash": "c3f41009b964a95cdb939eaaf34e4998",
     "data": {
       "title": "華鳥風月 (花鸟风月)",
       "artist": "幽閉サテライト",
@@ -80555,7 +80555,7 @@
     }
   },
   "metadata:游戏人生/茅野愛衣 - オラシオン (游戏人生 ED).mp3": {
-    "hash": "ac23cc6c97f41fe3cb91613595f5c1af",
+    "hash": "a30f822c55805c8fc8075a7b2565d5ed",
     "data": {
       "title": "オラシオン",
       "artist": "茅野愛衣",
@@ -84268,6 +84268,108 @@
           ]
         ]
       }
+    }
+  },
+  "remux:static/music/Charlotte/Lia - Bravely You.mp3": {
+    "hash": "4ef9141229b2f4d3143b7fcb56a61c22",
+    "data": {
+      "vbr": false
+    }
+  },
+  "remux:static/music/ヨスガノソラ/Team.ねこかん[猫] - ツナグキズナ (相连的羁绊).mp3": {
+    "hash": "4b2ee56ef5bf5ff72c5ef71543281e39",
+    "data": {
+      "vbr": false
+    }
+  },
+  "remux:static/music/ヨスガノソラ/eufonius - 比翼の羽根 (OP).mp3": {
+    "hash": "7eca8d074f89699f20d62c2bd1406610",
+    "data": {
+      "vbr": true
+    }
+  },
+  "remux:static/music/东方/果てなき風の軌跡さえ_双版混合.mp3": {
+    "hash": "b5e3cd8cd40020a88696ae0f46fa77ef",
+    "data": {
+      "vbr": false
+    }
+  },
+  "remux:static/music/东方/華鳥風月 (花鸟风月) - 幽閉サテライト.mp3": {
+    "hash": "c3f41009b964a95cdb939eaaf34e4998",
+    "data": {
+      "vbr": true
+    }
+  },
+  "remux:static/music/乱世千金倪亚/魔法映像ひろめ隊 - ときめきアン・ドゥ・トロワ♪.mp3": {
+    "hash": "5e91a9dcf7976d2cf5df8c9a4dbeb94b",
+    "data": {
+      "vbr": false
+    }
+  },
+  "remux:static/music/可塑性的记忆/朝焼けのスターマイン (朝霞星火) - 今井麻美.mp3": {
+    "hash": "688b0e1f8588378bc92e1065ad469f1b",
+    "data": {
+      "vbr": false
+    }
+  },
+  "remux:static/music/命运石之门/いとうかなこ - ファティマ .mp3": {
+    "hash": "3cf018fbb1e8e8f8ab17c4c407d20da2",
+    "data": {
+      "vbr": false
+    }
+  },
+  "remux:static/music/天使の3P/INNOCENT BLUE - 古賀葵、大野柚布子、遠藤ゆりか.mp3": {
+    "hash": "043a8d51010256820afad732ea622eb5",
+    "data": {
+      "vbr": false
+    }
+  },
+  "remux:static/music/天使の3P/モノクローム果樹園 (黑白果树园) - 大野柚布子、遠藤ゆりか.mp3": {
+    "hash": "6035fd2d0165fc144b2496e21b3bfc26",
+    "data": {
+      "vbr": false
+    }
+  },
+  "remux:static/music/天使の3P/大切がきこえる (重要的倾听) - 古賀葵、大野柚布子、遠藤ゆりか.mp3": {
+    "hash": "aea50e679071daacdf01876a000219f6",
+    "data": {
+      "vbr": false
+    }
+  },
+  "remux:static/music/天使の3P/羽ばたきのバースデイ (振翅的新生) - 大野柚布子、遠藤ゆりか、古賀葵.mp3": {
+    "hash": "0ebb43fff86ad867ba5d5443266e1884",
+    "data": {
+      "vbr": false
+    }
+  },
+  "remux:static/music/无职转生/大原ゆい子 - オンリー.mp3": {
+    "hash": "a4cf378f1ef4ff20ab98e7367e8650a5",
+    "data": {
+      "vbr": false
+    }
+  },
+  "remux:static/music/游戏人生/茅野愛衣 - オラシオン (游戏人生 ED).mp3": {
+    "hash": "a30f822c55805c8fc8075a7b2565d5ed",
+    "data": {
+      "vbr": true
+    }
+  },
+  "remux:static/music/漆黑子弹/やなぎなぎ - トコハナ (常花).mp3": {
+    "hash": "93408f989ce79c1699bda9781d942245",
+    "data": {
+      "vbr": true
+    }
+  },
+  "remux:static/music/点兔/ときめきポポロン♪ (心动泡芙♪) - チマメ隊.mp3": {
+    "hash": "200570183fcfba1d99a8f14bd2b032ff",
+    "data": {
+      "vbr": false
+    }
+  },
+  "remux:static/music/罪恶王冠/EGOIST - The Everlasting Guilty Crown (罪恶王冠 OP2).mp3": {
+    "hash": "f4f24adcdc9792548d2982525408c6d0",
+    "data": {
+      "vbr": true
     }
   }
 }

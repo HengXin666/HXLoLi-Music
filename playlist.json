@@ -74,7 +74,7 @@
         "id": "fe7c6cdb20de",
         "title": "比翼の羽根 (OP)",
         "artist": "eufonius",
-        "audioUrl": "/static/music/ヨスガノソラ/eufonius - 比翼の羽根 (OP).mp3",
+        "audioUrl": "/static/cdn/remux/static/music/ヨスガノソラ/eufonius - 比翼の羽根 (OP).mp3.m4a",
         "anime": {
             "title": "ヨスガノソラ"
         },
@@ -106,7 +106,7 @@
         "id": "5316fd6cd47c",
         "title": "華鳥風月 (花鸟风月)",
         "artist": "幽閉サテライト",
-        "audioUrl": "/static/music/东方/華鳥風月 (花鸟风月) - 幽閉サテライト.mp3",
+        "audioUrl": "/static/cdn/remux/static/music/东方/華鳥風月 (花鸟风月) - 幽閉サテライト.mp3.m4a",
         "anime": {
             "title": "东方"
         },
@@ -266,7 +266,7 @@
         "id": "8e447c0d1f60",
         "title": "オラシオン",
         "artist": "茅野愛衣",
-        "audioUrl": "/static/music/游戏人生/茅野愛衣 - オラシオン (游戏人生 ED).mp3",
+        "audioUrl": "/static/cdn/remux/static/music/游戏人生/茅野愛衣 - オラシオン (游戏人生 ED).mp3.m4a",
         "anime": {
             "title": "游戏人生"
         },
@@ -282,7 +282,7 @@
         "id": "216f6d500c45",
         "title": "トコハナ (常花)",
         "artist": "やなぎなぎ",
-        "audioUrl": "/static/music/漆黑子弹/やなぎなぎ - トコハナ (常花).mp3",
+        "audioUrl": "/static/cdn/remux/static/music/漆黑子弹/やなぎなぎ - トコハナ (常花).mp3.m4a",
         "anime": {
             "title": "漆黑子弹"
         },
@@ -313,7 +313,7 @@
         "id": "26b41a863d99",
         "title": "The Everlasting Guilty Crown (罪恶王冠 OP2)",
         "artist": "EGOIST",
-        "audioUrl": "/static/music/罪恶王冠/EGOIST - The Everlasting Guilty Crown (罪恶王冠 OP2).mp3",
+        "audioUrl": "/static/cdn/remux/static/music/罪恶王冠/EGOIST - The Everlasting Guilty Crown (罪恶王冠 OP2).mp3.m4a",
         "anime": {
             "title": "罪恶王冠"
         },
