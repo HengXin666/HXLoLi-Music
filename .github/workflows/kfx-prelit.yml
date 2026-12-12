@@ -1,6 +1,6 @@
 name: kfx-prelit
 
-# 已发布歌词的唱前发亮门禁 (issue #14, #17): 每个改到歌词 ASS 或 kfx 生成器的 PR 都对 static/music 下全部曲目跑 K8 + K9 + K11
+# 已发布歌词的唱前发亮与重播出现门禁 (issue #14, #17, #15): 每个改到歌词 ASS 或 kfx 生成器的 PR 都对 static/music 下全部曲目跑 K8 + K9 + K10 + K11
 
 on:
   pull_request:
@@ -33,3 +33,8 @@ jobs:
       - name: K11 唱前不带唱后光晕 (全部已发布曲目)
         if: ${{ !cancelled() }}
         run: python3 .agents/skills/hx-anime-karaoke-ass/scripts/kfx/kfx_halo.py static/music
+      - name: K10 已显示的字不再消失重来 (全部已发布曲目)
+        if: ${{ !cancelled() }}
+        env:
+          KFX_JOBS: 4
+        run: python3 .agents/skills/hx-anime-karaoke-ass/scripts/kfx/kfx_reenter.py static/music

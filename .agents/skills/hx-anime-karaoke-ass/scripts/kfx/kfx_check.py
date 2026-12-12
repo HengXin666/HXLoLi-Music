@@ -21,8 +21,9 @@ K7 image : \\1img (HXLoLi libass only; 2026-11-29 華鳥風月 v6, painted set p
 K8 parked: (issue #10, #14) no lyric wipe clip parked beside its glyph for more than 0.08 s: a sung layer at fill 0 lights
            a strip beside a glyph nobody sings yet. Read back from the clip geometry, moving clips included (kfx_prelit).
 K9 lit   : (band run) the K8 events rendered alone on black; no pixel above grey 8 on an unsung glyph (kfx_prelit).
-K10 again: (band run, issue #15) each lyric glyph rendered alone; once fully on screen it must not leave and be built again
-           before its line goes (a sung action that hides the glyph and rebuilds it replays the entrance) (kfx_reenter).
+K10 again: (band run, issue #15) each lyric glyph rendered alone; once on screen it must not leave (nothing of it drawn) and
+           be drawn again before its line goes (a sung action that hides the glyph and rebuilds it replays the entrance);
+           kfx_reenter ALLOW names the designed ones (kfx_reenter).
 K11 halo: (band run, issue #17) each lyric glyph rendered alone; before it is sung its halo must not already be the
            halo it has once sung (half the judged glyphs of a line, two or more, fail the line) (kfx_halo).
 K5 colour: no lyric fill (\\1c of a ly:* event) within 16 (RGB distance) of a colour on the blacklist BANNED below.
