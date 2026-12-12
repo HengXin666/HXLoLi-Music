@@ -1,14 +1,14 @@
 originalName: やなぎなぎ - トコハナ (常花).ass.gz
-totalSize: 235156
+totalSize: 244299
 mimeType: application/gzip
-chunkSize: 117578
-createdAt: "2026-12-03T15:07:20.715Z"
+chunkSize: 122150
+createdAt: "2026-12-12T17:18:20.352Z"
 chunks:
   - fileName: 0-やなぎなぎ - トコハナ (常花).ass.gz
     index: 0
-    size: 117578
-    sha256: 87ed3900eeed2eb068715c2d5eb85b0cf63f7a96dd617f2e95d0f9b3454ed0ae
+    size: 122150
+    sha256: f9d8f011eed7a604b7ff1ba2090859de0cd228c5d08a7e87256e2ecc66a82f06
   - fileName: 1-やなぎなぎ - トコハナ (常花).ass.gz
     index: 1
-    size: 117578
-    sha256: cf6573391ed35f683985cf11de8286442ddc263a5b1d86ff982b3f1851483768
+    size: 122149
+    sha256: 08f11717c2dba5cb514d1e2370614617216541328c3ada649d59d02f6eef435d

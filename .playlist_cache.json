@@ -33420,7 +33420,7 @@
     }
   },
   "ass_fonts:ヨスガノソラ/eufonius - 比翼の羽根 (OP).ass": {
-    "hash": "92b2b32a91722d03e6f055d0ed3bc7a2",
+    "hash": "356fa60553a54483f84a547f8d44d190",
     "data": {
       "fonts": [
         "Cormorant Garamond Light",
@@ -33430,7 +33430,7 @@
     }
   },
   "ass_images:ヨスガノソラ/eufonius - 比翼の羽根 (OP).ass": {
-    "hash": "92b2b32a91722d03e6f055d0ed3bc7a2",
+    "hash": "356fa60553a54483f84a547f8d44d190",
     "data": {
       "images": []
     }
@@ -40619,7 +40619,7 @@
     }
   },
   "ass_fonts:漆黑子弹/やなぎなぎ - トコハナ (常花).ass": {
-    "hash": "3a79aa1c2bc329728bb308d61416c91f",
+    "hash": "84b5f7592b5c37644fb117dbec993fb5",
     "data": {
       "fonts": [
         "Cormorant Garamond Light",
@@ -40629,7 +40629,7 @@
     }
   },
   "ass_images:漆黑子弹/やなぎなぎ - トコハナ (常花).ass": {
-    "hash": "3a79aa1c2bc329728bb308d61416c91f",
+    "hash": "84b5f7592b5c37644fb117dbec993fb5",
     "data": {
       "images": []
     }
@@ -52907,7 +52907,7 @@
     }
   },
   "ass_fonts:ちぃむdmp☆/ちぃむdmp☆ - ろりこんでよかった~.assfx.ass": {
-    "hash": "09a7e15f77a45a9ae120f9015ed11f89",
+    "hash": "d8077ff38e6dd16bfa2599cfab31d775",
     "data": {
       "fonts": [
         "Lolita"
@@ -52915,7 +52915,7 @@
     }
   },
   "ass_images:ちぃむdmp☆/ちぃむdmp☆ - ろりこんでよかった~.assfx.ass": {
-    "hash": "09a7e15f77a45a9ae120f9015ed11f89",
+    "hash": "d8077ff38e6dd16bfa2599cfab31d775",
     "data": {
       "images": []
     }
@@ -71291,7 +71291,7 @@
     }
   },
   "ass_fonts:罪恶王冠/EGOIST - The Everlasting Guilty Crown (罪恶王冠 OP2).assfx.ass": {
-    "hash": "ac617a1e700856f47ee99527c139f311",
+    "hash": "5404990bd31a8932ba1da5d11291612b",
     "data": {
       "fonts": [
         "Cormorant Garamond Light",
@@ -71300,7 +71300,7 @@
     }
   },
   "ass_images:罪恶王冠/EGOIST - The Everlasting Guilty Crown (罪恶王冠 OP2).assfx.ass": {
-    "hash": "ac617a1e700856f47ee99527c139f311",
+    "hash": "5404990bd31a8932ba1da5d11291612b",
     "data": {
       "images": []
     }
@@ -80576,7 +80576,7 @@
     }
   },
   "ass_fonts:游戏人生/茅野愛衣 - オラシオン (游戏人生 ED).ass": {
-    "hash": "1a953faa5623fa61ea68c8ba0c2a5670",
+    "hash": "2a40ff9de26ae1e4827d2c7ff85aefb3",
     "data": {
       "fonts": [
         "Cormorant Garamond Light",
@@ -80586,7 +80586,7 @@
     }
   },
   "ass_images:游戏人生/茅野愛衣 - オラシオン (游戏人生 ED).ass": {
-    "hash": "1a953faa5623fa61ea68c8ba0c2a5670",
+    "hash": "2a40ff9de26ae1e4827d2c7ff85aefb3",
     "data": {
       "images": [
         "oracion-art/ngnl_card_back_0.png",
@@ -80607,7 +80607,7 @@
     }
   },
   "ass_bounds_v3:游戏人生/茅野愛衣 - オラシオン (游戏人生 ED).ass": {
-    "hash": "1a953faa5623fa61ea68c8ba0c2a5670:277.89",
+    "hash": "2a40ff9de26ae1e4827d2c7ff85aefb3:277.89",
     "data": {
       "result": {
         "bounds": {
@@ -81535,6 +81535,19 @@
           },
           {
             "t": 102.0,
+            "topYMin": 0,
+            "topYMax": 0,
+            "btmYMin": 829,
+            "btmYMax": 1002,
+            "left": 254,
+            "right": 1665,
+            "leftT": 0,
+            "rightT": 0,
+            "leftB": 254,
+            "rightB": 1665
+          },
+          {
+            "t": 103.0,
             "topYMin": 0,
             "topYMax": 0,
             "btmYMin": 827,
