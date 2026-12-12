@@ -80576,7 +80576,7 @@
     }
   },
   "ass_fonts:游戏人生/茅野愛衣 - オラシオン (游戏人生 ED).ass": {
-    "hash": "6b021d3fd72b488baa57f71377eab396",
+    "hash": "1a953faa5623fa61ea68c8ba0c2a5670",
     "data": {
       "fonts": [
         "Cormorant Garamond Light",
@@ -80586,7 +80586,7 @@
     }
   },
   "ass_images:游戏人生/茅野愛衣 - オラシオン (游戏人生 ED).ass": {
-    "hash": "6b021d3fd72b488baa57f71377eab396",
+    "hash": "1a953faa5623fa61ea68c8ba0c2a5670",
     "data": {
       "images": [
         "oracion-art/ngnl_card_back_0.png",
@@ -80607,7 +80607,7 @@
     }
   },
   "ass_bounds_v3:游戏人生/茅野愛衣 - オラシオン (游戏人生 ED).ass": {
-    "hash": "6b021d3fd72b488baa57f71377eab396:277.89",
+    "hash": "1a953faa5623fa61ea68c8ba0c2a5670:277.89",
     "data": {
       "result": {
         "bounds": {
@@ -82125,11 +82125,11 @@
             "btmYMin": 782,
             "btmYMax": 1009,
             "left": 281,
-            "right": 1629,
+            "right": 1630,
             "leftT": 0,
             "rightT": 0,
             "leftB": 281,
-            "rightB": 1629
+            "rightB": 1630
           },
           {
             "t": 169.5,
@@ -82138,11 +82138,11 @@
             "btmYMin": 782,
             "btmYMax": 1008,
             "left": 302,
-            "right": 1606,
+            "right": 1609,
             "leftT": 0,
             "rightT": 0,
             "leftB": 302,
-            "rightB": 1606
+            "rightB": 1609
           },
           {
             "t": 170.0,
@@ -82151,11 +82151,11 @@
             "btmYMin": 782,
             "btmYMax": 1007,
             "left": 343,
-            "right": 1571,
+            "right": 1574,
             "leftT": 0,
             "rightT": 0,
             "leftB": 343,
-            "rightB": 1571
+            "rightB": 1574
           },
           {
             "t": 170.5,
@@ -82164,11 +82164,11 @@
             "btmYMin": 782,
             "btmYMax": 1006,
             "left": 378,
-            "right": 1542,
+            "right": 1544,
             "leftT": 0,
             "rightT": 0,
             "leftB": 378,
-            "rightB": 1542
+            "rightB": 1544
           },
           {
             "t": 171.0,
@@ -82177,11 +82177,11 @@
             "btmYMin": 782,
             "btmYMax": 1006,
             "left": 407,
-            "right": 1517,
+            "right": 1519,
             "leftT": 0,
             "rightT": 0,
             "leftB": 407,
-            "rightB": 1517
+            "rightB": 1519
           },
           {
             "t": 171.5,
@@ -82190,11 +82190,11 @@
             "btmYMin": 782,
             "btmYMax": 1006,
             "left": 432,
-            "right": 1495,
+            "right": 1497,
             "leftT": 0,
             "rightT": 0,
             "leftB": 432,
-            "rightB": 1495
+            "rightB": 1497
           },
           {
             "t": 172.0,
@@ -82203,11 +82203,11 @@
             "btmYMin": 782,
             "btmYMax": 1006,
             "left": 454,
-            "right": 1477,
+            "right": 1479,
             "leftT": 0,
             "rightT": 0,
             "leftB": 454,
-            "rightB": 1477
+            "rightB": 1479
           },
           {
             "t": 172.5,
@@ -82216,11 +82216,11 @@
             "btmYMin": 782,
             "btmYMax": 1006,
             "left": 472,
-            "right": 1461,
+            "right": 1463,
             "leftT": 0,
             "rightT": 0,
             "leftB": 472,
-            "rightB": 1461
+            "rightB": 1463
           },
           {
             "t": 173.0,
@@ -82229,11 +82229,11 @@
             "btmYMin": 782,
             "btmYMax": 1006,
             "left": 488,
-            "right": 1448,
+            "right": 1449,
             "leftT": 0,
             "rightT": 0,
             "leftB": 488,
-            "rightB": 1448
+            "rightB": 1449
           },
           {
             "t": 173.5,
