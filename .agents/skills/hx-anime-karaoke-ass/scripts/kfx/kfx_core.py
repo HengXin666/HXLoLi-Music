@@ -39,6 +39,7 @@ BLACK = (0, 0, 0)
 
 # ---------------------------------------------------------------- contributions
 
+SQUASH = -0.97     # deepest sx / sy delta: a glyph squashed by several actions at once stays a thin line
 KEYS = ('dx', 'dy', 'sx', 'sy', 'am', 'bl', 'rz')   # rz: degrees, positive = clockwise on screen   # sx/sy/am are deltas (0 = unchanged), am=-1 -> invisible
 
 
@@ -99,6 +100,7 @@ def total(tracks, t):
     for tr in tracks:
         for n, x in tr.at(t).items():
             v[n] += x
+    v['sx'], v['sy'] = max(v['sx'], SQUASH), max(v['sy'], SQUASH)    # stacked squashes never flip the glyph
     return v
 
 

@@ -13,7 +13,7 @@ Every effect here is drawn on the glyph itself (its own ink, its own place): not
                 second) from its note until the line leaves.
     双色         two hearts: a blue and a pink edge of the glyph, 5 px to either side, slide into it on its note
                 (0.6 s) and leave one violet edge.
-    倒带         rewind: on each note the glyph is cut into 9 strips that judder sideways (a tape rewinding,
+    倒带         rewind: on each note 9 strips of the glyph's ink judder sideways over it (a tape rewinding,
                 12 steps a second, at most 10 px) for 0.6 s and stop where they were - it cannot go back.
     红晕         a blush: a pink veil rises on the glyph and fades, twice (·一: once, and it does not come back).
     满溢[·<色>]  brimming: from the span's first note the glyphs fill from the bottom like a glass (level
@@ -178,7 +178,6 @@ def V_rewind(c):
             if not polys:
                 continue
             te = g.a + 0.05
-            add(g, (te - 0.01, {}), (te, dict(am=-1)), (te + 0.6, dict(am=-1)), (te + 0.61, {}))
             top, h = g.y - g.size * 0.62, g.size * 1.24
             for s in range(9):
                 y0, y1 = top + h * s / 9, top + h * (s + 1) / 9
