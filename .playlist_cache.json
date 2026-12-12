@@ -5911,7 +5911,7 @@
     }
   },
   "ass_fonts:东方/果てなき風の軌跡さえ_双版混合.ass": {
-    "hash": "9e534c9d18c971aa3a762691026ebbd4",
+    "hash": "784375cbfc8f5b394ea9c8a69a670402",
     "data": {
       "fonts": [
         "Cormorant Garamond Light",
@@ -5921,13 +5921,13 @@
     }
   },
   "ass_images:东方/果てなき風の軌跡さえ_双版混合.ass": {
-    "hash": "9e534c9d18c971aa3a762691026ebbd4",
+    "hash": "784375cbfc8f5b394ea9c8a69a670402",
     "data": {
       "images": []
     }
   },
   "ass_bounds_v3:东方/果てなき風の軌跡さえ_双版混合.ass": {
-    "hash": "9e534c9d18c971aa3a762691026ebbd4:267.39",
+    "hash": "784375cbfc8f5b394ea9c8a69a670402:267.39",
     "data": {
       "result": {
         "bounds": {
@@ -59140,7 +59140,7 @@
     }
   },
   "ass_fonts:乱世千金倪亚/魔法映像ひろめ隊 - ときめきアン・ドゥ・トロワ♪.ass": {
-    "hash": "652737f3a1d383e5453cf5a255157377",
+    "hash": "b1205a104e53dc2be11fbdecccf14ac0",
     "data": {
       "fonts": [
         "Cormorant Garamond Light",
@@ -59150,13 +59150,13 @@
     }
   },
   "ass_images:乱世千金倪亚/魔法映像ひろめ隊 - ときめきアン・ドゥ・トロワ♪.ass": {
-    "hash": "652737f3a1d383e5453cf5a255157377",
+    "hash": "b1205a104e53dc2be11fbdecccf14ac0",
     "data": {
       "images": []
     }
   },
   "ass_bounds_v3:乱世千金倪亚/魔法映像ひろめ隊 - ときめきアン・ドゥ・トロワ♪.ass": {
-    "hash": "652737f3a1d383e5453cf5a255157377:184.74",
+    "hash": "b1205a104e53dc2be11fbdecccf14ac0:184.74",
     "data": {
       "result": {
         "bounds": {
@@ -62011,7 +62011,7 @@
     }
   },
   "ass_fonts:可塑性的记忆/朝焼けのスターマイン (朝霞星火) - 今井麻美.ass": {
-    "hash": "8fefffe108ebce7f2746050ff77e48ed",
+    "hash": "5134219263a31c1e150cc71ab692ec1a",
     "data": {
       "fonts": [
         "Cormorant Garamond Light",
@@ -62021,13 +62021,13 @@
     }
   },
   "ass_images:可塑性的记忆/朝焼けのスターマイン (朝霞星火) - 今井麻美.ass": {
-    "hash": "8fefffe108ebce7f2746050ff77e48ed",
+    "hash": "5134219263a31c1e150cc71ab692ec1a",
     "data": {
       "images": []
     }
   },
   "ass_bounds_v3:可塑性的记忆/朝焼けのスターマイン (朝霞星火) - 今井麻美.ass": {
-    "hash": "8fefffe108ebce7f2746050ff77e48ed:274.91",
+    "hash": "5134219263a31c1e150cc71ab692ec1a:274.91",
     "data": {
       "result": {
         "bounds": {

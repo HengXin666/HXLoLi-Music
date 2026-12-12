@@ -1,8 +1,8 @@
 originalName: 果てなき風の軌跡さえ_双版混合.ass.gz
-totalSize: 5283587
+totalSize: 5283896
 mimeType: application/gzip
 chunkSize: 1048576
-createdAt: "2026-12-12T16:14:43.318Z"
+createdAt: "2026-12-12T18:21:16.311Z"
 chunks:
   - fileName: 0-果てなき風の軌跡さえ_双版混合.ass.gz
     index: 0
@@ -15,16 +15,16 @@ chunks:
   - fileName: 2-果てなき風の軌跡さえ_双版混合.ass.gz
     index: 2
     size: 1048576
-    sha256: bd7b4eac7899dd8deff6d391d0da2217fda3ff5b5caaa63085145ff64e08bfa9
+    sha256: 27779df3d6504c4863ce68cb39533a11c8528e7ad8940df92b464386c81ab939
   - fileName: 3-果てなき風の軌跡さえ_双版混合.ass.gz
     index: 3
     size: 1048576
-    sha256: bb02e3290fce9b737cbb84cc936a9efb9a89762992e96baeb59b448ca5d90893
+    sha256: 813899ac6622e20e2280eaeab22569cea0a83144eb7786964b56657015fb0a31
   - fileName: 4-果てなき風の軌跡さえ_双版混合.ass.gz
     index: 4
     size: 1048576
-    sha256: c2f7c49157ce453829841df6ba2b00748eb9e0f17fd46b57b4b3874447c1040c
+    sha256: 52fb1e7c84d994e0652b6e627b4c492d46a9204407ff21f50cefae285e8693f3
   - fileName: 5-果てなき風の軌跡さえ_双版混合.ass.gz
     index: 5
-    size: 40707
-    sha256: 90b5e4e490ff79279d880b271420e94b09df5fa11c8a36a0135edefe7da79aaf
+    size: 41016
+    sha256: ce6e1936a4ef844b35bb4393c7de3ed000ed4238d67dabe0feef118232838c34
