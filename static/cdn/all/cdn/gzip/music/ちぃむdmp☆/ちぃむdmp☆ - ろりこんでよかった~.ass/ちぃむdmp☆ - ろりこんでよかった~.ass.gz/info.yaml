@@ -1,14 +1,14 @@
 originalName: ちぃむdmp☆ - ろりこんでよかった~.ass.gz
-totalSize: 712740
+totalSize: 712255
 mimeType: application/gzip
-chunkSize: 356370
-createdAt: "2026-12-09T14:57:06.396Z"
+chunkSize: 356128
+createdAt: "2026-12-12T16:14:43.245Z"
 chunks:
   - fileName: 0-ちぃむdmp☆ - ろりこんでよかった~.ass.gz
     index: 0
-    size: 356370
-    sha256: cec1b0106e4d22977c0c9051aaafd36c7de432ff96c35b0830ee12773ac39438
+    size: 356128
+    sha256: 2407b68244ee04b430000b93010d660d592a698ee16fb3041aae069ae1ddf4de
   - fileName: 1-ちぃむdmp☆ - ろりこんでよかった~.ass.gz
     index: 1
-    size: 356370
-    sha256: 6719d6508d602f0ab089ac748f62213225363db5dfb44333ea753e9506fa1651
+    size: 356127
+    sha256: f35f100c602bd496dd6c97534242cade4a34da74ce68e16b4fc76fa74b862214
