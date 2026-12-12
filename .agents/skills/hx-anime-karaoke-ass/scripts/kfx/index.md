@@ -27,6 +27,7 @@
 - `kfx_mvlink.py`: kfx mvlink: the lyrics answer the picture under them (mv_shots.json from kfx_mv.py) without drawing it again
 - `kfx_mvparticles.py`: kfx mvparticles: read the MV's own bullets, lasers, fireflies and sparkles frame by frame, so a line can carry
 - `kfx_pitch.py`: kfx pitch: the sung pitch of every mora, for verbs that draw the melody (晶棱). (song-agnostic)
+- `kfx_prelit.py`: kfx prelit: no lyric glyph lights up before it is sung, nor keeps a pale strip after (issue #10, #14)
 - `kfx_residue.py`: kfx_residue.py (坑 45). python3 kfx_residue.py <out.kfx.ass> [--manifest m.json] [--json f] [--px 40] [--fonts
 - `kfx_scroll.py`: kfx scroll: 离场时机 换句滚动 (坑 47). REJECTED by the user 2026-11-26 ("换句滚动 is bad": two rows at each hand-over
 - `kfx_shatter.py`: kfx shatter: every line change breaks the old line into shards cut out of its own glyphs, differently every ti
