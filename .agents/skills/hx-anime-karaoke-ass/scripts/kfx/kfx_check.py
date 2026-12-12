@@ -23,12 +23,15 @@ K8 parked: (issue #10, #14) no lyric wipe clip parked beside its glyph for more 
 K9 lit   : (band run) the K8 events rendered alone on black; no pixel above grey 8 on an unsung glyph (kfx_prelit).
 K10 again: (band run, issue #15) each lyric glyph rendered alone; once fully on screen it must not leave and be built again
            before its line goes (a sung action that hides the glyph and rebuilds it replays the entrance) (kfx_reenter).
+K11 halo: (band run, issue #17) each lyric glyph rendered alone; before it is sung its halo must not already be the
+           halo it has once sung (half the judged glyphs of a line, two or more, fail the line) (kfx_halo).
 K5 colour: no lyric fill (\\1c of a ly:* event) within 16 (RGB distance) of a colour on the blacklist BANNED below.
 """
 import argparse, math, os, re, subprocess, sys, tempfile
 import numpy as np
 from kfx_prelit import k8, k9
 from kfx_reenter import k10
+from kfx_halo import k11
 
 W, H = 1920, 1080
 GROW_X, GROW_Y = 96, 54
@@ -244,7 +247,7 @@ def main():
     if a.only != 'band':
         bad += k1(evs) + k3(evs) + k5(evs) + k7(evs, a.ass) + k8(a.ass)
     if a.only != 'tags':
-        bad += k2(a.ass, a.fonts, a.fps) + k9(a.ass, a.fonts)[0] + k10(a.ass, a.fonts)
+        bad += k2(a.ass, a.fonts, a.fps) + k9(a.ass, a.fonts)[0] + k10(a.ass, a.fonts) + k11(a.ass, a.fonts)
         if a.flash and BOX:
             bad += k6(a.ass, a.fonts, BOX)
     for b in bad[:60]:

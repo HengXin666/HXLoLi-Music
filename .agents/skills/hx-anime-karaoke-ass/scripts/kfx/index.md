@@ -15,6 +15,7 @@
 - `kfx_formkit.py`: kfx formkit: shapes and timing helpers shared by the 物象字 verbs (kfx_verbs_light / _sea / _life / _gene). (son
 - `kfx_glyph.py`: kfx glyph: cut pieces and per-glyph rendering (all layers through one timeline)
 - `kfx_glyphart.py`: kfx glyphart: a glyph as drawable parts (strokes / components), read from the font file. (song-agnostic)
+- `kfx_halo.py`: kfx halo (K11): an unsung lyric glyph must not already wear its sung glow (issue #17)
 - `kfx_hit.py`: kfx hit: glyph-scale building blocks shared by verbs (cuts, impulses, blades, sparks)
 - `kfx_ice_base.py`: kfx ice base: what the 冰晶 verbs share (kfx_verbs_ice 霜华, kfx_verbs_ice_ridge 晶棱, kfx_verbs_ice_glass 晶化) and t
 - `kfx_ink.py`: Ink boxes of what libass draws, measured from the font files (not guessed from the font size)

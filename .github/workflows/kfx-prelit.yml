@@ -1,6 +1,6 @@
 name: kfx-prelit
 
-# 已发布歌词的唱前发亮门禁 (issue #14): 每个改到歌词 ASS 或 kfx 生成器的 PR 都对 static/music 下全部曲目跑 K8 + K9
+# 已发布歌词的唱前发亮门禁 (issue #14, #17): 每个改到歌词 ASS 或 kfx 生成器的 PR 都对 static/music 下全部曲目跑 K8 + K9 + K11
 
 on:
   pull_request:
@@ -20,7 +20,7 @@ permissions:
 jobs:
   prelit:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: 安装 ffmpeg 与 numpy
@@ -30,3 +30,6 @@ jobs:
           python3 -m pip install --quiet numpy
       - name: K8 + K9 (全部已发布曲目)
         run: python3 .agents/skills/hx-anime-karaoke-ass/scripts/kfx/kfx_prelit.py static/music
+      - name: K11 唱前不带唱后光晕 (全部已发布曲目)
+        if: ${{ !cancelled() }}
+        run: python3 .agents/skills/hx-anime-karaoke-ass/scripts/kfx/kfx_halo.py static/music
