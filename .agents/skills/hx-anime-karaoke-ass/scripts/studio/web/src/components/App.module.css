@@ -44,3 +44,4 @@
 .sideTop { display: grid; grid-template-rows: 24px minmax(0, 1fr); min-height: 0; overflow: hidden; }
 .sideTop > * { min-height: 0; min-width: 0; overflow: hidden; }
 .tabs { display: flex; padding: 0 8px; background: var(--bg-0); border-bottom: 1px solid var(--line); }
+.badge { margin-left: 4px; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 8px; background: var(--bad); color: #fff; font-size: 10px; line-height: 15px; text-align: center; }

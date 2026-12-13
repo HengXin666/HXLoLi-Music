@@ -191,6 +191,30 @@ export function watch(onChange: (what: string[]) => void, onConn?: (up: boolean)
   return () => { stop = true; ws?.close(); };
 }
 
+/**
+ * 红线: kfx_check K5 的颜色黑名单, 这首的命中, 用户对每条的决定 (服务端 server/redline.py, 门禁读同一份 kfx/kfx_redline.json)
+ * Agent Notes: .agents/notes/implemented/feature/2026-12-09-studio-redline-panel.md
+ */
+export interface Banned { hex: string; rgb: [number, number, number]; name: string; why: string; date: string | null; time: string | null; quote: string | null }
+export type RedlineDecisionKind = 'exempt' | 'recolor';
+export interface RedlineDecision { banned: string; decision: RedlineDecisionKind; note: string; at: string }
+export interface RedlineHit {
+  event: number; name: string; line: string; used: string; banned: string; dist: number; why: string;
+  t0: number; t1: number; text: string; lyric: string; decision: RedlineDecision | null;
+}
+export interface Redline { title: string; banned: Banned[]; hits: RedlineHit[]; file: string | null }
+export const redlineApi = {
+  get: () => j<Redline>('/api/redline'),
+  decide: async (h: RedlineHit, decision: RedlineDecisionKind, note = '') => {
+    const r = await fetch('/api/redline/decision', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ hex_used: h.used, line: h.line, banned_hex: h.banned, decision, note }),
+    });
+    if (!r.ok) throw await httpErr(r, '红线');
+    return r.json() as Promise<Redline>;
+  },
+};
+
 /** 设计稿 design.md (服务端 assdoc/design.py 整理, 解析与校验在 kfx/kfx_design.py). 先写设计稿再渲染, 设计稿是唯一的真相 */
 export interface DesignPatch { text: string; start: number; end: number; fx: string[] }
 export interface DesignPhrase { on: string; fx: string[]; desc: string }

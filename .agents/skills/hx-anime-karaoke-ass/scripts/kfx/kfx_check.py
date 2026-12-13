@@ -27,8 +27,10 @@ K10 again: (band run, issue #15) each lyric glyph rendered alone; once on screen
 K11 halo: (band run, issue #17) each lyric glyph rendered alone; before it is sung its halo must not already be the
            halo it has once sung (half the judged glyphs of a line, two or more, fail the line) (kfx_halo).
 K5 colour: no lyric fill (\\1c of a ly:* event) within 16 (RGB distance) of a colour on the blacklist BANNED below.
+           A hit the user reviewed in the studio 红线 panel and kept is listed in kfx_redline.json (keyed by the ASS
+           [Script Info] Title, the line and the fill used); such a hit prints as info and does not fail.
 """
-import argparse, math, os, re, subprocess, sys, tempfile
+import argparse, json, math, os, re, subprocess, sys, tempfile
 import numpy as np
 from kfx_prelit import k8, k9
 from kfx_reenter import k10
@@ -51,21 +53,69 @@ BANNED = [
 C1 = re.compile(r'\\1?c&H([0-9A-Fa-f]{6})&')
 
 
-def k5(evs):
-    bad, seen = [], set()
+REDLINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kfx_redline.json')
+DECISIONS = ('exempt', 'recolor')
+
+
+def rgb_hex(rgb):
+    return '#%02X%02X%02X' % tuple(rgb)
+
+
+def redline_key(line, used):
+    return f'{line} {used}'
+
+
+def load_redline():
+    """{title: {"Lnn #RRGGBB": {banned, decision, note, at}}}; a missing file is no decision"""
+    try:
+        with open(REDLINE, encoding='utf-8') as f:
+            d = json.load(f)
+    except FileNotFoundError:
+        return {}
+    return d if isinstance(d, dict) else {}
+
+
+# Agent Notes: 红线面板与 K5 豁免共用这份命中和决定文件
+# .agents/notes/implemented/feature/2026-12-09-studio-redline-panel.md
+def k5_hits(evs):
+    """one hit per (lyric line, fill colour) within 16 of a BANNED colour: event index, line, used / banned hex, distance"""
+    hits, seen = [], set()
     for i, (name, text) in enumerate(evs):
         if not name.startswith('ly:'):
             continue
         for m in C1.finditer(text):
             v = m.group(1).upper()
-            if v in seen:
+            rgb = (int(v[4:6], 16), int(v[2:4], 16), int(v[0:2], 16))
+            if (name, v) in seen:
                 continue
-            b, g, r = int(v[0:2], 16), int(v[2:4], 16), int(v[4:6], 16)
-            for rgb, why in BANNED:
-                if math.dist((r, g, b), rgb) <= 16:      # 16: the muddy colour itself, not every grey (オンリー golden has #A7B4C2)
-                    bad.append(f'K5 event {i} ({name}): fill #{r:02X}{g:02X}{b:02X} is on the colour blacklist: {why}')
-                    seen.add(v)
+            seen.add((name, v))
+            for ban, why in BANNED:
+                d = math.dist(rgb, ban)
+                if d <= 16:      # 16: the muddy colour itself, not every grey (オンリー golden has #A7B4C2)
+                    hits.append(dict(event=i, name=name, line=name[3:], used=rgb_hex(rgb), banned=rgb_hex(ban),
+                                     dist=round(d, 1), why=why))
+    return hits
+
+
+def k5(evs, title=''):
+    bad, dec = [], load_redline().get(title, {})
+    for h in k5_hits(evs):
+        d = dec.get(redline_key(h['line'], h['used'])) or {}
+        if d.get('decision') == 'exempt':
+            print(f"K5 exempt (user {d.get('at', '?')}) {h['line']} fill {h['used']} near {h['banned']}: {d.get('note', '')}")
+            continue
+        tail = f" (user {d['at']}: needs recolour)" if d.get('decision') == 'recolor' else ''
+        bad.append(f"K5 event {h['event']} ({h['name']}): fill {h['used']} is on the colour blacklist: {h['why']}{tail}")
     return bad
+
+
+def title_of(path):
+    for raw in open(path, encoding='utf-8-sig'):
+        if raw.startswith('Title:'):
+            return raw[6:].strip()
+        if raw.startswith('[Events]'):
+            break
+    return ''
 
 
 def events(path):
@@ -246,7 +296,7 @@ def main():
             print(f'K4 WARN: file is {mb:.1f} MB < {SIZE_MIN_MB} MB; finished kfx songs are expected at {SIZE_MIN_MB}-{SIZE_MAX_MB} MB '
                   '(more worked effects), not a failure')
     if a.only != 'band':
-        bad += k1(evs) + k3(evs) + k5(evs) + k7(evs, a.ass) + k8(a.ass)
+        bad += k1(evs) + k3(evs) + k5(evs, title_of(a.ass)) + k7(evs, a.ass) + k8(a.ass)
     if a.only != 'tags':
         bad += k2(a.ass, a.fonts, a.fps) + k9(a.ass, a.fonts)[0] + k10(a.ass, a.fonts) + k11(a.ass, a.fonts)
         if a.flash and BOX:

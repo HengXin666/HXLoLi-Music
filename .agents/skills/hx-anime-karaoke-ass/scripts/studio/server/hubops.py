@@ -7,6 +7,8 @@ import json, os, re, shutil, subprocess, threading, time, uuid
 from urllib.parse import parse_qs
 
 import hubapi as HA
+import redline_hub as RLH  # 首页红线总表: 全部歌的 K5 黑名单命中
+import redline_shot as RLS  # 红线命中那一刻的真实 ASS 渲染截帧 (原色 / 换成黑名单色)
 
 _PUB_LOCK = threading.Lock()
 JOBS = {}
@@ -263,6 +265,13 @@ def handle(h, reg, path, query, method):
         if method == "GET":
             if sub == "projects":
                 return h.send_json(dict(projects=HA.projects(reg)))
+            if sub == "redline":
+                return h.send_json(RLH.state(reg))
+            if sub == "redline/shot":
+                try:
+                    return h.send_file(RLS.shot(reg, q), "max-age=86400")
+                except (RuntimeError, TimeoutError, OSError) as e:
+                    return h.err(500, "%s: %s" % (type(e).__name__, e))
             if sub == "tree":
                 return h.send_json(HA.tree(reg))
             if sub == "versions":
@@ -286,6 +295,9 @@ def handle(h, reg, path, query, method):
                 return h.send_file(f) if ok else h.err(403, "只能下载 export/ 里的 mkv")
         if method == "POST":
             b = h.body() or {}
+            if sub == "redline":
+                n = RLH.decide_many(reg, b)
+                return h.send_json(dict(RLH.state(reg), written=n))
             if sub == "publish":
                 r = publish(reg, b["a"], b["s"], b.get("rel"), b.get("name"), b.get("copy_audio", True),
                             b.get("copy_cover", True), b.get("playlist", True))

@@ -6,6 +6,7 @@
 - `kfx_README.md`: kfx: 本 skill 唯一的特效生成器
 - `kfx_art.py`: kfx art: the things from the show that a motif carries (物象), drawn as ASS vector layers
 - `kfx_audit.py`: kfx audit: measure the music layers before design, and the finished ASS against them after
+- `kfx_band.py`: kfx band (rule 62): every drawing must stay inside the lower subtitle band, its top edge at y >= TOP (1080p)
 - `kfx_build.py`: Python 模块
 - `kfx_check.py`: kfx check: gates every kfx output must pass before it is shown or published. Exit code 1 on any failure
 - `kfx_core.py`: kfx core: song-agnostic karaoke renderer
