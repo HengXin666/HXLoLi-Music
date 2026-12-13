@@ -1,5 +1,7 @@
 # 49 生成 ASS
 
+本曲模块调用 `scripts/kfx/` 的库出片也可以 (R26, 例 ツナグキズナ proto_v8); 不许的是裸拼 ASS 标签模板. 事件 Name 按 `SKILL.md` C 步打标签
+
 ## 只做这一件事
 
 把前面九步(40~48)的结论写进设计稿 `proj/design.md`, 用 kfx 跑出 `proj/out.kfx.ass`

@@ -10,7 +10,6 @@
 - `base/seeding.py`: Stable, position-independent RNG for assfx (replaces Random(seed+i) and the shared beat rng)
 - `base/svg2ass.py`: SVG -> ASS 绘图代码 (p1) 转换器
 - `check_fx_profile.py`: FX 量下限门禁 (plan.md 4.1). 冻结口径: A 阶段结束后不得为过关修改
-- `compose`: 文件
 - `deco/line.py`: 一条线: 全曲贯穿的单一母题(线 = 主动去连 + 羁绊)
 - `deco/motifs.py`: 意境层与逐词母题: 把"一句 = 1 个意境背景 + 1 主母题 + ≤3 辅助母题"变成可复用的零件
 - `deco/ribbon.py`: 丝带系统 全曲唯一的视觉母题, 铺在[背景层]与[字幕左右两侧]

@@ -7,6 +7,7 @@
 - `kfx_art.py`: kfx art: the things from the show that a motif carries (物象), drawn as ASS vector layers
 - `kfx_audit.py`: kfx audit: measure the music layers before design, and the finished ASS against them after
 - `kfx_band.py`: kfx band (rule 62): every drawing must stay inside the lower subtitle band, its top edge at y >= TOP (1080p)
+- `kfx_bracket.py`: kfx 出场 括 and 交叠 整行: the show's 『 』 opens and closes each line, as on the 十の盟約 card
 - `kfx_build.py`: Python 模块
 - `kfx_check.py`: kfx check: gates every kfx output must pass before it is shown or published. Exit code 1 on any failure
 - `kfx_core.py`: kfx core: song-agnostic karaoke renderer
@@ -29,8 +30,10 @@
 - `kfx_mv.py`: kfx mv: read the picture under the lyrics (the MV / base video) so effects can answer it without repeating it
 - `kfx_mvlink.py`: kfx mvlink: the lyrics answer the picture under them (mv_shots.json from kfx_mv.py) without drawing it again
 - `kfx_mvparticles.py`: kfx mvparticles: read the MV's own bullets, lasers, fireflies and sparkles frame by frame, so a line can carry
+- `kfx_ngnl_kit.py`: kfx_verbs_ngnl kit: geometry for the オラシオン verbs (glyph ink points, the lyric block's stadium frame, a
 - `kfx_pitch.py`: kfx pitch: the sung pitch of every mora, for verbs that draw the melody (晶棱). (song-agnostic)
 - `kfx_prelit.py`: kfx prelit: no lyric glyph lights up before it is sung, nor keeps a pale strip after (issue #10, #14)
+- `kfx_redline.json`: 配置或数据
 - `kfx_reenter.py`: kfx reenter (K10): a lyric glyph is built once; once on screen it must not leave and be built again (issue #15
 - `kfx_reenter_fix.py`: kfx reenter fix: a published lyric glyph stays on screen through its sung action (issue #15, K10)
 - `kfx_residue.py`: kfx_residue.py (坑 45). python3 kfx_residue.py <out.kfx.ass> [--manifest m.json] [--json f] [--px 40] [--fonts
@@ -88,6 +91,16 @@
 - `kfx_verbs_mvfield.py`: kfx MV particle field (东方"果てなき風の軌跡さえ" v6, 2026-11-27; generic, reads <工程>/mv_particles.json)
 - `kfx_verbs_mvscene.py`: kfx verbs: more of what the shot does, done by the words (v8, 2026-11-26; same method as kfx_verbs_mvact: per
 - `kfx_verbs_mvsync.py`: kfx MV-sync verbs (adrenaline! ! ! v3, 2026-11-29; generic, no song text inside)
+- `kfx_verbs_ngnl.py`: kfx verbs: ノーゲーム·ノーライフ ED オラシオン (2026-12-02), song-agnostic, default off. Sources (design.md 意象)
+- `kfx_verbs_ngnl10.py`: kfx verbs: ノーゲーム·ノーライフ ED オラシオン v12 (2026-12-03), song-agnostic, default off, for a pixel face
+- `kfx_verbs_ngnl2.py`: kfx verbs: ノーゲーム·ノーライフ ED オラシオン v2 (2026-12-02), song-agnostic, default off
+- `kfx_verbs_ngnl3.py`: kfx verbs: ノーゲーム·ノーライフ ED オラシオン v3 (2026-12-02), song-agnostic, default off
+- `kfx_verbs_ngnl4.py`: kfx verbs: ノーゲーム·ノーライフ ED オラシオン v5 (2026-12-02), song-agnostic, default off
+- `kfx_verbs_ngnl5.py`: kfx verbs: ノーゲーム·ノーライフ ED オラシオン v6 (2026-12-02), song-agnostic, default off
+- `kfx_verbs_ngnl6.py`: kfx verbs: ノーゲーム·ノーライフ ED オラシオン v7 (2026-12-02), song-agnostic, default off
+- `kfx_verbs_ngnl7.py`: kfx verbs: ノーゲーム·ノーライフ ED オラシオン v8 (2026-12-02), song-agnostic, default off. Same pixel language as
+- `kfx_verbs_ngnl8.py`: kfx verbs: ノーゲーム·ノーライフ ED オラシオン v9 (2026-12-02), song-agnostic, default off, for a pixel face
+- `kfx_verbs_ngnl9.py`: kfx verbs: ノーゲーム·ノーライフ ED オラシオン v11 (2026-12-02), song-agnostic, default off, for a pixel face
 - `kfx_verbs_pop.py`: kfx verbs (4/4): pop-telop verbs, first invented for ろりこんでよかった~ (猫飴's PV: the lyric IS the picture, in
 - `kfx_verbs_ripple.py`: kfx ripple (东方"果てなき風の軌跡さえ" v6.1, 2026-11-27; generic, no song text inside)
 - `kfx_verbs_sagiri.py`: kfx sagiri verbs (adrenaline! ! ! v2, 2026-11-28; generic, no song text inside)
