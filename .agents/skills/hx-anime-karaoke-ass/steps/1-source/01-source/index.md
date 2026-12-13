@@ -32,9 +32,9 @@ ffmpeg -ss T -i v.mp4 -frames:v 1 out.png       # 每 1.5s 抽帧拼 contact she
 - **定位水印时段**: 取一帧有水印的画面做掩膜(亮于局部均值的像素), 逐帧算「掩膜内 − 外圈」亮度差, >阈值即存在. 本手册 ED1 用此法找到 134.60-141.30 的 OP 曲名硬字幕, 117-125/142-153 的 ニコニコ 水印
 - **去除**: `delogo=x:y:w:h:enable='between(t,a,b)'`, 只在出现时段启用
 - **录屏源上下带硬字幕**时改走 `crop` 裁掉再 `scale` 回 1920x1080
-- 片头黑场/片尾 logo 记下时间, 留给标题卡与片尾卡; **MV 自带的标语不要在卡片里重复**
+- 片头黑场/片尾 logo 记下时间, 字幕不要压住它们 (ASS 不放卡片, R25)
 - 编码能力先自查: `ffmpeg -hide_banner -encoders 2>/dev/null | grep -E "libx264|libass"`. 两个都有就一个 ffmpeg 跑完; 缺 libx264 时用静态版 ffmpeg, 或走 `hx-karaoke render.sh` 的 rawvideo 管道
 
 ## 产物与过关条件
 
-`proj/base.mp4`(清理后), 以及一份写下来的**片头黑场/片尾 logo 时间**(`49-generate` 的卡片要用)
+`proj/base.mp4`(清理后), 以及一份写下来的**片头黑场/片尾 logo 时间**

@@ -1,5 +1,7 @@
 # 42 主文本层设计
 
+现行的逐句表格式在 `references/emotion-design.md` (列 句 情绪 意境 主母题 辅助母题 出现 唱到 离场 物象), 由 `kfx_gates.py --only design` 检查. 下面的五列表与 `check_gates.py --stage design` 只用于旧 assfx 工程
+
 ## 只做这一件事
 
 产出一张**逐句设计表**: 每一句的日文主唱行, 在**五个生命阶段**上各做什么. 写完它, `49-generate` 基本就是"把表翻译成代码"
