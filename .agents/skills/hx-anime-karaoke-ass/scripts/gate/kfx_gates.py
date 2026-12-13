@@ -29,6 +29,9 @@ def spans(evs, lines, cn_style):
 
 
 def main():
+    """Agent Notes
+    .agents/notes/implemented/process/2026-12-13-karaoke-content-gates.md
+    """
     ap = argparse.ArgumentParser()
     ap.add_argument("--project", required=True)
     ap.add_argument("--ass", required=True)
