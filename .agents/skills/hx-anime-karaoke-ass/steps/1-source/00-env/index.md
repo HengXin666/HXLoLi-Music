@@ -50,7 +50,10 @@ cp dev/<番名>/<歌曲名>/out.ass "$DEST/$NAME.ass"
 # 3) 字体放目录级 fonts/ (与已有发布目录同约定)
 # 4) 生成索引, 并**核对新曲真的进了 playlist**
 bash make.sh
+# 5) 更新 doc/AssCopyright.md 这首的条目 (按专辑分组, 专辑内按收录时间; 8 项格式见文档开头), 与 ASS 同一提交
 ```
+
+每次发布或更新 `static/music/` 下的 ASS 都要同一提交更新 `doc/AssCopyright.md`: 文件, 收录, 字幕来源, 歌词与时间轴, 中文翻译, 特效, 字体 (随仓库分发的必须是开源许可, 商用字体不进仓库, 画成轮廓的字体写明许可状态), 工具与模型 (写真实模型名, 例 Claude Opus 5.5; Hark 不是模型, 不写); 查不到写 "来源未记录". 用户 2026-12-13 定
 
 发布前先过门禁: 在工程目录跑 `hx-karaoke check_gates.py --project . --stage render`, 退出码非 0 就不许搬. 搬完 `make.sh` 后核对三件事: `playlist.json` 里有这条, 它的 `audioUrl`/`assUrl` 指向的文件都存在, `static/info/<id>.json` 生成了
 
