@@ -82,10 +82,10 @@ hx-karaoke scripts/setup/setup_env.py   # 缺什么补什么, 幂等
 
 | 规则 | 在哪 | 管什么 |
 |---|---|---|
-| 1-6, 45, 47, 53 | `steps/4-kfx/39-directions/impl/method.md` | 调研, 主菜与高潮, 递进, 高潮按段, 角色登场, 高潮大物件 |
+| 1-6, 45, 47, 53, 66 | `steps/4-kfx/39-directions/impl/method.md` | 调研, 主菜与高潮, 递进, 高潮按段, 角色登场, 高潮大物件, 先设计完再渲染, 情绪时间线 |
 | 7-8, 28-31, 40 | `steps/4-kfx/45-bg/impl/mv-action.md` | 逐句读 MV, 字演画面动作, 粒子, 大战, 换景, 精度 |
-| 9-13, 20-22, 34-35, 51-52, 54-60 | `steps/4-kfx/42-text-main/impl/read-first.md` | 出场与可读, 离场, 框, 字的动态, 每句样式, 注音, 每句逐字特效, 逐字像素式 (优先), 周围要动, 唱前不亮不闪 (门禁 K8 + K9 + flash_errors), 字只生成一次 (门禁 K10), 唱前不带唱后光晕 (门禁 K11), 本地跑渲染门禁限 CPU |
-| 14-16, 49-50 | `steps/4-kfx/46-image/impl/motifs.md` | 物象做在字上, 字外物件要活着 |
+| 9-13, 20-22, 34-35, 51-52, 54-60, 63-64 | `steps/4-kfx/42-text-main/impl/read-first.md` | 出场与可读, 离场 (按句设计), 框, 字的动态 (不抖, 连续曲线), 每句样式, 注音, 每句逐字特效, 逐字像素式 (优先), 周围要动, 唱前不亮不闪 (门禁 K8 + K9 + flash_errors), 字只生成一次 (门禁 K10), 唱前不带唱后光晕 (门禁 K11), 本地跑渲染门禁限 CPU |
+| 14-16, 49-50, 61-62, 65 | `steps/4-kfx/46-image/impl/motifs.md` | 物象做在字上, 字外物件要活着, 句间物象接力, 只画在下方字幕带 (门禁 kfx_band), 不撒装饰光点 |
 | 17 | `steps/2-lyrics/08-review-timing/impl/kfx-timecheck.md` | 时间轴先查再做特效 |
 | 18, 27 | `steps/1-source/00-env/index.md` | 播放链路, 重做旧歌备份 |
 | 19 | `steps/4-kfx/40-music-events/impl/beats.md` | 全部卡点 |

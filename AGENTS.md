@@ -81,4 +81,4 @@ CI 工作流始终容错完成, 有问题时在对应代码片段评论并保存
 
 ## 本地运行渲染与门禁: 限制 CPU
 
-本地跑 libass 渲染, kfx_check / kfx_prelit / kfx_halo / kfx_reenter, kfx_build 构建时: 默认单进程, 最多 2 个 worker (kfx_reenter 默认 2, `KFX_JOBS` 覆盖, CI 显式调大); 命令前加 `nice -n 19 ionice -c3`; 同时只跑一个后台作业; 本地只查改到的曲目, 全量门禁交给 CI (kfx-prelit.yml); 跑完用 ps 确认并结束自己启动的 ffmpeg / python 进程, 不动别人的. 用户 2026-12-13: 全部核心 100%, 电脑卡到没法用
+本地跑 libass 渲染, kfx_check / kfx_prelit / kfx_halo / kfx_reenter, kfx_build 构建时: 默认单进程, 最多 2 个 worker (kfx_reenter 默认 2, `KFX_JOBS` 覆盖, CI 显式调大); 命令前加 `nice -n 19 ionice -c3 taskset -c 0,1` (只用两个核); 同时只跑一个后台作业; 本地只查改到的曲目, 全量门禁交给 CI (kfx-prelit.yml); 跑完用 ps 确认并结束自己启动的 ffmpeg / python 进程, 不动别人的. 用户 2026-12-13: 全部核心 100%, 电脑卡到没法用
