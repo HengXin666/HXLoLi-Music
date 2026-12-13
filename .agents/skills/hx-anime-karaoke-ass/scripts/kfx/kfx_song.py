@@ -445,7 +445,8 @@ class Skin:
         def L(is_rb):
             k = 0.5 if is_rb else 1.0
             return [
-                (1, lambda t, c: f"\\bord{8 * k:.1f}\\shad0\\1c{bgr(mag)}\\3c{bgr(mag)}", 'all'),
+                (0, lambda t, c: f"\\bord{8 * k:.1f}\\shad0\\1c{bgr(mag)}\\3c{bgr(mag)}", 'pale'),
+                (1, lambda t, c: f"\\bord{8 * k:.1f}\\shad0\\1c{bgr(mag)}\\3c{bgr(mag)}", 'sung'),
                 (2, lambda t, c: f"\\bord{2.2 * k:.1f}\\shad0\\1c{bgr((236, 226, 246))}\\3c{bgr(deep)}", 'pale'),
                 (3, lambda t, c: f"\\bord{(3.4 + 1.2 * g.glow) * k:.1f}\\shad0\\1c{bgr(mag)}\\3c{bgr(mag)}", 'sung'),
                 (4, lambda t, c: f"\\bord0\\shad0\\1c{bgr(c if sum(c) < 600 else (255, 255, 255))}", 'sung'),
@@ -468,7 +469,7 @@ class Skin:
         if self.kind == '盟':
             return {1: (0x9A, 0x9A), 2: (0x00, 0x00), 3: (0x58, 0x58), 4: (0, 0)}[layer]
         if self.kind == '像':
-            return {1: (0xC8, 0x48), 2: (0x00, 0x00), 3: (0, 0), 4: (0, 0)}[layer]
+            return {0: (0xFF, 0xD8), 1: (0xC8, 0x48), 2: (0x00, 0x00), 3: (0, 0), 4: (0, 0)}[layer]
         return {1: (255, 0x78), 2: (0x48, 0x10), 3: (255, 0x88), 4: (0, 0)}[layer]
 
     def blur(self, layer, is_rb):
@@ -479,7 +480,7 @@ class Skin:
         if self.kind == '盟':
             return {1: 6.0, 2: 0.5, 3: 5.0, 4: 0.5}[layer]
         if self.kind == '像':
-            return {1: 10.0, 2: 0.0, 3: 0.3, 4: 0.0}[layer]
+            return {0: 10.0, 1: 10.0, 2: 0.0, 3: 0.3, 4: 0.0}[layer]
         if self.kind in ('糖', '雅'):
             return {1: 0.6, 2: 0.4, 3: 0.5, 4: 0.4}[layer]
         return {1: 6, 2: 0.6, 3: 7, 4: 0.9}[layer]

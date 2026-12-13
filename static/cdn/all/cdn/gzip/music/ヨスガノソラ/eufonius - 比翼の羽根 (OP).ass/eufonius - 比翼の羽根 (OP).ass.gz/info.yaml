@@ -1,14 +1,14 @@
 originalName: eufonius - 比翼の羽根 (OP).ass.gz
-totalSize: 210983
+totalSize: 220632
 mimeType: application/gzip
-chunkSize: 105492
-createdAt: "2026-12-03T15:07:20.243Z"
+chunkSize: 110316
+createdAt: "2026-12-12T17:18:20.240Z"
 chunks:
   - fileName: 0-eufonius - 比翼の羽根 (OP).ass.gz
     index: 0
-    size: 105492
-    sha256: a4a6f7f0f98260a8fce5506a254990b606b489378fb368deb094d22e31d1b0dc
+    size: 110316
+    sha256: ba9e928958199bb8b7c4480588c6fab58503081cbac816da83cbdda181018849
   - fileName: 1-eufonius - 比翼の羽根 (OP).ass.gz
     index: 1
-    size: 105491
-    sha256: a9ae808f1b477bbace8f601a91d6354f3d21b2ea08ef48dbb5c648044a84a1b9
+    size: 110316
+    sha256: 17d1629d2db6977788f21920b8e49eb095525dbdaebf11e3cb27201a03d5a2e1

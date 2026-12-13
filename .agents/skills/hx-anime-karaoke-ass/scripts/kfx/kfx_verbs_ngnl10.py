@@ -471,7 +471,6 @@ def sA_negative(x, a):
     i0, i1, j0, j1 = _bbox(x.ks)
     s = set(x.ks)
     neg = [(i, j) for i in range(i0 - 1, i1 + 2) for j in range(j0 - 1, j1 + 2) if (i, j) not in s]
-    hide(x.g, a, a + 0.2)
     x.put(a, a + 0.2, neg, PALE, extra="\\t(120,200,\\alpha&HC0&)")
 
 
@@ -495,7 +494,6 @@ def sA_scanbright(x, a):
 def sA_glitch(x, a):
     """rows jump sideways for three frames, cyan and magenta copies split off."""
     rows = sorted({j for _, j in x.ks})
-    hide(x.g, a, a + 0.18)
     for q, (u, v) in enumerate(steps(a, a + 0.18, 3)):
         rr = random.Random(q * 31 + x.k)
         sh = {j: rr.choice((-2, -1, 0, 0, 1, 2)) * x.p for j in rows}
@@ -518,7 +516,6 @@ def sA_splitopen(x, a):
     jm = (j0 + j1) / 2
     top = [k for k in x.ks if k[1] <= jm]
     bot = [k for k in x.ks if k[1] > jm]
-    hide(x.g, a, a + 0.24)
     for q, (u, v) in enumerate(steps(a, a + 0.24, 4)):
         g_ = (0, 2, 1.4, 0.5)[q] * x.p
         x.put(u, v, top, WHITE, dy=-g_)
@@ -542,7 +539,6 @@ def sA_stamp(x, a):
 def sA_reform(x, a):
     """GAME OVER -> CONTINUE: the pixels blow apart and come back together."""
     ci, cj = _cen(x.ks)
-    hide(x.g, a, a + 0.36)
     for q, (u, v) in enumerate(steps(a, a + 0.36, 6)):
         k = (0.8, 1.6, 2.0, 1.6, 0.8, 0.0)[q]
         x.put(u, v, x.ks, WHITE if q in (0, 5) else CYAN,
@@ -577,7 +573,6 @@ def sA_extrude(x, a):
 def sA_squeeze(x, a):
     """hugged tight: the glyph is squeezed together from the sides and lets go."""
     ci, _ = _cen(x.ks)
-    hide(x.g, a, a + 0.3)
     for q, (u, v) in enumerate(steps(a, a + 0.3, 5)):
         k = (0.85, 0.72, 0.78, 0.9, 1.0)[q]
         x.put(u, v, x.ks, GOLD if q < 3 else WHITE, f=lambda i, j, k=k: ((i - ci) * x.p * (k - 1), 0), glow=2 if q == 1 else 0)
@@ -608,7 +603,6 @@ def sB_breathe(x, a):
     """every pixel shrinks to a dot and swells back (a little)."""
     for q, (u, v) in enumerate(steps(a, a + 0.3, 5)):
         x.put(u, v, x.ks, SKY if q < 3 else WHITE, s=(0.75, 0.5, 0.6, 0.85, 1.0)[q])
-    hide(x.g, a, a + 0.3)
 
 
 def sB_twinkle(x, a):
@@ -634,7 +628,6 @@ def sB_riseup(x, a):
 def sB_zoomgrid(x, a):
     """the pixel grid opens apart and closes (the glyph breathes outward)."""
     ci, cj = _cen(x.ks)
-    hide(x.g, a, a + 0.28)
     for q, (u, v) in enumerate(steps(a, a + 0.28, 4)):
         k = (1.25, 1.45, 1.2, 1.0)[q]
         x.put(u, v, x.ks, LAV if q < 3 else WHITE, f=lambda i, j, k=k: ((i - ci) * x.p * (k - 1), (j - cj) * x.p * (k - 1)))
@@ -651,7 +644,6 @@ def sB_drain(x, a):
 def sB_cascade(x, a):
     """dominoes: each column drops a cell in turn and springs back."""
     i0, i1, _, _ = _bbox(x.ks)
-    hide(x.g, a, a + 0.3)
     for q, (u, v) in enumerate(steps(a, a + 0.3, 6)):
         front = i0 + (i1 - i0 + 2) * q / 5
         x.put(u, v, x.ks, WHITE, f=lambda i, j, front=front: (0, x.p if 0 <= front - i < 2 else 0))
@@ -675,7 +667,6 @@ def sB_skew(x, a):
     """leaning together: rows slide into an italic and stand up again."""
     _, _, j0, j1 = _bbox(x.ks)
     jm = (j0 + j1) / 2
-    hide(x.g, a, a + 0.3)
     for q, (u, v) in enumerate(steps(a, a + 0.3, 5)):
         k = (0.15, 0.3, 0.22, 0.1, 0.0)[q]
         x.put(u, v, x.ks, WHITE, f=lambda i, j, k=k: ((jm - j) * x.p * k, 0))
@@ -684,7 +675,6 @@ def sB_skew(x, a):
 def sB_hollow(x, a):
     """the inside goes dark for a beat (only the outline glows), then fills from the centre."""
     e = _edge(x.ks)
-    hide(x.g, a, a + 0.3)
     x.put(a, a + 0.14, e, GOLD, glow=3)
     ci, cj = _cen(x.ks)
     order = _rank(x.ks, lambda ij: math.hypot(ij[0] - ci, ij[1] - cj))

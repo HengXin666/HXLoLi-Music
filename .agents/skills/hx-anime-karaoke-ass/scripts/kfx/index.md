@@ -15,6 +15,8 @@
 - `kfx_formkit.py`: kfx formkit: shapes and timing helpers shared by the 物象字 verbs (kfx_verbs_light / _sea / _life / _gene). (son
 - `kfx_glyph.py`: kfx glyph: cut pieces and per-glyph rendering (all layers through one timeline)
 - `kfx_glyphart.py`: kfx glyphart: a glyph as drawable parts (strokes / components), read from the font file. (song-agnostic)
+- `kfx_halo.py`: kfx halo (K11): an unsung lyric glyph must not already wear its sung glow (issue #17)
+- `kfx_halo_fix.py`: kfx halo fix: published assfx songs keep the unsung shadow dark until the glyph is sung (issue #17, K11)
 - `kfx_hit.py`: kfx hit: glyph-scale building blocks shared by verbs (cuts, impulses, blades, sparks)
 - `kfx_ice_base.py`: kfx ice base: what the 冰晶 verbs share (kfx_verbs_ice 霜华, kfx_verbs_ice_ridge 晶棱, kfx_verbs_ice_glass 晶化) and t
 - `kfx_ink.py`: Ink boxes of what libass draws, measured from the font files (not guessed from the font size)
@@ -27,6 +29,9 @@
 - `kfx_mvlink.py`: kfx mvlink: the lyrics answer the picture under them (mv_shots.json from kfx_mv.py) without drawing it again
 - `kfx_mvparticles.py`: kfx mvparticles: read the MV's own bullets, lasers, fireflies and sparkles frame by frame, so a line can carry
 - `kfx_pitch.py`: kfx pitch: the sung pitch of every mora, for verbs that draw the melody (晶棱). (song-agnostic)
+- `kfx_prelit.py`: kfx prelit: no lyric glyph lights up before it is sung, nor keeps a pale strip after (issue #10, #14)
+- `kfx_reenter.py`: kfx reenter (K10): a lyric glyph is built once; once on screen it must not leave and be built again (issue #15
+- `kfx_reenter_fix.py`: kfx reenter fix: a published lyric glyph stays on screen through its sung action (issue #15, K10)
 - `kfx_residue.py`: kfx_residue.py (坑 45). python3 kfx_residue.py <out.kfx.ass> [--manifest m.json] [--json f] [--px 40] [--fonts
 - `kfx_scroll.py`: kfx scroll: 离场时机 换句滚动 (坑 47). REJECTED by the user 2026-11-26 ("换句滚动 is bad": two rows at each hand-over
 - `kfx_shatter.py`: kfx shatter: every line change breaks the old line into shards cut out of its own glyphs, differently every ti

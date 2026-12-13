@@ -11,6 +11,10 @@
 """
 import math, re
 from assfx.base.core import col, al, ms
+from assfx.text.color import darken
+
+UNSUNG_SHADOW = 0.8     # unsung shadow: this much of the way from the theme dark colour to black
+SHADOW_RAMP_MS = 200    # the shadow turns to the theme colour this fast once the glyph is sung
 
 ENT = {
     # kind: (起点偏移 dx, dy, 起始附加标签, 过渡到的标签)
@@ -89,6 +93,8 @@ def life(doc, name, layer, st, ch, x, y, t_in, t_hold, t_out, t_end, look, ent="
     else:
         hs = t_in
     doc.ev(layer, hs, t_out, f"{{\\an5\\pos({x:.1f},{y:.1f}){look}{hold_extra}}}{ch}", st, name)
+    if t_end <= t_out:
+        return
     d = ms(t_end - t_out)
     doc.ev(layer, t_out, t_end,
            f"{{\\an5\\move({x:.1f},{y:.1f},{x+xv['dx']:.1f},{y+xv['dy']:.1f},0,{d}){look}"
@@ -112,10 +118,13 @@ class Karaoke:
 
     def looks(self):
         th, br = self.th, self.o["bright"]
+        dim = darken(th['dark'], UNSUNG_SHADOW)
+        shadow = lambda c: f"\\bord{9 if br else 7}\\shad0\\1a&HFF&\\3c{col(c)}\\3a{'&H40&' if br else '&H60&'}\\blur{10 if br else 8}"
+        rshadow = lambda c: f"\\bord5\\shad0\\1a&HFF&\\3c{col(c)}\\3a{'&H48&' if br else '&H68&'}\\blur5"
         return dict(
-            shadow=f"\\bord{9 if br else 7}\\shad0\\1a&HFF&\\3c{col(th['dark'])}\\3a{'&H40&' if br else '&H60&'}\\blur{10 if br else 8}",
+            shadow=shadow(th['dark']), ushadow=shadow(dim), rshadow=rshadow(th['dark']), urshadow=rshadow(dim),
+            shadow_on=f"\\3c{col(dim)}\\t(0,{SHADOW_RAMP_MS},\\3c{col(th['dark'])})",
             base=f"\\bord2\\shad0\\1c{col(th['base'])}\\1a&H50&\\3c{col(th['dark'])}\\3a{'&H18&' if br else '&H30&'}\\blur0.8",
-            rshadow=f"\\bord5\\shad0\\1a&HFF&\\3c{col(th['dark'])}\\3a{'&H48&' if br else '&H68&'}\\blur5",
             rbase=f"\\bord1.2\\shad0\\1c{col(th['base'])}\\1a&H58&\\3c{col(th['dark'])}\\3a&H40&\\blur0.6",
             rhl=f"\\bord1.5\\shad0\\1c{col(th['hi'])}\\3c{col(th['glow'])}\\3a&H40&\\blur1",
             cshadow=f"\\bord6\\shad0\\1a&HFF&\\3c{col(th['dark'])}\\3a{'&H48&' if br else '&H68&'}\\blur7",
@@ -141,8 +150,9 @@ class Karaoke:
             c["ti"] = t_in + c["i"] * o["stg_in"]; c["to"] = t_out + c["i"] * o["stg_out"]
             c["te"] = c["to"] + o["dout"]
             st = c["style"]
-            for layer, lk in ((1, L["shadow"]), (2, L["base"])):
-                life(doc, name, layer, st, c["ch"], c["x"], c["y"], c["ti"], c["ti"] + o["din"], c["to"], c["te"], lk, o["ent"], c["xv"])
+            self.shadow_life(st, c["ch"], c["x"], c["y"], c["ti"], c["ti"] + o["din"], c["s"], c["to"], c["te"],
+                             L["shadow"], L["ushadow"], L["shadow_on"], o["ent"], c["xv"])
+            life(doc, name, 2, st, c["ch"], c["x"], c["y"], c["ti"], c["ti"] + o["din"], c["to"], c["te"], L["base"], o["ent"], c["xv"])
             self.highlight(c)
         for r in ph.rb:
             h = r["host"]
@@ -157,9 +167,10 @@ class Karaoke:
             # 
             to = h["to"] - o["rb_out_lead"]
             ent = o["rb_ent"] or ("fade" if o["ent"] in ("flip", "flipx", "spin") else o["ent"])
-            for layer, lk in ((1, L["rshadow"]), (2, L["rbase"])):
-                life(doc, name, layer, "RB", r["ch"], r["x"], r["y"], max(h["ti"], ti), max(max(h["ti"], ti), ti + o["din"]),
-                     to, to + o["dout"], lk, ent, h["xv"], ent_scale=0.5)
+            rin, rhold = max(h["ti"], ti), max(max(h["ti"], ti), ti + o["din"])
+            self.shadow_life("RB", r["ch"], r["x"], r["y"], rin, rhold, r["s"], to, to + o["dout"],
+                             L["rshadow"], L["urshadow"], L["shadow_on"], ent, h["xv"], ent_scale=0.5)
+            life(doc, name, 2, "RB", r["ch"], r["x"], r["y"], rin, rhold, to, to + o["dout"], L["rbase"], ent, h["xv"], ent_scale=0.5)
             hi, gl = self.colors(h)
             rhl = f"\\bord1.5\\shad0\\1c{col(hi)}\\3c{col(self.th.get('hl_out', gl))}\\3a&H40&\\blur1"
             life(doc, name, 3, "RB", r["ch"], r["x"], r["y"], r["s"], r["s"], to, to + o["dout"], rhl, xv=h["xv"], entrance=False,
@@ -175,6 +186,16 @@ class Karaoke:
             ent = o["cn_ent"] or ("fade" if o["ent"] in ("zoom", "glitch") else o["ent"])
             for layer, lk in ((1, L["cshadow"]), (2, L["cbase"])):
                 life(doc, name, layer, "CN", c["ch"], c["x"], c["y"], ti, ti + o["din"], to, to + o["dout"], lk, ent, xv, ent_scale=0.6)
+
+    # Agent Notes: 未唱的字只带暗色阴影, 光晕颜色在唱到时才出现 (issue #17)
+    # .agents/notes/implemented/bug-fix/2026-12-13-kfx-presung-halo.md
+    def shadow_life(self, st, ch, x, y, t_in, t_hold, sung, t_out, t_end, look, dim_look, turn_on, ent, xv, ent_scale=1.0):
+        """layer 1 shadow: dark until the glyph is sung, then the theme colour; one piece when sung during the entrance."""
+        doc, name = self.doc, self.name
+        if not t_hold < sung < t_out:
+            return life(doc, name, 1, st, ch, x, y, t_in, t_hold, t_out, t_end, look, ent, xv, ent_scale=ent_scale)
+        life(doc, name, 1, st, ch, x, y, t_in, t_hold, sung, sung, dim_look, ent, xv, ent_scale=ent_scale)
+        life(doc, name, 1, st, ch, x, y, sung, sung, t_out, t_end, look, xv=xv, entrance=False, hold_extra=turn_on)
 
     def colors(self, c):
         if self.o["hl_color"]:

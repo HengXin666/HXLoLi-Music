@@ -1,22 +1,22 @@
 originalName: 朝焼けのスターマイン (朝霞星火) - 今井麻美.ass.gz
-totalSize: 3325635
+totalSize: 3325504
 mimeType: application/gzip
 chunkSize: 1048576
-createdAt: "2026-12-09T14:57:06.550Z"
+createdAt: "2026-12-12T18:21:16.436Z"
 chunks:
   - fileName: 0-朝焼けのスターマイン (朝霞星火) - 今井麻美.ass.gz
     index: 0
     size: 1048576
-    sha256: 8482b491939532e50cd0aad4d7517767663c23968a62404a2c4a523c8e6df92a
+    sha256: 79cd711794a9106cf64cde3b95adfaa5d9f474fdcf0426a82d8d3325ecbb6482
   - fileName: 1-朝焼けのスターマイン (朝霞星火) - 今井麻美.ass.gz
     index: 1
     size: 1048576
-    sha256: f27848b77291b03ec58c196caacfa0b12e58c3056088ff243ee5b894595f07da
+    sha256: ebe1a2a4bb63d25ae729f2aa4fd474b6912055f931ac2c861734c0ba4cee8ea2
   - fileName: 2-朝焼けのスターマイン (朝霞星火) - 今井麻美.ass.gz
     index: 2
     size: 1048576
-    sha256: 86ecc0859064b4d75994ce09be4ed208c481ae0549347e2be7c797d62e954c5f
+    sha256: d86a7969e551814c0e9b9d9a5a7644ef40e40af30f4dfedd0c4d95aac80f2727
   - fileName: 3-朝焼けのスターマイン (朝霞星火) - 今井麻美.ass.gz
     index: 3
-    size: 179907
-    sha256: 91e55591f7afa3ecd7ebf71f87307ac4f92e651a77b15160827b595c6be3f254
+    size: 179776
+    sha256: e19fb47281e797670d575e26ca0995136dd4804ad43d5bc533271641e0e3394b

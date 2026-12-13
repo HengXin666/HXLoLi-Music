@@ -1,0 +1,40 @@
+name: kfx-prelit
+
+# 已发布歌词的唱前发亮与重播出现门禁 (issue #14, #17, #15): 每个改到歌词 ASS 或 kfx 生成器的 PR 都对 static/music 下全部曲目跑 K8 + K9 + K10 + K11
+
+on:
+  pull_request:
+    paths:
+      - 'static/music/**.ass'
+      - '.agents/skills/hx-anime-karaoke-ass/scripts/kfx/**'
+      - '.github/workflows/kfx-prelit.yml'
+  push:
+    branches: ["main"]
+    paths:
+      - 'static/music/**.ass'
+      - '.agents/skills/hx-anime-karaoke-ass/scripts/kfx/**'
+
+permissions:
+  contents: read
+
+jobs:
+  prelit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装 ffmpeg 与 numpy
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk
+          python3 -m pip install --quiet numpy
+      - name: K8 + K9 (全部已发布曲目)
+        run: python3 .agents/skills/hx-anime-karaoke-ass/scripts/kfx/kfx_prelit.py static/music
+      - name: K11 唱前不带唱后光晕 (全部已发布曲目)
+        if: ${{ !cancelled() }}
+        run: python3 .agents/skills/hx-anime-karaoke-ass/scripts/kfx/kfx_halo.py static/music
+      - name: K10 已显示的字不再消失重来 (全部已发布曲目)
+        if: ${{ !cancelled() }}
+        env:
+          KFX_JOBS: 4
+        run: python3 .agents/skills/hx-anime-karaoke-ass/scripts/kfx/kfx_reenter.py static/music

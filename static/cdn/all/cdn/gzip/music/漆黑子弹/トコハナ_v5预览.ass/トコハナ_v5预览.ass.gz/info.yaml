@@ -1,14 +1,14 @@
 originalName: トコハナ_v5预览.ass.gz
-totalSize: 681244
+totalSize: 691456
 mimeType: application/gzip
-chunkSize: 340622
-createdAt: "2026-12-03T15:07:20.746Z"
+chunkSize: 345728
+createdAt: "2026-12-12T17:18:20.390Z"
 chunks:
   - fileName: 0-トコハナ_v5预览.ass.gz
     index: 0
-    size: 340622
-    sha256: 0119225de87ffcf0f277435a8b56c029ed065d9f480e550f3a6cbe40e1824bd7
+    size: 345728
+    sha256: a3bbdb912676ef27e29edcd9f3314d25a6a0660f142ecdd89c01ca523850f8fb
   - fileName: 1-トコハナ_v5预览.ass.gz
     index: 1
-    size: 340622
-    sha256: 94237e950facc1d84a19f404ebf749ef28e32a18a7ef15561cd39dd16d4eb3a6
+    size: 345728
+    sha256: 01fa0ec2be631348dd0ba28f613cd9e77cf65708602a284c2c5f4cadfc3117c2
