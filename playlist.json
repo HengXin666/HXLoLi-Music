@@ -59,14 +59,28 @@
         "id": "c44f6dfd9363",
         "title": "ツナグキズナ (相连的羁绊)",
         "artist": "Team.ねこかん[猫]",
-        "audioUrl": "/static/music/ヨスガノソラ/Team.ねこかん[猫] - ツナグキズナ (相连的羁绊).mp3",
+        "audioUrl": "/static/cdn/remux/static/music/ヨスガノソラ/Team.ねこかん[猫] - ツナグキズナ (相连的羁绊).mp3.m4a",
         "anime": {
             "title": "ヨスガノソラ"
         },
         "assUrl": "/static/music/ヨスガノソラ/Team.ねこかん[猫] - ツナグキズナ (相连的羁绊).ass",
         "assFonts": [
-            "Noto Sans CJK JP",
-            "Noto Sans CJK SC"
+            "Noto Serif SC"
+        ],
+        "lyrics": [
+            {
+                "key": "default",
+                "label": "kfx 特效版",
+                "assUrl": "/static/music/ヨスガノソラ/Team.ねこかん[猫] - ツナグキズナ (相连的羁绊).ass",
+                "desc": "字从自己的部件里长出物象 (雨点成水珠, 糸成丝线), 句与句之间物象接力, 全在下方字幕带"
+            },
+            {
+                "key": "assfx",
+                "label": "注音卡拉OK·初代",
+                "assUrl": "/static/music/ヨスガノソラ/Team.ねこかん[猫] - ツナグキズナ (相连的羁绊).assfx.ass",
+                "detailId": "c44f6dfd9363.assfx",
+                "desc": "第一代: 中日双行, 日文带注音的逐字卡拉OK"
+            }
         ],
         "coverUrl": "/static/music/ヨスガノソラ/Team.ねこかん[猫] - ツナグキズナ (相连的羁绊).jpg"
     },

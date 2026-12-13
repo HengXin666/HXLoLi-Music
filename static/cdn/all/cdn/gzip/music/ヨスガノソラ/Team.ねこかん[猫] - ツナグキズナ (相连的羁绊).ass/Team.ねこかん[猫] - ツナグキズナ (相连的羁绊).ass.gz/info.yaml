@@ -1,14 +1,26 @@
 originalName: Team.ねこかん[猫] - ツナグキズナ (相连的羁绊).ass.gz
-totalSize: 11077
+totalSize: 4849402
 mimeType: application/gzip
-chunkSize: 5539
-createdAt: "2026-12-03T15:07:20.216Z"
+chunkSize: 1048576
+createdAt: "2026-12-13T04:35:48.228Z"
 chunks:
   - fileName: 0-Team.ねこかん[猫] - ツナグキズナ (相连的羁绊).ass.gz
     index: 0
-    size: 5539
-    sha256: b8f4e4f2632f76ead33f99093e8cb76507a0913b3c3d44191ff8c49d6099c858
+    size: 1048576
+    sha256: d9d1c1d718e57506f4b8703b284ef97d3b02c8b594f6933eed60bb804f04b7d4
   - fileName: 1-Team.ねこかん[猫] - ツナグキズナ (相连的羁绊).ass.gz
     index: 1
-    size: 5538
-    sha256: 94b916a869599db4ffeb1e724ad5e68f0a4298b3c0a2cb19c05741c3b9de8fad
+    size: 1048576
+    sha256: 65dae9458441df8a6365b3a9b25394866b1cec2fad602282bad4f947e7b53dcf
+  - fileName: 2-Team.ねこかん[猫] - ツナグキズナ (相连的羁绊).ass.gz
+    index: 2
+    size: 1048576
+    sha256: 699cd68b3234ef1f9f7b13fcec370931a5c211114f9a4a22034fe244937eb028
+  - fileName: 3-Team.ねこかん[猫] - ツナグキズナ (相连的羁绊).ass.gz
+    index: 3
+    size: 1048576
+    sha256: 86894142f920742900a218e9ba17e09a7a31dd269ed06d9e9229f7c9092211ea
+  - fileName: 4-Team.ねこかん[猫] - ツナグキズナ (相连的羁绊).ass.gz
+    index: 4
+    size: 655098
+    sha256: e00fc607a33c6f0ec2abdec9896cbf7c469cebb48de468798995a62ea49d96f9
