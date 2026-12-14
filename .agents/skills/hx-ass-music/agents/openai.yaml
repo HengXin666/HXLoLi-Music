@@ -1,0 +1,8 @@
+interface:
+  display_name: "HX ASS Music"
+  short_description: "只给歌名, 做出 PV 级的番剧卡拉OK ASS"
+  brand_color: "#C2410C"
+  default_prompt: "Use $hx-ass-music to make the karaoke ASS for 比翼の羽根."
+
+policy:
+  allow_implicit_invocation: false
