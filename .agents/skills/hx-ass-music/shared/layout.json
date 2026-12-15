@@ -1,0 +1,4 @@
+{
+  "maxFiles": 8,
+  "reason": "bar.md is the user-set minimum bar (2026-12-16) read before any design; it is its own read point, separate from craft/imagery rules"
+}

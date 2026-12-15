@@ -41,6 +41,7 @@ metadata:
 ## 跨步骤参考
 
 - `scripts/check_lines.py`: 第 3 步写完逐句表后运行, 查十五列是否都在, 是否填满, 同列有无重复
+- `shared/bar.md`: 动手设计任何一段之前必读, 是用户认可的最低水准 (比翼 副歌1 climax2): 先想呈现再选形式, 每字三态, 注音必有, 每个动词一个动作, 鼓点表锁特效, 换句先后分明
 - `shared/dims/research.md`: 第 1 步写档案时读, 是出处次序, 六类必查检索, 改编差异, 元素分级, 题材两轴, 参照定标和读参考 ASS 的方法
 - `shared/imagery.md`: 第 3 步之前必读, 每次设计一句都对照, 定义特效, 物象, 意象与逐句公式; 十五维每一行末尾指向下面的 `shared/dims/` 文件
 - `shared/dims/beat.md`: 第 1 步做时间轴体检和卡点表, 第 3 步写卡点列, 分层表, 密度表时读, 是音乐事件表, 时钟分层, 拍上的动作, 运动量跟音色密度
@@ -83,3 +84,4 @@ metadata:
 只在修改本 skill 时用, 做歌时不用: 本 skill 写进自己目录的 Markdown 要过 `uv run /home/hx/Loli/code/HX-Home/.agents/skills/hx-make-skill/scripts/prose_rules.py --check .agents/skills/hx-ass-music`。
 
 `shared/dims/layout.json` 只给布局门禁看, 声明 `shared/dims/` 一维一个文件, 放 9 个的理由; 加维度文件时改它的上限。
+`shared/layout.json` 同样只给布局门禁看, 声明 `shared/` 多放了 `bar.md` (用户定的最低水准, 设计前单独读) 的理由
