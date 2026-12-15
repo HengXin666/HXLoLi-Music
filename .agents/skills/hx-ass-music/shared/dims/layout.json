@@ -1,0 +1,4 @@
+{
+  "maxFiles": 10,
+  "reason": "one file per dimension group (beat, glyph, verb, enter-exit, object, arc, lettering, color, research); each is read at its own step and imagery.md links each dimension row to its file, so merging would make every step load unrelated dimensions"
+}

@@ -1,31 +1,57 @@
 #!/usr/bin/env python3
-"""Check design.md per-line table: all fifteen columns filled, no method repeated in a column (method = text before the first colon)."""
-import re, sys
+"""Check design.md per-line table (header with 句 and the fifteen dimension columns; other columns allowed): all fifteen present and filled, no method repeated in a column."""
+import re
+import sys
 
 COLS = ["出场", "出现", "唱到", "唱完", "离开", "逐字", "跟随", "卡点", "动词", "形容词副词", "物象", "意象", "艺术字", "绘制", "动效"]
 OPTIONAL = {"动词", "形容词副词"}  # may be "无: reason"
+SEP = set("-: ")
 
 
-def rows(md):
-    head, out = None, []
-    for ln in md.splitlines():
-        if not ln.startswith("|"):
-            head = None if not ln.strip() else head
+def norm(c):
+    # "来源 (档案编号)" -> "来源"; strip markdown emphasis
+    return re.sub(r"\s*[\(（].*$", "", c.replace("*", "").strip())
+
+
+def tables(md):
+    """Yield (header, rows) for every Markdown table in md."""
+    head, body = None, []
+    for ln in md.splitlines() + [""]:
+        if not ln.lstrip().startswith("|"):
+            if head is not None:
+                yield head, body
+            head, body = None, []
             continue
         cells = [c.strip() for c in ln.strip().strip("|").split("|")]
-        if all(c in COLS + ["句", "歌词", "来源"] or c.startswith("---") or set(c) <= set("-: ") for c in cells) and any(c in COLS for c in cells):
-            head = cells
+        if head is None:
+            head = [norm(c) for c in cells]
+        elif all(set(c) <= SEP and c for c in cells):
             continue
-        if head and not set("".join(cells)) <= set("-: "):
-            out.append(dict(zip(head, cells)))
-    return out
+        else:
+            body.append(dict(zip(head, cells)))
 
 
 def main():
+    if len(sys.argv) != 2:
+        print("usage: check_lines.py <design.md>")
+        return 2
     md = open(sys.argv[1], encoding="utf-8").read()
-    rs = [r for r in rows(md) if re.match(r"L\d+", r.get("句", ""))]
-    if not rs:
+    found = None
+    for head, body in tables(md):
+        if "句" in head and sum(c in COLS for c in head) >= 3:
+            found = (head, body)
+            break
+    if not found:
         print("FAIL no per-line table with columns 句 + " + " ".join(COLS))
+        return 1
+    head, body = found
+    missing = [c for c in COLS if c not in head]
+    if missing:
+        print("FAIL per-line table is missing columns: " + " ".join(missing))
+        return 1
+    rs = [r for r in body if re.match(r"L\d+", r.get("句", ""))]
+    if not rs:
+        print("FAIL per-line table has no rows with 句 = L<n>")
         return 1
     bad = 0
     for c in COLS:
